@@ -2075,9 +2075,10 @@ function azTrack(name, p){
     h += '<!--LINE-->';
     if(fresh) h += '<div class="intro"><div><h1>경매 전체 과정을<br>지도 한 장으로</h1><p>1분 퀴즈로 한 정거장씩 따라가요.</p></div>' + mascot('hi', 72) + '</div>';
     else h += '<button class="here" type="button" data-l="' + next + '"><span>지금 여기 · ' + (here === 'b' ? '심화' : (here + 1) + '단계 ' + stObj(here).n) + '</span><b>' + LESSONS[next].title + '</b><i aria-hidden="true">→</i></button>';
+    var HOOK_WEEK = '12월 10~16일 법원 결과';
     var HOOK = [];
     for(var hi = 0; hi < LESSONS.length && LESSONS[hi].part === '실제 사례'; hi++) HOOK.push(hi);
-    if(HOOK.length) h += '<div class="hooks"><h3>이번 주 법원에서 실제로 있었던 일</h3><div class="hrow">' + HOOK.map(function(k){ var c = LESSONS[k].card || {}; return '<button type="button" class="hcard ' + (c.tone || '') + (isD(k) ? ' done' : '') + '" data-l="' + k + '"><small>' + LESSONS[k].pre + ' · ' + c.kind + '</small><b>' + c.big + '</b><span class="t">' + c.time + '</span><span class="l">' + LESSONS[k].title + '</span></button>'; }).join('') + '</div></div>';
+    if(HOOK.length) h += '<div class="hooks"><h3>이번 주 핫한 경매 소식 <small style="font-weight:500;color:var(--muted);font-size:12px">' + HOOK_WEEK + '</small></h3><div class="hrow">' + HOOK.map(function(k){ var c = LESSONS[k].card || {}; return '<button type="button" class="hcard ' + (c.tone || '') + (isD(k) ? ' done' : '') + '" data-l="' + k + '"><small>' + LESSONS[k].pre + ' · ' + c.kind + '</small><b>' + c.big + '</b><span class="t">' + c.time + '</span><span class="l">' + LESSONS[k].title + '</span></button>'; }).join('') + '</div></div>';
     if(openSt === -2 || openSt === null) openSt = here;
     var all = STATIONS.concat([BRANCH]);
     var stDoneN = function(s){ return s.ids.filter(isD).length; };
