@@ -1965,6 +1965,7 @@ function azTrack(name, p){
   function gzWire(c, s){
     $('gzX').onclick = gzClose;
     [].forEach.call(document.querySelectorAll('.gzpick'), function(b){ b.onclick = function(){ gzCur = b.getAttribute('data-gid'); gzRender(); $('gz').scrollTop = 0; }; });
+    var gp = document.querySelector('.gzpicks'), gsel = gp && gp.querySelector('.gzpick[aria-pressed=true]'); if(gp && gsel) gp.scrollLeft = Math.max(0, gsel.offsetLeft - gp.offsetLeft - 8);
     if(gzBind('gzAp', 'gzApGo', 0)) $('gzApGo').onclick = function(){ s.ap = Number($('gzAp').getAttribute('data-v')); s.step = 1; gzSave(); azTrack('gz_appraisal', {gz_case: c.id, err: gzPct(Math.abs(s.ap - c.appraisal), c.appraisal)}); gzRender(); };
     if(gzBind('gzBid', 'gzBidGo', c.min)) $('gzBidGo').onclick = function(){ s.bid = Number($('gzBid').getAttribute('data-v')); s.step = 4; s.at = new Date().toISOString(); gzSave();
       azTrack('gz_bid', {gz_case: c.id, mode: c.answer ? 'mock' : 'live'}); fbSend('guess', c.id, JSON.stringify({ap: s.ap, bid: s.bid})); gzRender(); };
