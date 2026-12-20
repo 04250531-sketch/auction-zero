@@ -483,6 +483,20 @@ body.sm-open{overflow:hidden}
 
 /* feedback */
 .fbbtn{font:inherit;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--accent);background:var(--soft);border:0;border-radius:999px;padding:6px 11px;cursor:pointer}
+body.tabs-on .app{padding-bottom:68px}
+body.tabs-on #gz{bottom:64px}
+body.tabs-on #gzX{visibility:hidden}
+body.tabs-on[data-tab=gz] .app{visibility:hidden}
+body.tabs-on:not([data-tab=learn]) .bottom{display:none}
+#tabs{display:none}
+body.tabs-on #tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line)}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+#tabs button[aria-pressed=true]{color:var(--accent)}
+.tabintro{margin:0;color:var(--muted);font-size:14px;width:100%;max-width:400px;align-self:center}
+body[data-tab=news] .hrow{flex-direction:column;overflow:visible}
+body[data-tab=news] .hcard{flex:none;width:100%}
+.gzpw{border:2px dashed var(--line)}
+.gzpwbtn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 .hooks{width:100%;max-width:400px;margin:12px auto 2px;align-self:center}
 .hooks h3{font-size:15px;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
 .hrow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
@@ -1908,8 +1922,9 @@ function azTrack(name, p){
   function gzStars(err){ return err <= 5 ? 3 : err <= 12 ? 2 : err <= 25 ? 1 : 0; }
   function gzOf(id){ return gzS[id] || (gzS[id] = {step: 0}); }
   function gzKind(k){ var m = [['도시형생활주택','dosi'],['오피스텔','officetel'],['빌라','villa']]; for(var i = 0; i < m.length; i++){ if(k.indexOf(m[i][0]) >= 0) return k.replace(m[i][0], '<button class="term" type="button" data-term="' + m[i][1] + '">' + m[i][0] + '</button>'); } return k; }
-  function gzOpen(){
+  function gzOpen(inTab){
     closeSumModal();
+    if(!inTab && document.body.classList.contains('tabs-on')){ TAB = 'gz'; try{ sessionStorage.setItem('az-tab', 'gz'); }catch(e){} home(); return; }
     var m = $('gz'); if(!m){ m = document.createElement('div'); m.id = 'gz'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '낙찰가 맞히기'); document.body.appendChild(m); }
     document.body.classList.add('gz-open'); azTrack('gz_open', {});
     var firstTodo = GZ.filter(function(c){ return !(gzS[c.id] && gzS[c.id].bid); })[0]; if(firstTodo) gzCur = firstTodo.id;
@@ -1949,6 +1964,9 @@ function azTrack(name, p){
         var had = false; try{ had = !!localStorage.getItem('az-notify'); }catch(e2){}
         if(!had) h += ntfCard().replace('새 편이 나오면 알려드릴까요?', '낙찰가가 공개되면 알려드릴까요?').replace('실제 낙찰 사례, 대출·세금 심화 편을 만들고 있어요', '결과와 새 편 소식을 메일로 보내드려요'); }
       h += '<button type="button" class="gzagain" data-greset="' + c.id + '">이 사건 처음부터 다시</button></div>';
+      var pwd = false; try{ pwd = !!localStorage.getItem('az-pw'); }catch(e3){}
+      h += '<div class="gzc gzpw"><p class="gzl">더 풀어보기</p><h3>매주 새 사건 + 결과 해설</h3><p style="margin:0 0 10px;color:var(--muted);font-size:14px">명세서를 읽고 정리한 새 사건과, 결과가 나온 뒤 "왜 이 가격이었나" 해설까지.</p>'
+        + (pwd ? '<p class="gzsay" style="margin:0">신청해 주셔서 고마워요! 열리면 가장 먼저 알려드릴게요.</p>' : '<button type="button" class="gzpwbtn" id="gzPw">사례 10건 더 풀기 · 2,900원</button>') + '</div>';
     }
     h += '<div class="gzsrc"><p style="margin:0 0 6px"><b>' + (c.court || '') + ' ' + (c.caseNo || '') + '</b>' + (c.chk ? ' · 매각물건명세서 확인 ' + c.chk : '') + '</p><p style="margin:0 0 6px">법원 공개 자료(물건상세·매각물건명세서·매각결과)를 쉽게 요약한 <b>교육용 정보</b>예요. 요약 과정에서 빠지거나 그 뒤에 바뀐 내용이 있을 수 있으니, 실제 입찰 전에는 <b>반드시 법원경매정보에서 원문</b>을 확인하세요.</p><p style="margin:0">시세는 국토교통부 실거래가 공개 자료예요. 세입자 등 개인 이름과 호수는 뺐어요. 투자 권유가 아니에요.</p></div></div>';
     m.innerHTML = h; gzWire(c, s);
@@ -1972,6 +1990,9 @@ function azTrack(name, p){
     [].forEach.call(document.querySelectorAll('[data-gnext]'), function(b){ b.onclick = function(){ s.step = Number(b.getAttribute('data-gnext')); gzSave(); gzRender(); }; });
     [].forEach.call(document.querySelectorAll('[data-greset]'), function(b){ b.onclick = function(){ delete gzS[b.getAttribute('data-greset')]; gzSave(); gzRender(); }; });
     var mp = document.querySelector('[data-gmap]'); if(mp) mp.onclick = function(){ azTrack('gz_map', {gz_case: c.id}); };
+    var pw = $('gzPw'); if(pw) pw.onclick = function(){ azTrack('paywall_click', {gz_case: c.id, price: 2900}); fbSend('paywall', c.id, '2900'); try{ localStorage.setItem('az-pw', '1'); }catch(e){}
+      pw.outerHTML = '<p class="gzsay" style="margin:0"><b>아직 준비 중이에요.</b> 관심 가져 주셔서 고마워요! 열리면 가장 먼저 알려드릴게요.</p>' + (function(){ var had = false; try{ had = !!localStorage.getItem('az-notify'); }catch(e2){} return (had || document.querySelector('#gz .ntf')) ? '' : ntfCard().replace('새 편이 나오면 알려드릴까요?', '열리면 알려드릴까요?'); })();
+    };
   }
   function fbCard(j){
     try{ if(localStorage.getItem(fbSentKey(j))) return '<div class="fbk done"><b>의견 고마워요!</b><span>다음 편에 꼭 반영할게요.</span></div>'; }catch(e){}
@@ -2061,6 +2082,12 @@ function azTrack(name, p){
       return (last === today || last === y) ? (+localStorage.getItem('az-streak') || 0) : 0;
     }catch(e){ return 0; }
   }
+  var TABS = {
+    gz: {n: '맞히기', d: '실제 법원 경매 사건의 감정가와 낙찰가를 맞혀 보세요.', ic: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'},
+    news: {n: '소식', d: '이번 주 법원에서 실제로 팔린 집들 중 눈에 띄는 이야기예요.', ic: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'},
+    learn: {n: '배우기', d: '경매를 처음부터 한 정거장씩, 1분 퀴즈로 배워요.', ic: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z M7 9.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'}
+  };
+  var TAB = 'gz'; try{ var _t = sessionStorage.getItem('az-tab'); if(_t && TABS[_t]) TAB = _t; }catch(e){}
   function home(){
     L = -1; sheetOff(); closeSumModal(); gzClose();
     $('bar').style.display = 'none'; $('stage').style.display = 'none'; $('stage').classList.remove('veil'); back.style.display = 'none';
@@ -2073,26 +2100,30 @@ function azTrack(name, p){
     if(openSt === null) openSt = here;
     txt.className = 'txt home';
     var h = '<div class="top"><b class="logo">경매, 0부터</b><span class="tr"><button type="button" class="fbbtn" id="fbOpen" aria-label="의견 보내기"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M2 3.5A2.5 2.5 0 0 1 4.5 1h7A2.5 2.5 0 0 1 14 3.5v5A2.5 2.5 0 0 1 11.5 11H7l-3.2 2.8c-.5.4-1.1 0-1.1-.5V11A2.5 2.5 0 0 1 2 8.5z" fill="currentColor"/></svg>의견</button>' + (finished ? '<button type="button" class="reset" id="reset">처음부터</button>' : '') + '<span class="tot">' + IC_FIRE + streakDays() + '</span><span class="tot xpt">' + IC_GEM + getXP() + '</span></span></div>';
-    h += '<!--LINE-->';
-    if(fresh) h += '<div class="intro"><div><h1>경매 전체 과정을<br>지도 한 장으로</h1><p>1분 퀴즈로 한 정거장씩 따라가요.</p></div>' + mascot('hi', 72) + '</div>';
+    if(TAB === 'news') h += '<p class="tabintro">' + TABS[TAB].d + '</p>';
+    if(TAB === 'learn') h += '<!--LINE-->';
+    if(TAB !== 'learn'){}
+    else if(fresh) h += '<div class="intro"><div><h1>경매 전체 과정을<br>지도 한 장으로</h1><p>1분 퀴즈로 한 정거장씩 따라가요.</p></div>' + mascot('hi', 72) + '</div>';
     else h += '<button class="here" type="button" data-l="' + next + '"><span>지금 여기 · ' + (here === 'b' ? '심화' : (here + 1) + '단계 ' + stObj(here).n) + '</span><b>' + LESSONS[next].title + '</b><i aria-hidden="true">→</i></button>';
     var HOOK_WEEK = '12월 10~16일 법원 결과';
     var HOOK = [];
     for(var hi = 0; hi < LESSONS.length && LESSONS[hi].part === '실제 사례'; hi++) HOOK.push(hi);
-    if(HOOK.length) h += '<div class="hooks"><h3>이번 주 핫한 경매 소식 <small style="font-weight:500;color:var(--muted);font-size:12px">' + HOOK_WEEK + '</small></h3><div class="hrow">' + HOOK.map(function(k){ var c = LESSONS[k].card || {}; return '<button type="button" class="hcard ' + (c.tone || '') + (isD(k) ? ' done' : '') + '" data-l="' + k + '"><small>' + LESSONS[k].pre + ' · ' + c.kind + '</small><b>' + c.big + '</b><span class="t">' + c.time + '</span><span class="l">' + LESSONS[k].title + '</span></button>'; }).join('') + '</div></div>';
+    if(TAB === 'news' && HOOK.length) h += '<div class="hooks"><h3>' + HOOK_WEEK + '</h3><div class="hrow">' + HOOK.map(function(k){ var c = LESSONS[k].card || {}; return '<button type="button" class="hcard ' + (c.tone || '') + (isD(k) ? ' done' : '') + '" data-l="' + k + '"><small>' + LESSONS[k].pre + ' · ' + c.kind + '</small><b>' + c.big + '</b><span class="t">' + c.time + '</span><span class="l">' + LESSONS[k].title + '</span></button>'; }).join('') + '</div></div>';
     if(openSt === -2 || openSt === null) openSt = here;
     var all = STATIONS.concat([BRANCH]);
     var stDoneN = function(s){ return s.ids.filter(isD).length; };
-    var lh = routeMap(here, openSt, function(j){ return stDoneN(STATIONS[j]) === STATIONS[j].ids.length; }, stDoneN(BRANCH) === BRANCH.ids.length);
+    var lh = TAB !== 'learn' ? '' : routeMap(here, openSt, function(j){ return stDoneN(STATIONS[j]) === STATIONS[j].ids.length; }, stDoneN(BRANCH) === BRANCH.ids.length);
     h = h.replace('<!--LINE-->', lh);
     var S0 = stObj(openSt), dn0 = stDoneN(S0);
+    if(TAB === 'learn'){
     h += '<div class="panel"><div class="ph"><span class="pk">' + (openSt === 'b' ? '심화 과정' : (openSt + 1) + '단계') + '</span><b>' + (openSt === 'b' ? '특수물건' : S0.n) + '</b><small>' + S0.d + ' · ' + dn0 + '/' + S0.ids.length + '</small></div>' + '<button type="button" class="hook" data-l="' + (S0.ids.filter(function(k){ return !isD(k); })[0] !== undefined ? S0.ids.filter(function(k){ return !isD(k); })[0] : S0.ids[0]) + '"><span>' + S0.h + '</span><i aria-hidden="true">→</i></button><div class="plist">';
     S0.ids.forEach(function(k, m){
       var d = isD(k), nx = k === next;
       h += '<button class="row' + (d ? ' done' : '') + (nx ? ' now' : '') + '" type="button" data-l="' + k + '"><span class="st">' + (d ? '✓' : (m + 1)) + '</span><span class="rt">' + LESSONS[k].title + '</span>' + srcChip(LESSONS[k]) + (nx ? '<span class="tag">다음</span>' : '') + '</button>';
     });
     h += '</div></div>';
-    h += '<button type="button" class="gzhome" id="gzOpen"><div><b>이 집, 얼마에 팔렸을까?</b><span>실제 경매 사건으로 감정가·낙찰가 맞히기</span></div><i aria-hidden="true">→</i></button>';
+    }
+    if(false) h += '<button type="button" class="gzhome" id="gzOpen"><div><b>이 집, 얼마에 팔렸을까?</b><span>실제 경매 사건으로 감정가·낙찰가 맞히기</span></div><i aria-hidden="true">→</i></button>';
     h += '<p class="foot" style="margin-top:6px">교육용 콘텐츠예요. 실제 입찰 전에는 전문가와 확인하세요.</p>';
     if(AZ_CFG.ga4 || AZ_CFG.metaPixel) h += '<p class="foot" style="margin-top:2px">서비스 개선을 위해 Google 애널리틱스와 Meta 픽셀(쿠키)로 이용 통계를 수집해요. 이름·연락처 같은 개인정보는 받지 않아요.' + (window.AZ_ME ? ' <b>(내 방문은 집계 제외 중)</b>' : '') + '</p>';
     txt.innerHTML = h;
@@ -2110,8 +2141,17 @@ function azTrack(name, p){
     var ln = $('line'), sel = ln && ln.querySelector('.sel'); if(sel) ln.scrollLeft = Math.max(0, sel.offsetLeft - ln.clientWidth / 2 + sel.offsetWidth / 2);
     go.disabled = false; go.textContent = fresh ? '처음부터 시작하기' : '이어서 하기';
     go.onclick = function(){ start(next); };
+    document.body.classList.add('tabs-on'); document.body.setAttribute('data-tab', TAB); tabBar();
+    if(TAB === 'gz') gzOpen(true);
+  }
+  function tabBar(){
+    var t = $('tabs');
+    if(!t){ t = document.createElement('nav'); t.id = 'tabs'; t.setAttribute('aria-label', '메뉴'); document.body.appendChild(t); }
+    t.innerHTML = ['gz', 'news', 'learn'].map(function(k){ return '<button type="button" data-tab="' + k + '" aria-pressed="' + (k === TAB) + '">' + TABS[k].ic + '<span>' + TABS[k].n + '</span></button>'; }).join('');
+    [].forEach.call(t.querySelectorAll('button'), function(b){ b.onclick = function(){ var k = b.getAttribute('data-tab'); if(k === TAB && k !== 'gz') return; TAB = k; try{ sessionStorage.setItem('az-tab', k); }catch(e){} azTrack('tab_view', {tab: k}); home(); window.scrollTo(0, 0); txt.scrollTop = 0; }; });
   }
   function start(k){
+    document.body.classList.remove('tabs-on');
     lastDir = 1; var stg = $('stage'); stg.classList.remove('enter'); void stg.offsetWidth; if(!RM) stg.classList.add('enter');
     L = k; i = 0; st[k] = null; flashKey = ''; seen = {};
     azTrack('lesson_start', azP(k));
