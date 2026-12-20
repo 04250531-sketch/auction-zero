@@ -1946,6 +1946,9 @@ function azTrack(name, p){
   }
   function ntfValid(c){ var e = c.querySelector('.ntf-e').value.trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && c.querySelector('.ntf-c').checked; }
   /* ---------- 낙찰가 맞히기 ---------- */
+  /* GZ 항목 형식(월·목 작업용): id, rt(권리 화면 제목 두 줄, \n 줄바꿈, 예 '떠안을 돈이\n있어요'), rs(권리 요약 3줄, 각 15자 안팎), tone('ok' 깨끗 / 'warn' 주의 / 'bad' 떠안을 돈 있음),
+     court, caseNo, chk(명세서 확인일), name(괄호 없이 짧게, 예 '방배동 오피스텔'), where, map, kind, size, floor, extra, appraisal, mktHint, fails, min, date, reveal, rights[](명세서 자세히), clue(마지막 힌트 2~3문장),
+     answer(원, 결과 전 null), post[](결과 해설 2~3줄), ctx(같은 주 평균), crowd{n, avg, at, bids[]}. 화면은 한 화면 한 메시지: 문장은 짧게. */
   var GZ = [
     {id:'2025-104575', rt:"15억 넘게 쓰면\n떠안을 돈이 없어요", rs:["세입자 보증금 15억", "대항력 있음 · 배당 신청함", "15억 넘게 팔리면 낙찰자 부담 없음"], tone:'warn', court:'서울중앙지방법원', caseNo:'2025타경104575', name:'서초동 34평', where:'서울 서초구 서초동 · 서초그랑자이', map:'서울특별시 서초구 서초동 1757', kind:'아파트 (35층 대단지)', size:'84.51㎡ (34평형)', floor:'101동 2층', extra:'서이초 남쪽, 아파트 단지가 모인 주택가',
      appraisal:3950000000, mktHint:'같은 단지 같은 평형이 2026년 5월에 <b>38.3억~40억</b>에 거래됐어요 (11~30층).', fails:0, min:3950000000, date:'12월 17일', reveal:'12월 18일',
