@@ -19,7 +19,9 @@ function geo(addr){ return new Promise(function(res){
 async function run(){ if(RAN) return; RAN = true;
   var ST = await fetch('stations.json').then(function(r){ return r.json(); });
   var list = [];
-  if(P.get('addr')) list = [{id: 'one', map: P.get('addr')}];
+  var WN = null; try{ WN = JSON.parse(window.name || 'null'); }catch(e){}
+  if(WN && WN.addrs) list = WN.addrs.map(function(a){ return {id: a, map: a}; });
+  else if(P.get('addr')) list = [{id: 'one', map: P.get('addr')}];
   else { var h = await fetch('/').then(function(r){ return r.text(); });
     var re = /\{id:'([^']+)'[\s\S]*?map:'([^']+)'/g, m; while((m = re.exec(h))) list.push({id: m[1], map: m[2]}); }
   var out = [];
@@ -29,7 +31,7 @@ async function run(){ if(RAN) return; RAN = true;
     out.push({id: list[i].id, lat: g.lat, lng: g.lng, station: n.n.replace(/역$/, '') + '역 도보 약 ' + n.min + '분', m: n.m});
     document.getElementById('st').textContent = (i + 1) + ' / ' + list.length; }
   document.getElementById('out').textContent = JSON.stringify(out);
-  document.getElementById('st').textContent = '완료 ' + out.length + '건'; window.GEO_DONE = out; }
+  document.getElementById('st').textContent = '완료 ' + out.length + '건'; window.GEO_DONE = out; if(WN && WN.addrs){ WN.geo = out; window.name = JSON.stringify(WN); } }
 if(!KEY){ document.getElementById('st').textContent = '?key= 가 필요해요'; }
 else { var s = document.createElement('script');
   s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(KEY) + '&submodules=geocoder';
