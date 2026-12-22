@@ -19,7 +19,7 @@ function geo(addr){ return new Promise(function(res){
 async function run(){ if(RAN) return; RAN = true;
   var ST = await fetch('stations.json').then(function(r){ return r.json(); });
   var list = [];
-  var WN = null; try{ WN = JSON.parse(window.name || 'null'); }catch(e){}
+  var WN = null; try{ WN = location.hash.indexOf('#a=') === 0 ? {addrs: decodeURIComponent(location.hash.slice(3)).split('|')} : JSON.parse(window.name || 'null'); }catch(e){}
   if(WN && WN.addrs) list = WN.addrs.map(function(a){ return {id: a, map: a}; });
   else if(P.get('addr')) list = [{id: 'one', map: P.get('addr')}];
   else { var h = await fetch('/').then(function(r){ return r.text(); });
