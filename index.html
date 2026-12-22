@@ -2280,7 +2280,7 @@ function azTrack(name, p){
     [].forEach.call(document.querySelectorAll('[data-greset]'), function(b){ b.onclick = function(){ delete gzS[b.getAttribute('data-greset')]; gzSave(); gzRender(); }; });
     var mp = document.querySelector('[data-gmap]'); if(mp) mp.onclick = function(){ azTrack('gz_map', {gz_case: c.id}); };
     var m1 = $('gzMap1'); if(m1) nvLoad().then(function(){ if(!document.body.contains(m1)) return; var N = naver.maps, p = new N.LatLng(c.lat, c.lng);
-      var mp1 = new N.Map(m1, {center: p, zoom: 16, zoomControl: false, scaleControl: false, mapDataControl: false}); new N.Marker({position: p, map: mp1}); }).catch(function(){ m1.parentNode.style.display = 'none'; });
+      var mp1 = new N.Map(m1, {center: p, zoom: 16, zoomControl: false, scaleControl: false, mapDataControl: false, logoControlOptions: {position: N.Position.BOTTOM_LEFT}}); new N.Marker({position: p, map: mp1}); }).catch(function(){ m1.parentNode.style.display = 'none'; });
     var nx = $('gzNext'); if(nx) nx.onclick = function(){ gzCur = nx.getAttribute('data-to') || null; gzRender(); };
     var pw = $('gzPw'); if(pw) pw.onclick = function(){ azTrack('paywall_click', {gz_case: c.id, price: 2900}); fbSend('paywall', c.id, '2900'); try{ localStorage.setItem('az-pw', '1'); }catch(e){}
       var had = false; try{ had = !!localStorage.getItem('az-notify'); }catch(e2){}
