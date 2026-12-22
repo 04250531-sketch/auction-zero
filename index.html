@@ -2166,9 +2166,9 @@ function azTrack(name, p){
       var map = new N.Map(el, {zoomControl: false, scaleControl: false, mapDataControl: false, logoControlOptions: {position: N.Position.BOTTOM_LEFT}});
       var bnd = new N.LatLngBounds(), mk = function(la, lo, html, fn){ var p = new N.LatLng(la, lo); bnd.extend(p);
         var o = new N.Marker({position: p, map: map, icon: {content: html, anchor: new N.Point(0, 0)}}); N.Event.addListener(o, 'click', fn); };
-      if(gzReg === 'all'){ var g = {}; pts.forEach(function(x){ var k = akey(x); (g[k] = g[k] || []).push(x); });
+      if(gzReg === 'all' || gzReg === '서울'){ var g = {}; pts.forEach(function(x){ var k = (gzReg === 'all' && gzArea(x).r === '서울') ? '서울' : akey(x); (g[k] = g[k] || []).push(x); });
         Object.keys(g).forEach(function(k){ var L = g[k], la = 0, lo = 0; L.forEach(function(x){ la += x.lat; lo += x.lng; });
-          var nm = k.split(' ')[1].replace(/(.{2,})(구|시|군)$/, '$1');
+          var nm = (k.split(' ')[1] || k).replace(/(.{2,})(구|시|군)$/, '$1');
           mk(la / L.length, lo / L.length, '<div class="nvb">' + nm + '<b>' + L.length + '</b></div>', function(){ setReg(k); }); }); }
       else pts.forEach(function(x){ mk(x.lat, x.lng, '<div class="nvp' + (x.answer ? ' ok' : '') + '">' + gzShort(x.appraisal) + '</div>', function(){ openCase(x.id); }); });
       if(pts.length === 1){ map.setCenter(new N.LatLng(pts[0].lat, pts[0].lng)); map.setZoom(15); }
@@ -2179,20 +2179,21 @@ function azTrack(name, p){
     document.body.classList.toggle('gz-case', !!gzCur);
     if(!gzCur){
       var akey = function(x){ var g = gzArea(x); return g.r + ' ' + g.a; };
-      if(gzReg !== 'all' && !GZ.some(function(x){ return akey(x) === gzReg; })) gzReg = 'all';
-      var pool = GZ.filter(function(x){ return gzReg === 'all' || akey(x) === gzReg; });
+      var inReg = function(x){ return gzReg === 'all' || akey(x) === gzReg || (gzReg === '서울' && gzArea(x).r === '서울'); };
+      if(gzReg !== 'all' && !GZ.some(inReg)) gzReg = 'all';
+      var pool = GZ.filter(inReg), back = /^서울 /.test(gzReg) ? '서울' : 'all';
       var card = function(x){ var bd = gzBadge(x), ic = /오피스텔|도시형/.test(x.kind) ? '🏢' : (/빌라|다세대|연립/.test(x.kind) ? '🏘️' : '🏠');
         var meta = x.kind.replace(/\s*\(.*\)/, '') + ' · 감정가 ' + gzShort(x.appraisal) + (x.fails ? ' · 유찰 ' + x.fails + '번' : '');
         return '<button type="button" class="tzit" data-gid="' + x.id + '"><span class="tzic">' + ic + '</span><span class="tzt"><b>' + x.name.replace(/\s*\(.*\)$/, '') + '</b><em>' + meta + '</em></span><span class="tzb ' + bd[1] + '">' + bd[0] + '</span></button>'; };
       var h = '<div class="tz"><div class="tzs">';
       if(gzReg === 'all') h += '<h1 class="tzh">어느 동네 경매를<br>맞혀 볼까요?</h1><p class="tzsub">숫자를 누르면 그 동네 사건만 보여요</p>';
-      else h += '<button type="button" class="tzall" data-reg="all">← 전체 지역</button><h1 class="tzh" style="margin-top:10px">' + gzReg + ' <span style="color:var(--accent)">' + pool.length + '건</span></h1>';
+      else h += '<button type="button" class="tzall" data-reg="' + back + '">← ' + (back === 'all' ? '전체 지역' : '서울 전체') + '</button><h1 class="tzh" style="margin-top:10px">' + gzReg + ' <span style="color:var(--accent)">' + pool.length + '건</span></h1>';
       h += '<div class="tzmap2" id="gzMap"></div>';
       var res = pool.filter(function(x){ return x.answer; });
       if(res.length) h += '<div class="tzgrp res"><p class="tzgh">결과가 나왔어요<em>' + res.length + '</em></p>' + res.map(card).join('') + '</div>';
       var grp = {}, ord = []; pool.filter(function(x){ return !x.answer; }).forEach(function(x){ var k = akey(x); if(!grp[k]){ grp[k] = []; ord.push(k); } grp[k].push(x); });
       ord.sort(function(p, q){ return grp[q].length - grp[p].length; });
-      ord.forEach(function(k){ grp[k].sort(function(p, q){ return (gzDay(p.date) || 0) - (gzDay(q.date) || 0); }); h += '<div class="tzgrp">' + (gzReg === 'all' ? '<p class="tzgh">' + k + '<em>' + grp[k].length + '</em></p>' : '') + grp[k].map(card).join('') + '</div>'; });
+      ord.forEach(function(k){ grp[k].sort(function(p, q){ return (gzDay(p.date) || 0) - (gzDay(q.date) || 0); }); h += '<div class="tzgrp">' + (gzReg === 'all' || gzReg === '서울' ? '<p class="tzgh">' + k + '<em>' + grp[k].length + '</em></p>' : '') + grp[k].map(card).join('') + '</div>'; });
       h += '<p class="tzsrc" style="margin-top:22px">입찰일 다음 날부터 법원 결과로 정답이 공개돼요.</p></div></div>';
       m.innerHTML = h; m.scrollTop = 0;
       var setReg = function(r){ gzReg = r; try{ sessionStorage.setItem('az-reg', gzReg); }catch(e){} gzRender(); };
