@@ -1,0 +1,38 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>좌표·역 계산 (내부용)</title>
+<style>body{font:13px/1.5 sans-serif;padding:16px}pre{white-space:pre-wrap;background:#f4f4f4;padding:12px}</style></head>
+<body><b>좌표·가까운 역 계산 (내부 도구)</b><div id="st">준비 중…</div><pre id="out"></pre>
+<script>
+/* 사용: /tools/geo.html?key=<네이버 Client ID>  (앱 GZ의 map 주소를 모두 계산)
+        /tools/geo.html?key=<ID>&addr=<지번주소>  (주소 하나만) */
+var RAN = false; var P = new URLSearchParams(location.search), KEY = P.get('key');
+function hav(a, b, c, d){ var R = 6371000, t = Math.PI / 180, x = (c - a) * t, y = (d - b) * t;
+  var h = Math.sin(x/2)*Math.sin(x/2) + Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2); return 2*R*Math.asin(Math.sqrt(h)); }
+function near(ST, la, lo){ var best = null;
+  ST.forEach(function(s){ var d = hav(la, lo, s[1], s[2]); if(!best || d < best.d) best = {n: s[0], d: d}; });
+  /* 직선거리 × 1.3 ÷ 분당 70m = 도보 분 (어림값) */
+  best.min = Math.max(1, Math.round(best.d * 1.3 / 70)); best.m = Math.round(best.d); return best; }
+function geo(addr){ return new Promise(function(res){
+  naver.maps.Service.geocode({query: addr}, function(st, r){
+    var a = st === naver.maps.Service.Status.OK && r.v2 && r.v2.addresses && r.v2.addresses[0];
+    res(a ? {lat: +(+a.y).toFixed(6), lng: +(+a.x).toFixed(6)} : null); }); }); }
+async function run(){ if(RAN) return; RAN = true;
+  var ST = await fetch('stations.json').then(function(r){ return r.json(); });
+  var list = [];
+  if(P.get('addr')) list = [{id: 'one', map: P.get('addr')}];
+  else { var h = await fetch('/').then(function(r){ return r.text(); });
+    var re = /\{id:'([^']+)'[\s\S]*?map:'([^']+)'/g, m; while((m = re.exec(h))) list.push({id: m[1], map: m[2]}); }
+  var out = [];
+  for(var i = 0; i < list.length; i++){ var g = await geo(list[i].map);
+    if(!g){ out.push({id: list[i].id, err: '주소 못 찾음'}); continue; }
+    var n = near(ST, g.lat, g.lng);
+    out.push({id: list[i].id, lat: g.lat, lng: g.lng, station: n.n.replace(/역$/, '') + '역 도보 약 ' + n.min + '분', m: n.m});
+    document.getElementById('st').textContent = (i + 1) + ' / ' + list.length; }
+  document.getElementById('out').textContent = JSON.stringify(out);
+  document.getElementById('st').textContent = '완료 ' + out.length + '건'; window.GEO_DONE = out; }
+if(!KEY){ document.getElementById('st').textContent = '?key= 가 필요해요'; }
+else { var s = document.createElement('script');
+  s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + encodeURIComponent(KEY) + '&submodules=geocoder';
+  s.onload = function(){ naver.maps.onJSContentLoaded = run; if(naver.maps.Service) run(); };
+  document.head.appendChild(s); }
+</script></body></html>
