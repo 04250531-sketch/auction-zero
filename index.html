@@ -589,6 +589,16 @@ body.gz-open{overflow:hidden}
 .fr-go{background:var(--accent);box-shadow:0 5px 0 var(--accent-d)}
 
 .tzpage{width:100%;max-width:440px;align-self:center;margin:8px 0 4px}
+.tzcn{width:100%;max-width:440px;align-self:center;margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.cn{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;font:inherit;border:0;border-radius:20px;background:#fff;box-shadow:0 2px 10px rgba(25,31,40,.07);padding:18px 18px 16px;cursor:pointer}
+.cnt{display:flex;align-items:center;gap:8px}.cnt i{font-style:normal;font-weight:900;font-size:13px;color:#fff;background:#191F28;border-radius:7px;padding:2px 7px}.cnt em{font-style:normal;font-size:13px;color:#6B7684}.cnt u{text-decoration:none;margin-left:auto;font-size:12px;font-weight:700;color:#00A661}
+.cn strong{font-size:18.5px;line-height:1.35;color:#191F28}
+.cnb{display:flex;flex-direction:column;gap:6px;background:#F9FAFB;border-radius:14px;padding:12px}
+.cnr{display:grid;grid-template-columns:52px 1fr 70px;align-items:center;gap:8px}.cnr small{font-size:12px;color:#6B7684}.cnr small:last-child{text-align:right}.cnr b{font-size:15px;color:var(--accent)}
+.cn.bad .cnr b{color:#F04452}
+.cnbar{display:block;height:8px;border-radius:4px;background:#E5E8EB;overflow:hidden}.cnbar i{display:block;height:100%;background:#B0B8C1;border-radius:4px}.cnbar.k i{background:var(--accent)}.cn.bad .cnbar.k i{background:#F04452}
+.cnf{display:flex;align-items:center;font-size:12.5px;color:#8B95A1}.cnf b{margin-left:auto;font-size:13.5px;color:#191F28}
+.cn.done{opacity:.7}
 .tznews{width:100%;max-width:440px;align-self:center;margin-top:12px}
 .tzn{display:flex;align-items:center;gap:16px;width:100%;padding:18px 0;border:0;border-bottom:1px solid #F2F4F6;background:none;font:inherit;text-align:left;cursor:pointer}
 .tzn>b{flex:none;width:76px;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--accent)}
@@ -662,6 +672,7 @@ body.gz-open{overflow:hidden}
 .tzreg button{flex:none;border:0;border-radius:999px;padding:10px 16px;background:#F2F4F6;font:inherit;font-size:15px;font-weight:700;color:#4E5968;cursor:pointer}
 .tzreg button[aria-pressed=true]{background:#191F28;color:#fff}
 .tzreg em{font-style:normal;font-weight:600;opacity:.55;margin-left:5px}
+.tzpick{margin:16px 2px 0;font-size:14px;color:#8B95A1;text-align:center}
 .tzmode{display:flex;gap:10px;margin-top:22px}
 .tzmode button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:2px solid #E5E8EB;background:#fff;border-radius:18px;padding:14px 13px;cursor:pointer;min-height:150px}
 .tzmode b{font-size:16.5px;color:#191F28;line-height:1.3}.tzmode em{font-style:normal;font-size:12.5px;line-height:1.45;color:#6B7684}.tzmode u{text-decoration:none;margin-top:auto;font-size:12.5px;font-weight:800;color:#8B95A1}
@@ -2313,13 +2324,15 @@ function azTrack(name, p){
       else h += '<button type="button" class="tzall" data-reg="' + back + '">← ' + (back === 'all' ? '전체 지역' : '서울 전체') + '</button><h1 class="tzh" style="margin-top:10px">' + gzReg + ' <span style="color:var(--accent)">' + pool.length + '건</span></h1>';
       var all = pool, open = all.filter(function(x){ return !gzEnded(x); }), done = all.filter(gzEnded);
 
-      var tab = 'open'; try{ tab = sessionStorage.getItem('az-tab') || 'open'; }catch(e){}
-      if(tab === 'open' && !open.length) tab = 'done'; if(tab === 'done' && !done.length) tab = 'open';
-      pool = tab === 'open' ? open : done;
+      var tab = null; try{ tab = sessionStorage.getItem('az-gzmode'); }catch(e){}
+      if(tab !== 'open' && tab !== 'done') tab = null;
+      pool = tab === 'open' ? open : (tab === 'done' ? done : []);
       var soon = open.map(function(x){ return gzDay(x.date); }).filter(function(d){ return d !== null && d >= 0; }).sort(function(a, b){ return a - b; })[0];
-      h += '<div class="tzmode"><button type="button" data-tab="open" class="live' + (tab === 'open' ? ' on' : '') + '"><span class="tzmk">LIVE</span><b>실전 모의경매</b><em>실제 입찰 전 사건에 내 입찰가를 내고, 실제 결과로 겨뤄요</em><u>' + open.length + '건' + (soon !== undefined ? ' · 가장 빠른 마감 ' + (soon === 0 ? '오늘' : 'D-' + soon) : '') + '</u></button>'
-        + '<button type="button" data-tab="done" class="study' + (tab === 'done' ? ' on' : '') + '"><span class="tzmk">연습</span><b>실제 경매로 감 익히기</b><em>이미 끝난 경매를 풀고, 바로 정답을 확인해요</em><u>' + done.length + '건 · 풀자마자 채점</u></button></div>';
+      h += '<div class="tzmode"><button type="button" data-mode="open" class="live' + (tab === 'open' ? ' on' : '') + '"><span class="tzmk">LIVE</span><b>실전 모의경매</b><em>실제 입찰 전 사건에 내 입찰가를 내고, 실제 결과로 겨뤄요</em><u>' + open.length + '건' + (soon !== undefined ? ' · 가장 빠른 마감 ' + (soon === 0 ? '오늘' : 'D-' + soon) : '') + '</u></button>'
+        + '<button type="button" data-mode="done" class="study' + (tab === 'done' ? ' on' : '') + '"><span class="tzmk">연습</span><b>실제 경매로 감 익히기</b><em>이미 끝난 경매를 풀고, 바로 정답을 확인해요</em><u>' + done.length + '건 · 풀자마자 채점</u></button></div>';
+      if(!tab) h += '<p class="tzpick">위에서 하나를 골라 시작해요</p>';
       var lg = function(rows){ return '<div class="tzlg">' + rows.map(function(r){ return '<b>' + r[0] + '</b><span>' + r[1] + '</span>'; }).join('') + '</div>'; };
+      if(tab){
       h += '<div class="tztabd">' + (tab === 'open' ? '<p>실제 법원 입찰 전이라 아직 아무도 낙찰가를 몰라요. 실제 입찰자들과 같은 정보로 입찰가를 써 내 보세요.</p>' + lg([['입찰 D-숫자', '실제 법원 입찰까지 남은 날짜예요. 그 전에 내 입찰가를 제출하면, 입찰일 다음 날 실제 낙찰가와 비교해 결과를 알려 드려요.'], ['입찰 완료', '내가 이미 입찰한 사건이에요.'], ['유찰 기다리는 중', '내가 입찰하지 않고 유찰을 기다리기로 한 사건이에요.'], ['유찰 · 다시 입찰', '유찰돼서 최저가가 내려갔어요. 다시 입찰할 수 있어요.']])
         : '<p>실제로 끝난 경매예요. 감정가부터 낙찰가까지 직접 풀어 보며 감을 익혀요.</p>' + lg([['표시 없음', '낙찰가가 나와 있어요. 풀고 나면 바로 채점돼요.'], ['결과 공개 예정', '입찰은 끝났고 곧 정답이 공개돼요.'], ['내 결과 보기', '내가 입찰한 사건의 결과가 나왔어요.']])) + '</div>';
       var hot = tab === 'done' ? GZ.filter(function(x){ var d = gzDay(x.date); return x.answer && d !== null && d >= -10; }).sort(function(p, q){ var sp = gzArea(p).r === '서울' ? 0 : 1, sq = gzArea(q).r === '서울' ? 0 : 1; return sp - sq || gzDay(q.date) - gzDay(p.date); }).slice(0, 8) : [];
@@ -2330,12 +2343,13 @@ function azTrack(name, p){
       ord.sort(function(p, q){ var sp = /^서울/.test(p) ? 0 : 1, sq = /^서울/.test(q) ? 0 : 1; return sp - sq || grp[q].length - grp[p].length; });
       ord.forEach(function(k){ grp[k].sort(function(p, q){ return tab === 'open' ? (gzDay(p.date) || 0) - (gzDay(q.date) || 0) : (q.answer ? 1 : 0) - (p.answer ? 1 : 0); }); h += '<div class="tzgrp">' + (gzReg === 'all' || gzReg === '서울' ? '<p class="tzgh">' + k + '<em>' + grp[k].length + '</em></p>' : '') + grp[k].map(card).join('') + '</div>'; });
       if(!pool.length) h += '<p class="tzsrc" style="margin-top:22px">이 지역에는 아직 해당하는 사건이 없어요.</p>';
+      }
       h += '</div></div>';
       m.innerHTML = h; m.scrollTop = 0;
       var setReg = function(r){ gzReg = r; try{ sessionStorage.setItem('az-reg', gzReg); }catch(e){} gzRender(); };
       [].forEach.call(m.querySelectorAll('[data-reg]'), function(b){ b.onclick = function(){ setReg(b.getAttribute('data-reg')); }; });
       var my = $('gzMy'); if(my) my.onclick = function(){ gzMe = true; azTrack('gz_mypage', {}); gzRender(); };
-      [].forEach.call(m.querySelectorAll('[data-tab]'), function(b){ b.onclick = function(){ try{ sessionStorage.setItem('az-tab', b.getAttribute('data-tab')); }catch(e){} azTrack('gz_tab', {tab: b.getAttribute('data-tab')}); gzRender(); }; });
+      [].forEach.call(m.querySelectorAll('[data-mode]'), function(b){ b.onclick = function(){ try{ sessionStorage.setItem('az-gzmode', b.getAttribute('data-mode')); }catch(e){} azTrack('gz_tab', {tab: b.getAttribute('data-mode')}); gzRender(); }; });
       var openCase = function(id){ gzCur = id; var s0 = gzOf(gzCur); if(s0.bid || s0.pass) s0.step = 7; gzRender(); };
       [].forEach.call(m.querySelectorAll('[data-gid]'), function(b){ b.onclick = function(){ openCase(b.getAttribute('data-gid')); }; });
       gzMap(pool, akey, setReg, openCase);
@@ -2577,7 +2591,12 @@ function azTrack(name, p){
     else h += '<button class="here" type="button" data-l="' + next + '"><span>지금 여기 · ' + (here === 'b' ? '심화' : (here + 1) + '단계 ' + stObj(here).n) + '</span><b>' + LESSONS[next].title + '</b><i aria-hidden="true">→</i></button>';
     var HOOK = [];
     for(var hi = 0; hi < LESSONS.length && LESSONS[hi].part === '실제 사례'; hi++) HOOK.push(hi);
-    if(TAB === 'news' && HOOK.length) h += '<div class="tznews">' + HOOK.map(function(k){ var c = LESSONS[k].card || {}; return '<button type="button" class="tzn ' + (c.tone || '') + (isD(k) ? ' done' : '') + '" data-l="' + k + '"><b>' + c.big + '</b><span><strong>' + LESSONS[k].title + '</strong><em>' + LESSONS[k].pre + ' · ' + c.kind + '</em></span><i>›</i></button>'; }).join('') + '</div>';
+    if(TAB === 'news' && HOOK.length) h += '<div class="tzcn">' + HOOK.map(function(k, n){ var c = LESSONS[k].card || {}, pct = parseFloat(c.big) || 0, w = Math.max(3, Math.min(100, pct)), ln = String(c.line || '').split('→'), stat = c.kind === '주간 통계';
+      return '<button type="button" class="cn ' + (c.tone || '') + (isD(k) ? ' done' : '') + '" data-l="' + k + '"><span class="cnt"><i>' + String(n + 1).padStart(2, '0') + '</i><em>' + LESSONS[k].pre + ' · ' + c.kind + '</em>' + (isD(k) ? '<u>읽음 ✓</u>' : '') + '</span>'
+        + '<strong>' + LESSONS[k].title + '</strong>'
+        + '<span class="cnb"><span class="cnr"><small>' + '감정가' + '</small><span class="cnbar"><i style="width:100%"></i></span><small>' + (stat ? '100%' : (ln[0] || '').replace('감정가', '').trim()) + '</small></span>'
+        + '<span class="cnr"><small>' + (stat ? '평균 낙찰' : (/낙찰/.test(ln[1] || '') ? '낙찰가' : '최저가')) + '</small><span class="cnbar k"><i style="width:' + w + '%"></i></span><small><b>' + c.big + '</b></small></span></span>'
+        + '<span class="cnf">' + (c.time || '') + (pct > 100 ? ' · 감정가의 ' + (Math.round(pct / 10) / 10) + '배' : '') + '<b>1분 만에 읽기 ›</b></span></button>'; }).join('') + '</div>';
     if(openSt === -2 || openSt === null) openSt = here;
     var all = STATIONS.concat([BRANCH]);
     var stDoneN = function(s){ return s.ids.filter(isD).length; };
