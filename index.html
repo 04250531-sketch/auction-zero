@@ -2392,7 +2392,7 @@ function azTrack(name, p){
       cta = '<button type="button" class="tzgo" id="gzApGo" disabled>확인</button>';
     } else if(k === 1){
       var d1 = s.ap1 > c.appraisal ? '낮아요' : '높아요';
-      body = gzSteps(1) + lab('1단계 · 감정가 맞히기 (2차)') + '<h1 class="tzh">아쉬워요!<br>실제 감정가는 더 ' + d1 + '</h1><p class="tzsub">내 1차 답 ' + gzWon(s.ap1) + ' · 정답과 ' + gzPct(Math.abs(s.ap1 - c.appraisal), c.appraisal) + '% 차이</p>'
+      body = gzSteps(1) + lab('1단계 · 감정가 맞히기 (2차)') + '<h1 class="tzh">아쉬워요!<br>실제 감정가는 더 ' + d1 + '</h1><p class="tzsub">내 1차 답 ' + gzWon(s.ap1) + '</p>'
         + '<p class="tzsub" style="margin-top:14px;color:#191F28"><b>힌트: 주변 실거래가</b>를 보고 한 번 더 맞혀 보세요.</p>'
         + (c.comps ? gzComps(c, true) : (c.mktHint ? '<div class="tzbox"><b>주변 시세</b><span>' + c.mktHint + '</span></div>' : '<div class="tzbox"><span>비교할 실거래가 없는 집이에요. 위치와 면적으로 다시 생각해 보세요.</span></div>'))
         + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
