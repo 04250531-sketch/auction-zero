@@ -2365,7 +2365,7 @@ function azTrack(name, p){
       [].forEach.call(m.querySelectorAll('[data-reg]'), function(b){ b.onclick = function(){ setReg(b.getAttribute('data-reg')); }; });
       var lrn = $('gzLearn'); if(lrn) lrn.onclick = function(){ azTrack('gz_to_learn', {}); var tb = document.querySelector('#tabs [data-tab=learn]'); if(tb) tb.click(); };
       var my = $('gzMy'); if(my) my.onclick = function(){ gzMe = true; azTrack('gz_mypage', {}); gzRender(); };
-      [].forEach.call(m.querySelectorAll('[data-mode]'), function(b){ b.onclick = function(){ try{ sessionStorage.setItem('az-gzmode', b.getAttribute('data-mode')); }catch(e){} azTrack('gz_tab', {tab: b.getAttribute('data-mode')}); gzRender(); }; });
+      [].forEach.call(m.querySelectorAll('[data-mode]'), function(b){ b.onclick = function(){ var v = b.getAttribute('data-mode'); try{ if(sessionStorage.getItem('az-gzmode') === v) sessionStorage.removeItem('az-gzmode'); else sessionStorage.setItem('az-gzmode', v); }catch(e){} azTrack('gz_tab', {tab: b.getAttribute('data-mode')}); gzRender(); }; });
       var openCase = function(id){ gzCur = id; var s0 = gzOf(gzCur); if(s0.bid || s0.pass) s0.step = 7; gzRender(); };
       [].forEach.call(m.querySelectorAll('[data-gid]'), function(b){ b.onclick = function(){ openCase(b.getAttribute('data-gid')); }; });
       gzMap(pool, akey, setReg, openCase);
