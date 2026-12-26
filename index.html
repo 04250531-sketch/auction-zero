@@ -2309,7 +2309,7 @@ function azTrack(name, p){
         [].forEach.call(m.querySelectorAll('[data-gid]'), function(b){ b.onclick = function(){ gzMe = false; gzCur = b.getAttribute('data-gid'); var s0 = gzOf(gzCur); if(s0.bid || s0.pass) s0.step = 7; gzRender(); }; });
         return; }
       var h = '<div class="tz"><button type="button" class="tzmy" id="gzMy">내 입찰' + (myN.length ? '<em>' + myN.length + '</em>' : '') + '</button><div class="tzs">';
-      if(gzReg === 'all') h += '<h1 class="tzh">어느 동네 경매를<br>맞혀 볼까요?</h1><p class="tzsub">지도 숫자는 동네별 사건 수예요. 누르면 그 동네만 보여요</p>';
+      if(gzReg === 'all') h += '<h1 class="tzh">어느 동네 경매를<br>맞혀 볼까요?</h1><p class="tzsub">진짜 법원 경매 사건으로 배워요. 감정가부터 낙찰가까지 직접 맞혀 보세요.</p>';
       else h += '<button type="button" class="tzall" data-reg="' + back + '">← ' + (back === 'all' ? '전체 지역' : '서울 전체') + '</button><h1 class="tzh" style="margin-top:10px">' + gzReg + ' <span style="color:var(--accent)">' + pool.length + '건</span></h1>';
       var all = pool, open = all.filter(function(x){ return !gzEnded(x); }), done = all.filter(gzEnded);
       var hot = gzReg === 'all' ? GZ.filter(function(x){ var d = gzDay(x.date); return x.answer && d !== null && d >= -10; }).sort(function(p, q){ var sp = gzArea(p).r === '서울' ? 0 : 1, sq = gzArea(q).r === '서울' ? 0 : 1; return sp - sq || gzDay(q.date) - gzDay(p.date); }).slice(0, 8) : [];
