@@ -666,7 +666,8 @@ body.gz-open{overflow:hidden}
 .tztab button{flex:1;border:0;background:none;padding:11px 0;border-radius:11px;font-size:15px;font-weight:700;color:#6B7684;cursor:pointer}
 .tztab button em{font-style:normal;margin-left:5px;font-weight:600;color:#8B95A1}
 .tztab button.on{background:#fff;color:#191F28;box-shadow:0 1px 3px rgba(0,0,0,.08)}.tztab button.on em{color:var(--accent)}
-.tztabd{margin:10px 2px 0;font-size:13.5px;line-height:1.55;color:#6B7684}.tztabd b{color:#191F28}
+.tztabd{margin:10px 2px 0;font-size:13.5px;line-height:1.55;color:#6B7684}.tztabd p{margin:0 0 8px}
+.tzlg{display:grid;grid-template-columns:max-content 1fr;column-gap:12px;row-gap:5px}.tzlg b{color:#191F28;white-space:nowrap}
 .tzgrp.me{padding:4px 14px 2px;margin-left:-14px;margin-right:-14px;border-radius:18px;background:#FFF7F2}
 .tzgrp.me .tzgh{padding-top:12px;color:var(--accent)}
 .tzhot{margin-top:22px}.tzhots{display:flex;gap:10px;overflow-x:auto;margin:10px -24px 0;padding:0 24px 4px;scrollbar-width:none}.tzhots::-webkit-scrollbar{display:none}
@@ -2312,7 +2313,9 @@ function azTrack(name, p){
       if(tab === 'open' && !open.length) tab = 'done'; if(tab === 'done' && !done.length) tab = 'open';
       pool = tab === 'open' ? open : done;
       h += '<div class="tztab"><button type="button" data-tab="open" class="' + (tab === 'open' ? 'on' : '') + '">아직 경매 전<em>' + open.length + '</em></button><button type="button" data-tab="done" class="' + (tab === 'done' ? 'on' : '') + '">경매 끝<em>' + done.length + '</em></button></div>';
-      h += '<p class="tztabd">' + (tab === 'open' ? '실제 법원 입찰일이 아직 안 된 사건이에요. 지금은 아무도 낙찰가를 몰라요. 미리 맞혀 두면 입찰일 다음 날 실제 결과로 채점해 드려요.' : '실제 법원 입찰이 끝난 사건이에요. 표시가 없는 사건은 낙찰가가 나와 있어서 풀고 나면 바로 채점돼요. <b>결과 공개 예정</b>은 입찰은 끝났고 곧 정답이 공개될 사건이에요.') + '</p>';
+      var lg = function(rows){ return '<div class="tzlg">' + rows.map(function(r){ return '<b>' + r[0] + '</b><span>' + r[1] + '</span>'; }).join('') + '</div>'; };
+      h += '<div class="tztabd">' + (tab === 'open' ? '<p>실제 법원 입찰일이 아직 안 된 사건이에요. 지금은 아무도 낙찰가를 몰라요.</p>' + lg([['입찰 D-4', '실제 입찰까지 남은 날이에요. 미리 맞혀 두면 결과로 채점해 드려요.'], ['입찰 완료', '내가 이미 입찰한 사건이에요.'], ['유찰 기다리는 중', '내가 입찰하지 않고 유찰을 기다리기로 한 사건이에요.'], ['유찰 · 다시 입찰', '유찰돼서 최저가가 내려갔어요. 다시 입찰할 수 있어요.']])
+        : '<p>실제 법원 입찰이 끝난 사건이에요.</p>' + lg([['표시 없음', '낙찰가가 나와 있어요. 풀고 나면 바로 채점돼요.'], ['결과 공개 예정', '입찰은 끝났고 곧 정답이 공개돼요.'], ['내 결과 보기', '내가 입찰한 사건의 결과가 나왔어요.']])) + '</div>';
       h += '<div class="tzmap2" id="gzMap"></div>';
       var grp = {}, ord = []; pool.forEach(function(x){ var k = akey(x); if(!grp[k]){ grp[k] = []; ord.push(k); } grp[k].push(x); });
       ord.sort(function(p, q){ return grp[q].length - grp[p].length; });
