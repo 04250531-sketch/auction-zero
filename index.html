@@ -2314,7 +2314,7 @@ function azTrack(name, p){
       pool = tab === 'open' ? open : done;
       h += '<div class="tztab"><button type="button" data-tab="open" class="' + (tab === 'open' ? 'on' : '') + '">아직 경매 전<em>' + open.length + '</em></button><button type="button" data-tab="done" class="' + (tab === 'done' ? 'on' : '') + '">경매 끝<em>' + done.length + '</em></button></div>';
       var lg = function(rows){ return '<div class="tzlg">' + rows.map(function(r){ return '<b>' + r[0] + '</b><span>' + r[1] + '</span>'; }).join('') + '</div>'; };
-      h += '<div class="tztabd">' + (tab === 'open' ? '<p>실제 법원 입찰일이 아직 안 된 사건이에요. 지금은 아무도 낙찰가를 몰라요.</p>' + lg([['입찰 D-4', '실제 입찰까지 남은 날이에요. 미리 맞혀 두면 결과로 채점해 드려요.'], ['입찰 완료', '내가 이미 입찰한 사건이에요.'], ['유찰 기다리는 중', '내가 입찰하지 않고 유찰을 기다리기로 한 사건이에요.'], ['유찰 · 다시 입찰', '유찰돼서 최저가가 내려갔어요. 다시 입찰할 수 있어요.']])
+      h += '<div class="tztabd">' + (tab === 'open' ? '<p>실제 법원 입찰일이 아직 안 된 사건이에요. 지금은 아무도 낙찰가를 몰라요.</p>' + lg([['입찰 D-숫자', '실제 법원 입찰까지 남은 날짜예요. 그 전에 내 입찰가를 제출하면, 입찰일 다음 날 실제 낙찰가와 비교해 결과를 알려 드려요.'], ['입찰 완료', '내가 이미 입찰한 사건이에요.'], ['유찰 기다리는 중', '내가 입찰하지 않고 유찰을 기다리기로 한 사건이에요.'], ['유찰 · 다시 입찰', '유찰돼서 최저가가 내려갔어요. 다시 입찰할 수 있어요.']])
         : '<p>실제 법원 입찰이 끝난 사건이에요.</p>' + lg([['표시 없음', '낙찰가가 나와 있어요. 풀고 나면 바로 채점돼요.'], ['결과 공개 예정', '입찰은 끝났고 곧 정답이 공개돼요.'], ['내 결과 보기', '내가 입찰한 사건의 결과가 나왔어요.']])) + '</div>';
       h += '<div class="tzmap2" id="gzMap"></div>';
       var grp = {}, ord = []; pool.forEach(function(x){ var k = akey(x); if(!grp[k]){ grp[k] = []; ord.push(k); } grp[k].push(x); });
