@@ -2351,8 +2351,8 @@ function azTrack(name, p){
       if(tab !== 'open' && tab !== 'done') tab = null;
       pool = tab === 'open' ? open : (tab === 'done' ? done : []);
       var soon = open.map(function(x){ return gzDay(x.date); }).filter(function(d){ return d !== null && d >= 0; }).sort(function(a, b){ return a - b; })[0];
-      h += '<div class="tzmode"><button type="button" data-mode="open" class="live' + (tab === 'open' ? ' on' : '') + '"><span class="tzmk">LIVE</span><b>실전 모의경매</b><em>실제 입찰 전 사건에 내 입찰가를 내고, 실제 결과로 겨뤄요</em><u>' + open.length + '건' + (soon !== undefined ? ' · 가장 빠른 마감 ' + (soon === 0 ? '오늘' : 'D-' + soon) : '') + '</u></button>'
-        + '<button type="button" data-mode="done" class="study' + (tab === 'done' ? ' on' : '') + '"><span class="tzmk">연습</span><b>실제 경매로 감 익히기</b><em>이미 끝난 경매를 풀고, 바로 정답을 확인해요</em><u>' + done.length + '건 · 풀자마자 채점</u></button></div>';
+      h += '<div class="tzmode"><button type="button" data-mode="done" class="study' + (tab === 'done' ? ' on' : '') + '"><span class="tzmk">연습</span><b>실제 경매로 감 익히기</b><em>이미 끝난 경매를 풀고, 바로 정답을 확인해요</em><u>' + done.length + '건 · 풀자마자 채점</u></button>'
+        + '<button type="button" data-mode="open" class="live' + (tab === 'open' ? ' on' : '') + '"><span class="tzmk">LIVE</span><b>실전 모의경매</b><em>실제 입찰 전 사건에 내 입찰가를 내고, 실제 결과로 겨뤄요</em><u>' + open.length + '건' + (soon !== undefined ? ' · 가장 빠른 마감 ' + (soon === 0 ? '오늘' : 'D-' + soon) : '') + '</u></button></div>';
       h += '<button type="button" class="tzlearn" id="gzLearn"><i>🌱</i><span><b>경매가 처음이라 낯설다면?</b><em>배우기 탭에서 1분 퀴즈로 기초부터 익혀요</em></span><u>›</u></button>';
       if(!tab) h += '<p class="tzpick">위에서 하나를 골라 시작해요</p>';
       var lg = function(rows){ return '<div class="tzlg">' + rows.map(function(r){ return '<b>' + r[0] + '</b><span>' + r[1] + '</span>'; }).join('') + '</div>'; };
