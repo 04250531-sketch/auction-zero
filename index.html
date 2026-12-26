@@ -599,11 +599,8 @@ body.gz-open{overflow:hidden}
 .igtitle{margin-top:12px;font-size:14.5px;line-height:1.35;font-weight:800;color:#191F28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
 .igsub{width:100%;font-size:12px;color:#8B95A1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .igcta{margin-top:12px;width:100%;box-sizing:border-box;padding:10px 0;border-radius:11px;background:#F2F4F6;color:#333D4B;font-size:13px;font-weight:800;text-align:center}.igt.done{opacity:1}.igt.done .igcta{background:#E8F7EF;color:#00A661}
-.wk{width:100%;max-width:440px;align-self:center;margin-top:14px;box-sizing:border-box;padding:18px 18px 16px;border-radius:18px;background:#F7F8FA}
-.wkh{display:flex;align-items:baseline;gap:8px}.wkh b{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#191F28}.wkh span{font-size:14px;font-weight:700;color:#4E5968}
-.wkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.wkg div{padding:11px 12px;border-radius:12px;background:#fff}.wkg b{display:block;font-size:18px;font-weight:900;color:#191F28}.wkg span{font-size:12px;color:#6B7684}
-.wkx{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:#4E5968;line-height:1.7}.wkx b{color:#191F28}.wkx em{font-style:normal;font-weight:800}.wkx .r{color:#F04452}.wkx .o{color:var(--accent)}
-.wks{width:100%;max-width:440px;align-self:center;margin:26px 0 0}.wks h2{margin:0;font-size:19px;font-weight:900;color:#191F28}.wks p{margin:4px 0 0;font-size:13px;color:#8B95A1}
+.wk{width:100%;max-width:440px;align-self:center;margin-top:14px;box-sizing:border-box;padding:13px 16px;border-radius:14px;background:#F7F8FA}.wk p{margin:0;font-size:14.5px;font-weight:600;color:#333D4B}.wk p b{font-weight:900;color:var(--accent)}.wk span{display:block;margin-top:3px;font-size:12px;color:#8B95A1}
+.wks{width:100%;max-width:440px;align-self:center;margin:22px 0 0}.wks h2{margin:0;font-size:19px;font-weight:900;color:#191F28}.wks p{margin:4px 0 0;font-size:13px;color:#8B95A1}
 .wksrc{width:100%;max-width:440px;align-self:center;margin:10px 0 0;font-size:11.5px;color:#B0B8C1}
 
 .tzcn{width:100%;max-width:440px;align-self:center;margin-top:14px;display:flex;flex-direction:column;gap:12px}
@@ -635,6 +632,7 @@ body.gz-open{overflow:hidden}
 .tzbig{margin:6px 0 0;font-size:40px;font-weight:800;letter-spacing:-.04em;color:#191F28}
 .tzbig small{font-size:22px;font-weight:700}
 .tzstar{margin:6px 0 0;font-size:22px;letter-spacing:2px;color:var(--accent)}
+.tzinfo{margin:18px 0 6px;padding:2px 16px;border:1px solid #EEF0F3;border-radius:14px}.tzinfo div{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:12px 0;border-top:1px solid #F2F4F6}.tzinfo div:first-child{border-top:0}.tzinfo dt{font-size:14px;color:#8B95A1;font-weight:600}.tzinfo dd{margin:0;font-size:15px;line-height:1.5;font-weight:700;color:#191F28}
 .tzchips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
 .tzchips span,.tzchips a{background:#F2F4F6;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;color:#4E5968;text-decoration:none}
 .tz .gzin{display:flex;align-items:baseline;gap:8px;margin-top:28px;border:0;border-bottom:2px solid var(--accent);border-radius:0;background:none;padding:6px 0;width:100%}
@@ -2388,7 +2386,7 @@ function azTrack(name, p){
     if(k === 0){
       var yr = typeof c.built === 'number' ? c.built + '년 준공 · ' + (new Date().getFullYear() - c.built + 1) + '년차' : (c.built ? '미준공 건물 (사용승인 없음)' : '준공연도 확인 안 됨');
       body = gzSteps(1) + lab('1단계 · 감정가 맞히기 (1차)') + '<h1 class="tzh">' + nm + '<br>감정가는 얼마일까요?</h1><p class="tzsub" style="margin-top:4px">위치와 집 정보만 보고 맞혀 보세요. 실제 감정가와 ±' + GZ_OK + '% 안이면 맞힌 거예요.</p><p class="tzsub">' + c.where.split('·').pop().trim() + ' · 가격대 ' + gzBand(c.appraisal) + '</p>'
-        + '<div class="tzchips"><span>' + gzSz(c) + '</span>' + (c.sup ? '<span>' + gzSup(c.sup) + '</span>' : '') + '<span>' + c.floor + '</span><span>' + c.kind.replace(/\s*\(.*\)/, '') + '</span>' + (yr ? '<span class="' + (c.built ? 'y' : '') + '">' + yr + '</span>' : '') + (c.units ? '<span>' + c.units + '</span>' : '') + (c.station ? '<span class="y">' + c.station + '</span>' : '') + '</div><button type="button" class="tzlink tzarea" id="gzArea">전용 · 공급 · 평형, 뭐가 달라요?</button>'
+        + '<dl class="tzinfo">' + [['면적', gzSz(c) + (c.sup ? '<br>' + gzSup(c.sup) : '')], ['종류', c.kind.replace(/\s*\(.*\)/, '')], ['층', c.floor + (c.units ? ' · ' + c.units : '')], ['준공', yr.replace('년 준공 · ', '년 · ')], ['교통', c.station || '']].filter(function(r){ return r[1]; }).map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' + '<button type="button" class="tzlink tzarea" id="gzArea">전용 · 공급 · 평형, 뭐가 달라요?</button>'
         + '<div class="tzmap">' + (c.lat ? '<div id="gzMap1" style="height:220px"></div>' : '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + nm + ' 위치 지도" src="https://maps.google.com/maps?q=' + encodeURIComponent(c.map) + '&z=16&output=embed"></iframe>') + '<a href="https://map.naver.com/p/search/' + encodeURIComponent(c.map) + '" target="_blank" rel="noopener" data-gmap="1">크게 보기 ›</a></div>'
         + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
       cta = '<button type="button" class="tzgo" id="gzApGo" disabled>확인</button>';
@@ -2627,10 +2625,7 @@ function azTrack(name, p){
       ['2024-87514', 'r', '6억 5천', '대항력 있는 보증금', '주엽동 39평, 최저가 24%의 함정', '모자라면 낙찰자가 부담']
     ];
     if(TAB === 'news'){
-      h += '<div class="wk"><div class="wkh"><b>68%</b><span>평균 낙찰가율</span></div>'
-        + '<div class="wkg"><div><b>509채</b><span>서울·경기 낙찰</span></div><div><b>18채</b><span>감정가보다 비싸게</span></div><div><b>70채</b><span>감정가 절반 아래로</span></div><div><b>131채</b><span>보증기관 대항력 포기</span></div></div>'
-        + '<ul class="wkx"><li>가장 높게 · <b>경기 김포 아파트</b> <em class="o">593%</em></li><li>가장 낮게 · <b>서울 중랑구 빌라</b> <em class="r">2.3%</em></li></ul></div>'
-        + '<p class="wksrc">아파트·빌라·오피스텔·도시형생활주택 · 출처 대법원 법원경매정보 매각결과</p>'
+      h += '<div class="wk"><p>이번 주 서울·경기 법원에서 <b>509채</b>가 낙찰됐어요</p><span>평균 낙찰가율 68% · 가장 높게 593% · 가장 낮게 2.3%</span></div>'
         + '<div class="wks"><h2>눈여겨볼 매물</h2><p>감정가부터 직접 맞혀 보세요</p></div>';
       h += '<div class="ig">' + NEWS_PICKS.map(function(p){
         var c = GZ.filter(function(x){ return x.id === p[0]; })[0]; if(!c) return '';
@@ -2639,7 +2634,7 @@ function azTrack(name, p){
         return '<button type="button" class="igt ' + p[1] + (ok ? ' done' : '') + '" data-gzc="' + c.id + '"><span class="igtop"><em>' + reg + ' · ' + kd + '</em></span>'
           + '<b class="ignum' + (p[2].length > 4 ? ' sm' : '') + '">' + p[2] + '</b><small class="igmean">' + p[3] + '</small>'
           + '<strong class="igtitle">' + p[4] + '</strong><span class="igsub">' + p[5] + '</span>'
-          + '<span class="igcta">' + (ok ? '<span class="igok">풀었어요</span>' : '이 매물 자세히 알아보기') + '</span></button>'; }).join('') + '</div>';
+          + '<span class="igcta">' + (ok ? '<span class="igok">풀었어요</span>' : '이 매물 자세히 알아보기') + '</span></button>'; }).join('') + '</div><p class="wksrc">주간 통계: 아파트·빌라·오피스텔·도시형생활주택 · 출처 대법원 법원경매정보 매각결과</p>';
     }
     if(openSt === -2 || openSt === null) openSt = here;
     var all = STATIONS.concat([BRANCH]);
