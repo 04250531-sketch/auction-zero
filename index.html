@@ -2302,14 +2302,18 @@ function azTrack(name, p){
     + '<p style="color:#6B7684">이 앱의 면적과 평은 모두 전용 기준이에요. 공급면적은 건축물대장에서 같은 동·같은 층·같은 전용면적 세대의 \'전용 + 주거 공용(계단·복도·엘리베이터)\'으로 따로 표시해요. 지하주차장·관리실 같은 공간은 빼요. 같은 층에 비슷한 집이 여러 개면 범위로 보여 줘요.</p></div>';
   function gzMkt(c){ var it = c.comps && c.comps.it || [], sz = parseFloat(c.size) || 0, same = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; });
     return same.length ? Math.round(same.reduce(function(a, r){ return a + r[6]; }, 0) / same.length * (c.share || 1)) : 0; }
+  function gzInfo(c){
+    var yr = typeof c.built === 'number' ? c.built + '년 준공 · ' + (new Date().getFullYear() - c.built + 1) + '년차' : (c.built ? '미준공 건물 (사용승인 없음)' : '준공연도 확인 안 됨');
+    return '<dl class="tzinfo">' + [['면적', gzSz(c) + (c.sup ? '<br>' + gzSup(c.sup) : '')], ['종류', c.kind.replace(/\s*\(.*\)/, '')], ['층', c.floor + (c.units ? ' · ' + c.units : '')], ['준공', yr.replace('년 준공 · ', '년 · ')], ['교통', c.station || '']].filter(function(r){ return r[1]; }).map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+  }
   function gzComps(c, hide){ var cp = c.comps, it = cp.it || [];
     var h = '<div class="tzbox tzcps"><b>최근 실거래 <em>' + cp.at + ' 기준</em></b>';
     if(c.vol){ var v6 = c.vol[0], un = /아파트/.test(c.kind) ? '단지' : '건물';
       h += '<p class="tzvol"><b>이 ' + un + ' 최근 6개월 매매 ' + v6 + '건</b><span>' + (v6 === 0 ? '거래가 거의 없어 되팔 때 시간이 걸릴 수 있어요' : v6 <= 2 ? '거래가 드문 편이에요' : v6 < 10 ? '거래가 꾸준한 편이에요' : '거래가 활발해요') + '</span></p>'; }
     if(!it.length) h += '<span>최근 12개월 같은 단지·건물 거래가 없고, 가까운 곳에도 비슷한 집 거래가 없어요. 감정가만 보고 판단해야 하는 집이에요.</span>';
     it.forEach(function(r){ var ym = r[5].split('.');
-      h += '<div class="tzcp"><div class="tzcp-l"><b>' + r[0] + '</b><em>' + r[1] + (r[2] ? ' · ' + r[2] + 'm' + (r[9] ? ' · ' + r[9] + '년 준공' : '') : '') + '</em></div>'
-        + '<div class="tzcp-r"><strong>' + gzShort(r[6]) + '</strong><em>' + ym[0].slice(2) + '년 ' + ym[1] + '월 · ' + r[4] + '층 · 전용 ' + r[3] + '㎡</em></div></div>'; });
+      h += '<div class="tzcp"><div class="tzcp-l"><b>전용 ' + r[3] + '㎡ · ' + (r[3] / 3.3058).toFixed(1) + '평</b><em>' + String(r[0]).split(' · ')[0] + ' · ' + r[1] + (r[2] ? ' · ' + r[2] + 'm' + (r[9] ? ' · ' + r[9] + '년 준공' : '') : '') + '</em></div>'
+        + '<div class="tzcp-r"><strong>' + gzShort(r[6]) + '</strong><em>' + ym[0].slice(2) + '년 ' + ym[1] + '월 · ' + r[4] + '층</em></div></div>'; });
     var sz = parseFloat(c.size) || 0, same = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; });
     if(same.length && !hide){ var sh = c.share || 1, avg = same.reduce(function(a, r){ return a + r[6]; }, 0) / same.length * sh, d = Math.round((c.appraisal / avg - 1) * 100);
       h += '<p class="tzcp-sum">' + (sh < 1 ? '이 사건은 집의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') + ' 지분이라 거래가에 지분만큼 곱해 비교했어요. ' : '') + '감정가는 ' + (cp.st === 3 ? '근처 비슷한 평형' : '같은 평형') + ' 거래 평균' + (sh < 1 ? '의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') : '') + '(' + gzShort(Math.round(avg)) + ')보다 <b>' + (Math.abs(d) < 2 ? '거의 같아요' : '약 ' + Math.abs(d) + '% ' + (d > 0 ? '높아요' : '낮아요')) + '</b></p>'; }
@@ -2386,13 +2390,14 @@ function azTrack(name, p){
     if(k === 0){
       var yr = typeof c.built === 'number' ? c.built + '년 준공 · ' + (new Date().getFullYear() - c.built + 1) + '년차' : (c.built ? '미준공 건물 (사용승인 없음)' : '준공연도 확인 안 됨');
       body = gzSteps(1) + lab('1단계 · 감정가 맞히기 (1차)') + '<h1 class="tzh">' + nm + '<br>감정가는 얼마일까요?</h1><p class="tzsub" style="margin-top:4px">위치와 집 정보만 보고 맞혀 보세요. 실제 감정가와 ±' + GZ_OK + '% 안이면 맞힌 거예요.</p><p class="tzsub">' + c.where.split('·').pop().trim() + ' · 가격대 ' + gzBand(c.appraisal) + '</p>'
-        + '<dl class="tzinfo">' + [['면적', gzSz(c) + (c.sup ? '<br>' + gzSup(c.sup) : '')], ['종류', c.kind.replace(/\s*\(.*\)/, '')], ['층', c.floor + (c.units ? ' · ' + c.units : '')], ['준공', yr.replace('년 준공 · ', '년 · ')], ['교통', c.station || '']].filter(function(r){ return r[1]; }).map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' + '<button type="button" class="tzlink tzarea" id="gzArea">전용 · 공급 · 평형, 뭐가 달라요?</button>'
+        + gzInfo(c) + '<button type="button" class="tzlink tzarea" id="gzArea">전용 · 공급 · 평형, 뭐가 달라요?</button>'
         + '<div class="tzmap">' + (c.lat ? '<div id="gzMap1" style="height:220px"></div>' : '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + nm + ' 위치 지도" src="https://maps.google.com/maps?q=' + encodeURIComponent(c.map) + '&z=16&output=embed"></iframe>') + '<a href="https://map.naver.com/p/search/' + encodeURIComponent(c.map) + '" target="_blank" rel="noopener" data-gmap="1">크게 보기 ›</a></div>'
         + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
       cta = '<button type="button" class="tzgo" id="gzApGo" disabled>확인</button>';
     } else if(k === 1){
       var d1 = s.ap1 > c.appraisal ? '낮아요' : '높아요';
       body = gzSteps(1) + lab('1단계 · 감정가 맞히기 (2차)') + '<h1 class="tzh">아쉬워요!<br>실제 감정가는 더 ' + d1 + '</h1><p class="tzsub">내 1차 답 ' + gzWon(s.ap1) + '</p>'
+        + '<p class="tzsub" style="margin-top:18px;color:#191F28"><b>맞혀야 할 집</b> · ' + nm + ' (' + c.where.split('·').pop().trim() + ' · 가격대 ' + gzBand(c.appraisal) + ')</p>' + gzInfo(c).replace('class="tzinfo"', 'class="tzinfo" style="margin-top:8px"')
         + '<p class="tzsub" style="margin-top:14px;color:#191F28"><b>힌트: 주변 실거래가</b>를 보고 한 번 더 맞혀 보세요.</p>'
         + (c.comps ? gzComps(c, true) : (c.mktHint ? '<div class="tzbox"><b>주변 시세</b><span>' + c.mktHint + '</span></div>' : '<div class="tzbox"><span>비교할 실거래가 없는 집이에요. 위치와 면적으로 다시 생각해 보세요.</span></div>'))
         + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
