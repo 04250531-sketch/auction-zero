@@ -590,15 +590,22 @@ body.gz-open{overflow:hidden}
 
 .tzpage{width:100%;max-width:440px;align-self:center;margin:8px 0 4px}
 .ig{width:100%;max-width:440px;align-self:center;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.igt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;aspect-ratio:4/5;min-width:0;box-sizing:border-box;padding:14px;border:1px solid #EEF0F3;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(25,31,40,.05);text-align:left;font:inherit;cursor:pointer}
-.igtop{display:flex;align-items:center;gap:6px;width:100%}.igtop em{font-style:normal;font-size:16px;line-height:1.3;font-weight:800;color:#333D4B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.igtop u{text-decoration:none;margin-left:auto;flex:none;font-size:11px;font-weight:700;color:#00A661}
-.ignum{margin-top:auto;font-size:36px;line-height:1;font-weight:900;letter-spacing:-.04em}
-.igmean{font-size:11.5px;font-weight:600;color:#8B95A1}
-.igbar{display:block;width:100%;height:5px;border-radius:3px;background:#F2F4F6;overflow:hidden;margin:6px 0 8px}.igbar i{display:block;height:100%;border-radius:3px}
-.igt.r .ignum{color:#F04452}.igt.r .igbar i{background:#F04452}.igt.o .ignum{color:var(--accent)}.igt.o .igbar i{background:var(--accent)}.igt.g .ignum{color:#191F28}.igt.g .igbar i{background:#00A661}
-.igtitle{font-size:14.5px;line-height:1.35;font-weight:800;color:#191F28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.igsub{width:100%;font-size:11.5px;color:#8B95A1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.igtitle{min-height:2.7em}
-.igt.done{opacity:.6}
+.igt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;box-sizing:border-box;padding:16px 14px 14px;border:1px solid #EEF0F3;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(25,31,40,.05);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.igtop{display:flex;align-items:center;gap:6px;width:100%}.igtop em{font-style:normal;font-size:15.5px;letter-spacing:-.02em;line-height:1.3;font-weight:800;color:#333D4B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igok{display:inline-flex;align-items:center;gap:3px;margin-bottom:-2px;font-size:11.5px;font-weight:800;color:#00A661}.igok:before{content:"";width:14px;height:14px;border-radius:50%;background:#00A661 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4l2.6 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.ignum{margin-top:18px;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-.04em;white-space:nowrap}.ignum.sm{font-size:27px}
+.igmean{font-size:12px;font-weight:600;color:#8B95A1}
+.igt.r .ignum{color:#F04452}.igt.o .ignum{color:var(--accent)}.igt.g .ignum{color:#191F28}
+.igtitle{margin-top:12px;font-size:14.5px;line-height:1.35;font-weight:800;color:#191F28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.igsub{width:100%;font-size:12px;color:#8B95A1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.igcta{margin-top:12px;width:100%;box-sizing:border-box;padding:10px 0;border-radius:11px;background:#F2F4F6;color:#333D4B;font-size:13px;font-weight:800;text-align:center}.igt.done{opacity:1}.igt.done .igcta{background:#E8F7EF;color:#00A661}
+.wk{width:100%;max-width:440px;align-self:center;margin-top:14px;box-sizing:border-box;padding:18px 18px 16px;border-radius:18px;background:#F7F8FA}
+.wkh{display:flex;align-items:baseline;gap:8px}.wkh b{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.04em;color:#191F28}.wkh span{font-size:14px;font-weight:700;color:#4E5968}
+.wkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.wkg div{padding:11px 12px;border-radius:12px;background:#fff}.wkg b{display:block;font-size:18px;font-weight:900;color:#191F28}.wkg span{font-size:12px;color:#6B7684}
+.wkx{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:#4E5968;line-height:1.7}.wkx b{color:#191F28}.wkx em{font-style:normal;font-weight:800}.wkx .r{color:#F04452}.wkx .o{color:var(--accent)}
+.wks{width:100%;max-width:440px;align-self:center;margin:26px 0 0}.wks h2{margin:0;font-size:19px;font-weight:900;color:#191F28}.wks p{margin:4px 0 0;font-size:13px;color:#8B95A1}
+.wksrc{width:100%;max-width:440px;align-self:center;margin:10px 0 0;font-size:11.5px;color:#B0B8C1}
+
 .tzcn{width:100%;max-width:440px;align-self:center;margin-top:14px;display:flex;flex-direction:column;gap:12px}
 .cn{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;font:inherit;border:0;border-radius:20px;background:#fff;box-shadow:0 2px 10px rgba(25,31,40,.07);padding:18px 18px 16px;cursor:pointer}
 .cnt{display:flex;align-items:center;gap:8px}.cnt i{font-style:normal;font-weight:900;font-size:13px;color:#fff;background:#191F28;border-radius:7px;padding:2px 7px}.cnt em{font-style:normal;font-size:13px;color:#6B7684}.cnt u{text-decoration:none;margin-left:auto;font-size:12px;font-weight:700;color:#00A661}
@@ -2222,9 +2229,12 @@ function azTrack(name, p){
     if(!inTab && document.body.classList.contains('tabs-on')){ TAB = 'gz'; try{ sessionStorage.setItem('az-tab', 'gz'); }catch(e){} home(); return; }
     var m = $('gz'); if(!m){ m = document.createElement('div'); m.id = 'gz'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '낙찰가 맞히기'); document.body.appendChild(m); }
     document.body.classList.add('gz-open'); azTrack('gz_open', {});
-    gzCur = null;
+    gzCur = null; gzFrom = null;
     gzRender();
   }
+  var gzFrom = null;
+  function gzGo(id){ gzOpen(); gzFrom = 'news'; gzCur = id; gzRender(); }
+  function gzBackNews(){ gzFrom = null; gzCur = null; var tb = document.querySelector('#tabs [data-tab=news]'); if(tb){ document.body.classList.remove('gz-case'); tb.click(); } else gzClose(); }
   function gzClose(){ var m = $('gz'); if(m) m.remove(); document.body.classList.remove('gz-open', 'gz-case'); }
   function gzIn(id, ph, big){
     var nu = big ? [-10000, -1000, 1000, 10000] : [-1000, -100, 100, 1000];
@@ -2448,7 +2458,8 @@ function azTrack(name, p){
         + '</div><button type="button" class="tzlink" data-greset="' + c.id + '">이 사건 다시 풀기</button>';
       note = '<p class="tzsrc">' + (c.court || '') + ' ' + (c.caseNo || '') + ' · 법원 공개 자료를 요약한 교육용 정보예요.</p>';
       var nx = GZ.filter(function(x){ return x.id !== c.id && !(gzS[x.id] && (gzS[x.id].bid || gzS[x.id].pass)); })[0];
-      if(!gzFail(c, s)) cta = '<button type="button" class="tzgo g" id="gzNext"' + (nx ? ' data-to="' + nx.id + '"' : '') + '>' + (nx ? '다음 사건' : '목록으로') + '</button>';
+      if(gzFrom === 'news' && !gzFail(c, s)) cta = '<button type="button" class="tzgo g" id="gzNews">소식으로 돌아가기</button>';
+      else if(!gzFail(c, s)) cta = '<button type="button" class="tzgo g" id="gzNext"' + (nx ? ' data-to="' + nx.id + '"' : '') + '>' + (nx ? '다음 사건' : '목록으로') + '</button>';
     }
     m.innerHTML = '<div class="tz">' + top + '<div class="tzs">' + body + note + '</div><div class="tzcta">' + cta + '</div></div>';
     m.scrollTop = 0; gzWire(c, s);
@@ -2463,7 +2474,8 @@ function azTrack(name, p){
     return true;
   }
   function gzWire(c, s){
-    $('gzBk').onclick = function(){ if(s.step <= 2 || s.step === 7){ gzCur = null; } else { s.step = s.step - 1; gzSave(); } gzRender(); };
+    $('gzBk').onclick = function(){ if(gzFrom === 'news' && (s.step <= 2 || s.step === 7)) return gzBackNews(); if(s.step <= 2 || s.step === 7){ gzCur = null; } else { s.step = s.step - 1; gzSave(); } gzRender(); };
+    var gn = $('gzNews'); if(gn) gn.onclick = gzBackNews;
     var re = $('gzRe'); if(re) re.onclick = function(){ (s.hist = s.hist || []).push({bid: s.bid, pass: s.pass, f: s.f, min: s.mn, at: s.at}); delete s.bid; delete s.pass; s.step = 3; gzSave(); azTrack('gz_rebid', {gz_case: c.id, round: (c.fails || 0) + 1}); gzRender(); };
     if(gzBind('gzAp', 'gzApGo', 0)) $('gzApGo').onclick = function(){ var v = Number($('gzAp').getAttribute('data-v')); s.ap = v; if(s.step === 0){ s.ap1 = v; s.step = gzPct(Math.abs(v - c.appraisal), c.appraisal) <= GZ_OK ? 2 : 1; } else { s.ap2 = v; s.step = 2; } gzSave(); azTrack('gz_appraisal', {gz_case: c.id, err: gzPct(Math.abs(s.ap - c.appraisal), c.appraisal)}); gzRender(); };
     if(gzBind('gzBid', 'gzBidGo', c.min)) $('gzBidGo').onclick = function(){ s.bid = Number($('gzBid').getAttribute('data-v')); s.step = 7; s.at = new Date().toISOString(); s.f = c.fails || 0; s.mn = c.min; gzSave();
@@ -2604,15 +2616,31 @@ function azTrack(name, p){
     else h += '<button class="here" type="button" data-l="' + next + '"><span>지금 여기 · ' + (here === 'b' ? '심화' : (here + 1) + '단계 ' + stObj(here).n) + '</span><b>' + LESSONS[next].title + '</b><i aria-hidden="true">→</i></button>';
     var HOOK = [];
     for(var hi = 0; hi < LESSONS.length && LESSONS[hi].part === '실제 사례'; hi++) HOOK.push(hi);
-    var igc = function(t){ return String(t || '').replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1').replace(/<span[^>]*font-size:13px[^>]*>.*?<\/span>/g, '').replace(/<br\s*\/?>/g, ' ').replace(/<(?!\/?b>)[^>]+>/g, '').trim(); };
-    if(TAB === 'news' && HOOK.length) h += '<div class="ig">' + HOOK.map(function(k, n){ var L0 = LESSONS[k], c = L0.card || {}, sc = L0.screens || [], ln = String(c.line || '').split('→'), stat = c.kind === '주간 통계';
-      var pct = parseFloat(c.big) || 0, lowFin = /최저가/.test(ln[1] || '') && !/낙찰/.test(ln[1] || '');
-      var mean = stat ? '평균 낙찰가율' : (lowFin ? '감정가 대비 최저가' : '감정가 대비 낙찰가') + (pct > 100 ? ' · ' + Math.round(pct / 10) / 10 + '배' : '');
-      var col = pct < 50 ? 'r' : (pct > 100 ? 'o' : 'g');
-      return '<button type="button" class="igt ' + col + (isD(k) ? ' done' : '') + '" data-l="' + k + '"><span class="igtop"><em>' + (stat ? '서울·경기 · 주간 통계' : L0.pre + ' · ' + c.kind) + '</em>' + (isD(k) ? '<u>읽음</u>' : '') + '</span>'
-        + '<b class="ignum">' + c.big + '</b><small class="igmean">' + mean + '</small>'
-        + '<span class="igbar"><i style="width:' + Math.max(3, Math.min(100, pct)) + '%"></i></span>'
-        + '<strong class="igtitle">' + L0.title + '</strong><span class="igsub">' + (stat ? String(c.line || '').replace(/^\d+월\s*[\d~]+일\s*/, '') : (c.time || '')) + '</span></button>'; }).join('') + '</div>';
+    var NEWS_PICKS = [
+      ['2024-120935', 'r', '14번', '유찰 횟수', '14번 유찰된 방배동 오피스텔', '최저가는 감정가의 4%'],
+      ['2025-51042', 'r', '11%', '감정가 대비 최저가', '홍대 앞 원룸, 왜 아무도 안 살까?', '10번 유찰'],
+      ['2025-104585', 'o', '실거주', '직접 살 사람만 낙찰 가능', '토지거래허가구역 아파트 경매', '세입자 없음 · 떠안을 돈 없음'],
+      ['2008-25092-1', 'o', '18년', '이어진 경매 사건', '2008년에 시작된 경매가 아직도?', '준공 허가를 못 받은 건물'],
+      ['2025-3877', 'o', '1/2', '지분만 매각', '빌라 반쪽만 사면 어떻게 될까?', '다른 주인에게 우선권'],
+      ['2025-33863', 'r', '4%', '감정가 대비 최저가', '9번 유찰, 그래도 안 팔리는 이유', '보증금 1억 7,500만 · 대항력'],
+      ['2026-70546', 'o', '방 3개?', '가벽으로 나눈 원룸형', '방 3개라더니 도시형생활주택?', '대출 받기 어려움'],
+      ['2024-87514', 'r', '6억 5천', '대항력 있는 보증금', '주엽동 39평, 최저가 24%의 함정', '모자라면 낙찰자가 부담']
+    ];
+    if(TAB === 'news'){
+      h += '<div class="wk"><div class="wkh"><b>68%</b><span>평균 낙찰가율</span></div>'
+        + '<div class="wkg"><div><b>509채</b><span>서울·경기 낙찰</span></div><div><b>18채</b><span>감정가보다 비싸게</span></div><div><b>70채</b><span>감정가 절반 아래로</span></div><div><b>131채</b><span>보증기관 대항력 포기</span></div></div>'
+        + '<ul class="wkx"><li>가장 높게 · <b>경기 김포 아파트</b> <em class="o">593%</em></li><li>가장 낮게 · <b>서울 중랑구 빌라</b> <em class="r">2.3%</em></li></ul></div>'
+        + '<p class="wksrc">아파트·빌라·오피스텔·도시형생활주택 · 출처 대법원 법원경매정보 매각결과</p>'
+        + '<div class="wks"><h2>눈여겨볼 매물</h2><p>감정가부터 직접 맞혀 보세요</p></div>';
+      h += '<div class="ig">' + NEWS_PICKS.map(function(p){
+        var c = GZ.filter(function(x){ return x.id === p[0]; })[0]; if(!c) return '';
+        var st = gzS[c.id], ok = !!(st && (st.bid || st.pass)), reg = String(c.where || '').split(' · ')[0].split(' ').slice(0, 2).join(' ');
+        var kd = c.kind.indexOf('도시형') >= 0 ? '도시형' : (c.kind.indexOf('오피스텔') >= 0 ? '오피스텔' : (c.kind.indexOf('빌라') >= 0 ? '빌라' : '아파트'));
+        return '<button type="button" class="igt ' + p[1] + (ok ? ' done' : '') + '" data-gzc="' + c.id + '"><span class="igtop"><em>' + reg + ' · ' + kd + '</em></span>'
+          + '<b class="ignum' + (p[2].length > 4 ? ' sm' : '') + '">' + p[2] + '</b><small class="igmean">' + p[3] + '</small>'
+          + '<strong class="igtitle">' + p[4] + '</strong><span class="igsub">' + p[5] + '</span>'
+          + '<span class="igcta">' + (ok ? '<span class="igok">풀었어요</span>' : '이 매물 자세히 알아보기') + '</span></button>'; }).join('') + '</div>';
+    }
     if(openSt === -2 || openSt === null) openSt = here;
     var all = STATIONS.concat([BRANCH]);
     var stDoneN = function(s){ return s.ids.filter(isD).length; };
@@ -2641,6 +2669,7 @@ function azTrack(name, p){
     Array.prototype.forEach.call(txt.querySelectorAll('[data-st]'), function(b){
       b.addEventListener('click', function(){ var v = b.dataset.st === 'b' ? 'b' : Number(b.dataset.st); openSt = v; home(); });
     });
+    Array.prototype.forEach.call(txt.querySelectorAll('[data-gzc]'), function(b){ b.addEventListener('click', function(){ azTrack('news_case', {gz_case: b.dataset.gzc}); gzGo(b.dataset.gzc); }); });
     Array.prototype.forEach.call(txt.querySelectorAll('[data-l]'), function(b){ b.addEventListener('click', function(){ start(Number(b.dataset.l)); }); });
     Array.prototype.forEach.call(txt.querySelectorAll('.igm'), function(m0){ m0.addEventListener('scroll', function(){ var j = Math.round(m0.scrollLeft / m0.clientWidth); Array.prototype.forEach.call(m0.nextElementSibling.children, function(d, q){ d.className = q === j ? 'on' : ''; }); }, {passive: true}); });
     var ln = $('line'), sel = ln && ln.querySelector('.sel'); if(sel) ln.scrollLeft = Math.max(0, sel.offsetLeft - ln.clientWidth / 2 + sel.offsetWidth / 2);
