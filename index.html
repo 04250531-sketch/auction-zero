@@ -672,6 +672,11 @@ body.gz-open{overflow:hidden}
 .tzhot{margin-top:22px}.tzhots{display:flex;gap:10px;overflow-x:auto;margin:10px -24px 0;padding:0 24px 4px;scrollbar-width:none}.tzhots::-webkit-scrollbar{display:none}
 .tzhc{flex:none;width:184px;text-align:left;border:0;background:#F2FBF6;border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
 .tzhc b{font-size:15.5px;color:#191F28}.tzhc em{font-style:normal;font-size:12.5px;color:#6B7684}.tzhd{font-size:12px;font-weight:800;color:#00A661}.tzhq{margin-top:6px;font-size:13px;font-weight:700;color:#191F28}
+.tzpass{display:block;width:100%;margin-top:18px;text-align:left;border:1.5px dashed #D1D6DB;background:#fff;border-radius:14px;padding:14px 16px;cursor:pointer}
+.tzpass b{display:block;font-size:15px;color:#191F28}.tzpass span{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:#6B7684}
+.tz{position:relative}.tzmy{position:absolute;top:18px;right:20px;z-index:3;border:0;background:#F2F4F6;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:#191F28;cursor:pointer}
+.tzmy em{font-style:normal;margin-left:6px;background:var(--accent);color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
+.tzstat{display:flex;gap:10px;margin-top:20px}.tzstat div{flex:1;background:#F9FAFB;border-radius:14px;padding:14px 12px}.tzstat b{display:block;font-size:24px;color:#191F28}.tzstat b small{font-size:14px;color:#8B95A1}.tzstat span{font-size:12.5px;color:#6B7684}
 .tzgrp{margin-top:26px}
 .tzgh{display:flex;align-items:baseline;gap:6px;margin:0;padding-bottom:4px;font-size:15px;font-weight:800;color:#191F28}
 .tzgh em{font-style:normal;font-weight:600;color:#8B95A1;font-size:13px}
@@ -2011,7 +2016,7 @@ function azTrack(name, p){
   function ntfValid(c){ var e = c.querySelector('.ntf-e').value.trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && c.querySelector('.ntf-c').checked; }
   /* ---------- 낙찰가 맞히기 ---------- */
   /* GZ 항목 형식(월·목 작업용): id, rt(권리 화면 제목 두 줄, \n 줄바꿈, 예 '떠안을 돈이\n있어요'), rs(권리 요약 3줄, 각 15자 안팎), tone('ok' 깨끗 / 'warn' 주의 / 'bad' 떠안을 돈 있음),
-     court, caseNo, chk(명세서 확인일), name(괄호 없이 짧게, 예 '방배동 오피스텔'. 평을 쓸 땐 전용 기준 '화정동 전용 18평' = 전용㎡÷3.3058 반올림, 공급 '34평형' 표기 금지), where, map, kind, size(전용면적만, 예 '84.99㎡'. 평형 괄호 금지. 앱이 '전용 84.99㎡ · 25.7평'으로 표시), [API 주소 정정 12/24: 연립다세대 매매는 /1613000/RTMSDataSvcRHTrade2/getRTMSDataSvcRHTrade2 (예약 작업 지시문의 RTMSDataSvcRHTrade는 옛 주소라 '등록되지 않은 키'가 남). 전월세는 RTMSDataSvcRHRent·RTMSDataSvcOffiRent·RTMSDataSvcAptRent 사용 가능] share(지분 사건이면 지분 비율, 예 0.5 — 시세 비교에 곱함), sup(공급면적 ㎡ 숫자, 같은 층 세대마다 다르면 [최소, 최대]. 건축물대장 전유공용면적 API로 같은 동·같은 층·같은 전용면적 세대의 전유 + 지상 주거공용(계단·복도·승강기·벽체, 주차장·관리실·대피소·기계실 등 제외). 확인 못 하면 생략. 호출: 실거래가와 같은 키로 apis.data.go.kr /1613000/BldRgstHubService/getBrExposPubuseAreaInfo?sigunguCd&bjdongCd(법정동코드 뒤 5자리, pip PublicDataReader의 code_bdong())&platGbCd=0&bun·ji(4자리)&dongNm='601동'&numOfRows=100&_type=json, 호수는 쓰지도 저장하지도 않음), floor, built(사용승인 연도 숫자, 감정평가서 기준. 미준공이면 '미준공'. 확인 못 하면 생략 → 화면에 '준공연도 확인 안 됨'), units(아파트 단지 규모 '224세대 · 2개동'), station(가까운 역 '회룡역 도보 약 3분'), vol([최근 6개월, 12개월] 같은 단지·건물 매매 건수, comps와 같은 기준일·같은 제외 규칙. 단지를 못 찾으면 생략), lat/lng(건물 좌표), comps(시세 힌트: {at:'12월 21일'(조사 기준일), st:1~4, it:[[라벨, 단지명, 거리m, 전용㎡, 층, 'YYYY.M', 금액원, lat, lng, 준공연도]]}, 있으면 mktHint 대신 표시), extra, appraisal, mktHint, fails, min, date, reveal, rights[](명세서 자세히), clue(마지막 힌트 2~3문장),
+     court, caseNo, chk(명세서 확인일), name(괄호 없이 짧게, 예 '방배동 오피스텔'. 평을 쓸 땐 전용 기준 '화정동 전용 18평' = 전용㎡÷3.3058 반올림, 공급 '34평형' 표기 금지), where, map, kind, size(전용면적만, 예 '84.99㎡'. 평형 괄호 금지. 앱이 '전용 84.99㎡ · 25.7평'으로 표시), [12/26 흐름 변경: 1단계 감정가 맞히기(±10% 안이면 맞힘, 틀리면 시세 힌트 보고 2차, 그래도 틀리면 정답 공개) → 2단계 모의 경매(경매 진행·권리·종합 → 낙찰가 입력 또는 '유찰 기다리기'). 피드백 시트 guess 행 중 JSON에 pass:1이 있는 행은 '유찰 기다리기' 선택이라 crowd 평균·bids에서 빼고 crowd.pass(개수)로만 센다] [API 주소 정정 12/24: 연립다세대 매매는 /1613000/RTMSDataSvcRHTrade2/getRTMSDataSvcRHTrade2 (예약 작업 지시문의 RTMSDataSvcRHTrade는 옛 주소라 '등록되지 않은 키'가 남). 전월세는 RTMSDataSvcRHRent·RTMSDataSvcOffiRent·RTMSDataSvcAptRent 사용 가능] share(지분 사건이면 지분 비율, 예 0.5 — 시세 비교에 곱함), sup(공급면적 ㎡ 숫자, 같은 층 세대마다 다르면 [최소, 최대]. 건축물대장 전유공용면적 API로 같은 동·같은 층·같은 전용면적 세대의 전유 + 지상 주거공용(계단·복도·승강기·벽체, 주차장·관리실·대피소·기계실 등 제외). 확인 못 하면 생략. 호출: 실거래가와 같은 키로 apis.data.go.kr /1613000/BldRgstHubService/getBrExposPubuseAreaInfo?sigunguCd&bjdongCd(법정동코드 뒤 5자리, pip PublicDataReader의 code_bdong())&platGbCd=0&bun·ji(4자리)&dongNm='601동'&numOfRows=100&_type=json, 호수는 쓰지도 저장하지도 않음), floor, built(사용승인 연도 숫자, 감정평가서 기준. 미준공이면 '미준공'. 확인 못 하면 생략 → 화면에 '준공연도 확인 안 됨'), units(아파트 단지 규모 '224세대 · 2개동'), station(가까운 역 '회룡역 도보 약 3분'), vol([최근 6개월, 12개월] 같은 단지·건물 매매 건수, comps와 같은 기준일·같은 제외 규칙. 단지를 못 찾으면 생략), lat/lng(건물 좌표), comps(시세 힌트: {at:'12월 21일'(조사 기준일), st:1~4, it:[[라벨, 단지명, 거리m, 전용㎡, 층, 'YYYY.M', 금액원, lat, lng, 준공연도]]}, 있으면 mktHint 대신 표시), extra, appraisal, mktHint, fails, min, date, reveal, rights[](명세서 자세히), clue(마지막 힌트 2~3문장),
      answer(원, 결과 전 null), post[](결과 해설 2~3줄), ctx(같은 주 평균), crowd{n, avg, at, bids[]}. 화면은 한 화면 한 메시지: 문장은 짧게. */
   var GZ = [
     {id:'2026-71565',sup:103.11,vol:[4,4],compsPrev:[{"at":"12월 21일","st":1,"it":[["같은 단지 · 같은 평형","회룡한주6차",0,84.99,11,"2026.8",380000000,0,0,0],["같은 단지 · 같은 평형","회룡한주6차",0,84.99,20,"2026.7",375000000,0,0,0]]}],comps:{"at":"12월 24일","st":1,"it":[["같은 단지 · 같은 평형","회룡한주6차",0,84.99,11,"2026.8",380000000,0,0,0],["같은 단지 · 같은 평형","회룡한주6차",0,84.99,20,"2026.7",375000000,0,0,0]]},lat:37.723701,lng:127.047713,station:'회룡역 도보 약 2분',units:'224세대 · 2개동', rt:"세입자가 있지만\n먼저 받아가요", rs:["세입자 보증금 2억 8,500만", "대항력 있음 · 배당 신청함", "보증금보다 싸면 차액 부담"], tone:'warn', court:'의정부지방법원', caseNo:'2026타경71565', chk:'2026.12.21', name:'호원동 전용 26평', where:'경기 의정부시 호원동 · 회룡한주아파트', map:'경기도 의정부시 호원동 428', kind:'아파트 (24층)', size:'84.99㎡', floor:'601동 23층', built:1997, extra:'회룡역 생활권 아파트 단지',
@@ -2180,7 +2185,8 @@ function azTrack(name, p){
   function gzStars(err){ return err <= 5 ? 3 : err <= 12 ? 2 : err <= 25 ? 1 : 0; }
   function gzOf(id){ return gzS[id] || (gzS[id] = {step: 0}); }
   /* 유찰 감지: 입찰할 때의 유찰 횟수(s.f)보다 지금 사건 데이터의 fails가 크면 그 사이 유찰된 것 */
-  function gzFail(c, s){ if(!s || !s.bid || c.answer) return false; if(s.f === undefined){ s.f = c.fails || 0; s.mn = c.min; gzSave(); } return (c.fails || 0) > s.f; }
+  var GZ_OK = 10; // 감정가 '맞힘' 기준: ±10% 이내
+  function gzFail(c, s){ if(!s || !(s.bid || s.pass) || c.answer) return false; if(s.f === undefined){ s.f = c.fails || 0; s.mn = c.min; gzSave(); } return (c.fails || 0) > s.f; }
   function gzKind(k){ var m = [['도시형생활주택','dosi'],['오피스텔','officetel'],['빌라','villa']]; for(var i = 0; i < m.length; i++){ if(k.indexOf(m[i][0]) >= 0) return k.replace(m[i][0], '<button class="term" type="button" data-term="' + m[i][1] + '">' + m[i][0] + '</button>'); } return k; }
   function gzOpen(inTab){
     closeSumModal();
@@ -2204,22 +2210,24 @@ function azTrack(name, p){
     return out + '<p class="gzctx" style="margin-top:6px">' + (cr.at ? cr.at + ' 기준 · ' : '') + '앱에 남겨진 예측을 모은 숫자예요.</p></div>';
   }
   function gzT(t){ return t.replace(/\n/g, '<br>'); }
+  var gzMe = false;
   var gzReg = 'all'; try{ gzReg = sessionStorage.getItem('az-reg') || 'all'; }catch(e){}
   function gzArea(x){ var w = x.where.split('·')[0].trim().split(/\s+/); return {r: w[0], a: w[1] || w[0]}; }
   function gzDay(d){ var mm = /(\d+)월\s*(\d+)일/.exec(d || ''); if(!mm) return null; var now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), t = new Date(now.getFullYear(), Number(mm[1]) - 1, Number(mm[2]));
     if(t - t0 > 180 * 864e5) t.setFullYear(t.getFullYear() - 1); else if(t0 - t > 180 * 864e5) t.setFullYear(t.getFullYear() + 1); return Math.round((t - t0) / 864e5); }
   function gzEnded(x){ var d = gzDay(x.date); return !!x.answer || (d !== null && d < 0 && !gzFail(x, gzS[x.id] || {})); }
   function gzBadge(x){ var st = gzS[x.id] || {};
-    if(x.answer) return st.bid ? ['내 결과 보기', 'ok'] : ['정답 보기', 'ok'];
+    if(x.answer) return (st.bid || st.pass) ? ['내 결과 보기', 'ok'] : ['정답 보기', 'ok'];
     if(gzFail(x, st)) return ['유찰 · 다시 입찰', 'hot'];
     var d = gzDay(x.date);
     if(d !== null && d < 0) return ['결과 정리 중', 'mute'];
+    if(st.pass) return ['유찰 기다리는 중', 'done'];
     if(st.bid) return ['입찰 완료', 'done'];
     if(d === null) return ['입찰일 미정', 'mute'];
     if(d === 0) return ['오늘 입찰', 'hot']; return ['입찰 D-' + d, '']; }
-  function gzBand(n){ var e = n / 1e8; if(e < 1) return '1억 미만'; if(e < 2) return '1~2억'; if(e < 4) return '2~4억'; if(e < 6) return '4~6억'; if(e < 10) return '6~10억'; return '10억 이상'; }
+  function gzBand(n){ var e = n / 1e8; if(e < 1) return '1억 미만'; if(e < 5) return '1~5억'; if(e < 10) return '5~10억'; return '10억 이상'; }
   function gzShort(n){ if(n >= 1e8){ var v = n / 1e8; return (v >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100) + '억'; } return Math.round(n / 1e4).toLocaleString('ko-KR') + '만'; }
-  var GZH = ['주변 시세', '경매 진행', '권리', '종합'];
+  var GZH = ['감정가 맞히기', '경매 진행', '권리', '입찰'];
   function gzSteps(k){ return '<div class="tzsteps">' + GZH.map(function(h, i){ return '<span class="' + (i + 1 < k ? 'd' : (i + 1 === k ? 'c' : '')) + '">' + h + '</span>'; }).join('') + '</div>'; }
   function gzSheet(html){ var d = document.createElement('div'); d.className = 'tzsh'; d.innerHTML = '<div class="tzsh-b"></div><div class="tzsh-p"><button type="button" class="tzsh-x" aria-label="닫기">×</button>' + html + '</div>';
     document.body.appendChild(d); requestAnimationFrame(function(){ d.classList.add('on'); });
@@ -2257,7 +2265,7 @@ function azTrack(name, p){
     + '<p style="color:#6B7684">이 앱의 면적과 평은 모두 전용 기준이에요. 공급면적은 건축물대장에서 같은 동·같은 층·같은 전용면적 세대의 \'전용 + 주거 공용(계단·복도·엘리베이터)\'으로 따로 표시해요. 지하주차장·관리실 같은 공간은 빼요. 같은 층에 비슷한 집이 여러 개면 범위로 보여 줘요.</p></div>';
   function gzMkt(c){ var it = c.comps && c.comps.it || [], sz = parseFloat(c.size) || 0, same = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; });
     return same.length ? Math.round(same.reduce(function(a, r){ return a + r[6]; }, 0) / same.length * (c.share || 1)) : 0; }
-  function gzComps(c){ var cp = c.comps, it = cp.it || [];
+  function gzComps(c, hide){ var cp = c.comps, it = cp.it || [];
     var h = '<div class="tzbox tzcps"><b>최근 실거래 <em>' + cp.at + ' 기준</em></b>';
     if(c.vol){ var v6 = c.vol[0], un = /아파트/.test(c.kind) ? '단지' : '건물';
       h += '<p class="tzvol"><b>이 ' + un + ' 최근 6개월 매매 ' + v6 + '건</b><span>' + (v6 === 0 ? '거래가 거의 없어 되팔 때 시간이 걸릴 수 있어요' : v6 <= 2 ? '거래가 드문 편이에요' : v6 < 10 ? '거래가 꾸준한 편이에요' : '거래가 활발해요') + '</span></p>'; }
@@ -2266,7 +2274,7 @@ function azTrack(name, p){
       h += '<div class="tzcp"><div class="tzcp-l"><b>' + r[0] + '</b><em>' + r[1] + (r[2] ? ' · ' + r[2] + 'm' + (r[9] ? ' · ' + r[9] + '년 준공' : '') : '') + '</em></div>'
         + '<div class="tzcp-r"><strong>' + gzShort(r[6]) + '</strong><em>' + ym[0].slice(2) + '년 ' + ym[1] + '월 · ' + r[4] + '층 · 전용 ' + r[3] + '㎡</em></div></div>'; });
     var sz = parseFloat(c.size) || 0, same = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; });
-    if(same.length){ var sh = c.share || 1, avg = same.reduce(function(a, r){ return a + r[6]; }, 0) / same.length * sh, d = Math.round((c.appraisal / avg - 1) * 100);
+    if(same.length && !hide){ var sh = c.share || 1, avg = same.reduce(function(a, r){ return a + r[6]; }, 0) / same.length * sh, d = Math.round((c.appraisal / avg - 1) * 100);
       h += '<p class="tzcp-sum">' + (sh < 1 ? '이 사건은 집의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') + ' 지분이라 거래가에 지분만큼 곱해 비교했어요. ' : '') + '감정가는 ' + (cp.st === 3 ? '근처 비슷한 평형' : '같은 평형') + ' 거래 평균' + (sh < 1 ? '의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') : '') + '(' + gzShort(Math.round(avg)) + ')보다 <b>' + (Math.abs(d) < 2 ? '거의 같아요' : '약 ' + Math.abs(d) + '% ' + (d > 0 ? '높아요' : '낮아요')) + '</b></p>'; }
     if(it.some(function(r){ return r[7]; }) && c.lat) h += '<div id="gzMapC" style="height:170px;border-radius:12px;overflow:hidden;margin-top:12px"></div>';
     return h + '<p class="tzsrc" style="margin:10px 0 0">국토부 실거래가 · 입찰 전에 공개된 거래만 보여줘요</p></div>'; }
@@ -2281,22 +2289,31 @@ function azTrack(name, p){
       var card = function(x){ var bd = gzBadge(x), ic = /오피스텔|도시형/.test(x.kind) ? '🏢' : (/빌라|다세대|연립/.test(x.kind) ? '🏘️' : '🏠');
         var st0 = gzS[x.id] || {}, meta = x.kind.replace(/\s*\(.*\)/, '') + ' · ' + (st0.ap ? '감정가 ' + gzShort(x.appraisal) : gzBand(x.appraisal) + ' 집') + (x.fails ? ' · 유찰 ' + x.fails + '번' : '');
         return '<button type="button" class="tzit" data-gid="' + x.id + '"><span class="tzic">' + ic + '</span><span class="tzt"><b>' + x.name.replace(/\s*\(.*\)$/, '') + '</b><em>' + meta + '</em></span><span class="tzb ' + bd[1] + '">' + bd[0] + '</span></button>'; };
-      var h = '<div class="tz"><div class="tzs">';
+      var myN = GZ.filter(function(x){ var q = gzS[x.id] || {}; return q.bid || q.pass || (q.hist && q.hist.length); });
+      if(gzMe){ var mres = myN.filter(function(x){ return x.answer || gzFail(x, gzS[x.id]); }), mwait = myN.filter(function(x){ return mres.indexOf(x) < 0; });
+        var apd = GZ.filter(function(x){ return (gzS[x.id] || {}).ap1 !== undefined && (gzS[x.id] || {}).step >= 2; }), apok = apd.filter(function(x){ var q = gzS[x.id]; return gzPct(Math.abs(q.ap - x.appraisal), x.appraisal) <= GZ_OK; });
+        var hm = '<div class="tz"><div class="tzbar"><button type="button" id="gzMeBk" aria-label="뒤로">←</button></div><div class="tzs"><h1 class="tzh">내 모의 경매</h1>'
+          + '<div class="tzstat"><div><b>' + myN.length + '</b><span>입찰·유찰 예측</span></div><div><b>' + apok.length + '<small>/' + apd.length + '</small></b><span>감정가 맞힘</span></div><div><b>' + mres.length + '</b><span>결과 나옴</span></div></div>';
+        if(!myN.length) hm += '<p class="tzsub" style="margin-top:24px">아직 입찰한 사건이 없어요. 목록에서 사건을 골라 감정가부터 맞혀 보세요.</p>';
+        if(mres.length) hm += '<div class="tzgrp"><p class="tzgh">결과가 나온 내 사건<em>' + mres.length + '</em></p>' + mres.map(card).join('') + '</div>';
+        if(mwait.length) hm += '<div class="tzgrp"><p class="tzgh">결과를 기다리는 내 사건<em>' + mwait.length + '</em></p>' + mwait.map(card).join('') + '</div>';
+        m.innerHTML = hm + '</div></div>'; m.scrollTop = 0;
+        $('gzMeBk').onclick = function(){ gzMe = false; gzRender(); };
+        [].forEach.call(m.querySelectorAll('[data-gid]'), function(b){ b.onclick = function(){ gzMe = false; gzCur = b.getAttribute('data-gid'); var s0 = gzOf(gzCur); if(s0.bid || s0.pass) s0.step = 7; gzRender(); }; });
+        return; }
+      var h = '<div class="tz"><button type="button" class="tzmy" id="gzMy">내 입찰' + (myN.length ? '<em>' + myN.length + '</em>' : '') + '</button><div class="tzs">';
       if(gzReg === 'all') h += '<h1 class="tzh">어느 동네 경매를<br>맞혀 볼까요?</h1><p class="tzsub">지도 숫자는 동네별 사건 수예요. 누르면 그 동네만 보여요</p>';
       else h += '<button type="button" class="tzall" data-reg="' + back + '">← ' + (back === 'all' ? '전체 지역' : '서울 전체') + '</button><h1 class="tzh" style="margin-top:10px">' + gzReg + ' <span style="color:var(--accent)">' + pool.length + '건</span></h1>';
       var all = pool, open = all.filter(function(x){ return !gzEnded(x); }), done = all.filter(gzEnded);
       var hot = gzReg === 'all' ? GZ.filter(function(x){ var d = gzDay(x.date); return x.answer && d !== null && d >= -10; }).sort(function(p, q){ return gzDay(q.date) - gzDay(p.date); }).slice(0, 8) : [];
       if(hot.length) h += '<div class="tzhot"><p class="tzgh">따끈따끈한 낙찰 소식<em>최근 열흘</em></p><div class="tzhots">' + hot.map(function(x){ var q = gzS[x.id] || {};
-        return '<button type="button" class="tzhc" data-gid="' + x.id + '"><span class="tzhd">' + x.date + ' 낙찰</span><b>' + x.name.replace(/\s*\(.*\)$/, '') + '</b><em>' + gzArea(x).r + ' ' + gzArea(x).a + ' · ' + gzBand(x.appraisal) + ' 집</em><span class="tzhq">' + (q.bid ? '내 결과 보기 →' : '얼마에 팔렸을까? →') + '</span></button>'; }).join('') + '</div></div>';
+        return '<button type="button" class="tzhc" data-gid="' + x.id + '"><span class="tzhd">' + x.date + ' 낙찰</span><b>' + x.name.replace(/\s*\(.*\)$/, '') + '</b><em>' + gzArea(x).r + ' ' + gzArea(x).a + ' · ' + gzBand(x.appraisal) + ' 집</em><span class="tzhq">' + ((q.bid || q.pass) ? '내 결과 보기 →' : '얼마에 팔렸을까? →') + '</span></button>'; }).join('') + '</div></div>';
       var tab = 'open'; try{ tab = sessionStorage.getItem('az-tab') || 'open'; }catch(e){}
       if(tab === 'open' && !open.length) tab = 'done'; if(tab === 'done' && !done.length) tab = 'open';
       pool = tab === 'open' ? open : done;
       h += '<div class="tztab"><button type="button" data-tab="open" class="' + (tab === 'open' ? 'on' : '') + '">아직 경매 전<em>' + open.length + '</em></button><button type="button" data-tab="done" class="' + (tab === 'done' ? 'on' : '') + '">경매 끝<em>' + done.length + '</em></button></div>';
       h += '<p class="tztabd">' + (tab === 'open' ? '실제 법원 입찰일이 아직 안 된 사건이에요. 지금은 아무도 낙찰가를 몰라요. 미리 맞혀 두면 입찰일 다음 날 실제 결과로 채점해 드려요.' : '실제 법원 입찰이 끝난 사건이에요. <b>정답 보기</b>는 낙찰가가 나와서 풀자마자 정답을 볼 수 있고, <b>결과 정리 중</b>은 법원 결과를 확인하고 있는 사건이에요.') + '</p>';
       h += '<div class="tzmap2" id="gzMap"></div>';
-      var mine = pool.filter(function(x){ var q = gzS[x.id] || {}; return q.bid || (q.hist && q.hist.length); });
-      if(mine.length) h += '<div class="tzgrp me"><p class="tzgh">내가 입찰한 사건<em>' + mine.length + '</em></p>' + mine.map(card).join('') + '</div>';
-      pool = pool.filter(function(x){ return mine.indexOf(x) < 0; });
       var grp = {}, ord = []; pool.forEach(function(x){ var k = akey(x); if(!grp[k]){ grp[k] = []; ord.push(k); } grp[k].push(x); });
       ord.sort(function(p, q){ return grp[q].length - grp[p].length; });
       ord.forEach(function(k){ grp[k].sort(function(p, q){ return tab === 'open' ? (gzDay(p.date) || 0) - (gzDay(q.date) || 0) : (q.answer ? 1 : 0) - (p.answer ? 1 : 0); }); h += '<div class="tzgrp">' + (gzReg === 'all' || gzReg === '서울' ? '<p class="tzgh">' + k + '<em>' + grp[k].length + '</em></p>' : '') + grp[k].map(card).join('') + '</div>'; });
@@ -2305,49 +2322,64 @@ function azTrack(name, p){
       m.innerHTML = h; m.scrollTop = 0;
       var setReg = function(r){ gzReg = r; try{ sessionStorage.setItem('az-reg', gzReg); }catch(e){} gzRender(); };
       [].forEach.call(m.querySelectorAll('[data-reg]'), function(b){ b.onclick = function(){ setReg(b.getAttribute('data-reg')); }; });
+      var my = $('gzMy'); if(my) my.onclick = function(){ gzMe = true; azTrack('gz_mypage', {}); gzRender(); };
       [].forEach.call(m.querySelectorAll('[data-tab]'), function(b){ b.onclick = function(){ try{ sessionStorage.setItem('az-tab', b.getAttribute('data-tab')); }catch(e){} azTrack('gz_tab', {tab: b.getAttribute('data-tab')}); gzRender(); }; });
-      var openCase = function(id){ gzCur = id; var s0 = gzOf(gzCur); if(s0.bid) s0.step = 6; gzRender(); };
+      var openCase = function(id){ gzCur = id; var s0 = gzOf(gzCur); if(s0.bid || s0.pass) s0.step = 7; gzRender(); };
       [].forEach.call(m.querySelectorAll('[data-gid]'), function(b){ b.onclick = function(){ openCase(b.getAttribute('data-gid')); }; });
       gzMap(pool, akey, setReg, openCase);
       return;
     }
     var c = GZ.filter(function(x){ return x.id === gzCur; })[0], s = gzOf(c.id);
-    if(s.bid) s.step = 6; else if(s.step > 5) s.step = 5;
+    if(!s.v){ if(s.step >= 1 && !s.bid) s.step += 1; s.v = 2; }
+    if(s.bid || s.pass) s.step = 7; else if(s.step > 6) s.step = 6;
     var k = s.step, big = c.appraisal > 1e9, nm = c.name.replace(/\s*\(.*\)$/, '');
     var top = '<div class="tzbar"><button type="button" id="gzBk" aria-label="뒤로">←</button></div>';
     var body = '', cta = '', note = '';
     var lab = function(t){ return '<p class="tzk">' + t + '</p>'; };
     if(k === 0){
       var yr = typeof c.built === 'number' ? c.built + '년 준공 · ' + (new Date().getFullYear() - c.built + 1) + '년차' : (c.built ? '미준공 건물 (사용승인 없음)' : '준공연도 확인 안 됨');
-      body = gzSteps(0) + lab('먼저, 감정가 맞히기') + '<h1 class="tzh">' + nm + '<br>감정가는 얼마일까요?</h1><p class="tzsub">' + c.where.split('·').pop().trim() + ' · 가격대 ' + gzBand(c.appraisal) + '</p>'
+      body = gzSteps(1) + lab('1단계 · 감정가 맞히기 (1차)') + '<h1 class="tzh">' + nm + '<br>감정가는 얼마일까요?</h1><p class="tzsub" style="margin-top:4px">위치와 집 정보만 보고 맞혀 보세요. 실제 감정가와 ±' + GZ_OK + '% 안이면 맞힌 거예요.</p><p class="tzsub">' + c.where.split('·').pop().trim() + ' · 가격대 ' + gzBand(c.appraisal) + '</p>'
         + '<div class="tzchips"><span>' + gzSz(c) + '</span>' + (c.sup ? '<span>' + gzSup(c.sup) + '</span>' : '') + '<span>' + c.floor + '</span><span>' + c.kind.replace(/\s*\(.*\)/, '') + '</span>' + (yr ? '<span class="' + (c.built ? 'y' : '') + '">' + yr + '</span>' : '') + (c.units ? '<span>' + c.units + '</span>' : '') + (c.station ? '<span class="y">' + c.station + '</span>' : '') + '</div><button type="button" class="tzlink tzarea" id="gzArea">전용 · 공급 · 평형, 뭐가 달라요?</button>'
         + '<div class="tzmap">' + (c.lat ? '<div id="gzMap1" style="height:220px"></div>' : '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + nm + ' 위치 지도" src="https://maps.google.com/maps?q=' + encodeURIComponent(c.map) + '&z=16&output=embed"></iframe>') + '<a href="https://map.naver.com/p/search/' + encodeURIComponent(c.map) + '" target="_blank" rel="noopener" data-gmap="1">크게 보기 ›</a></div>'
         + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
       cta = '<button type="button" class="tzgo" id="gzApGo" disabled>확인</button>';
     } else if(k === 1){
-      var err = gzPct(Math.abs(s.ap - c.appraisal), c.appraisal), st = gzStars(err);
-      body = gzSteps(1) + lab('힌트 1 · 감정가와 주변 시세') + '<p class="tzbig">' + gzWon(c.appraisal).replace(/ 원$/, '') + '<small> 원</small></p><p class="tzstar">' + '★★★'.slice(0, st) + '☆☆☆'.slice(0, 3 - st) + '</p>'
-        + '<p class="tzsub">' + (err < 1 ? '거의 정확해요!' : '내 답보다 ' + err + '% ' + (c.appraisal > s.ap ? '높았어요' : '낮았어요')) + '</p>'
-        + (c.comps ? gzComps(c) : (c.mktHint ? '<div class="tzbox"><b>주변 시세</b><span>' + c.mktHint + '</span></div>' : ''));
-      cta = '<button type="button" class="tzgo" data-gnext="2">다음 힌트 · 경매 진행</button>';
+      var d1 = s.ap1 > c.appraisal ? '낮아요' : '높아요';
+      body = gzSteps(1) + lab('1단계 · 감정가 맞히기 (2차)') + '<h1 class="tzh">아쉬워요!<br>실제 감정가는 더 ' + d1 + '</h1><p class="tzsub">내 1차 답 ' + gzWon(s.ap1) + ' · 정답과 ' + gzPct(Math.abs(s.ap1 - c.appraisal), c.appraisal) + '% 차이</p>'
+        + '<p class="tzsub" style="margin-top:14px;color:#191F28"><b>힌트: 주변 실거래가</b>를 보고 한 번 더 맞혀 보세요.</p>'
+        + (c.comps ? gzComps(c, true) : (c.mktHint ? '<div class="tzbox"><b>주변 시세</b><span>' + c.mktHint + '</span></div>' : '<div class="tzbox"><span>비교할 실거래가 없는 집이에요. 위치와 면적으로 다시 생각해 보세요.</span></div>'))
+        + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
+      cta = '<button type="button" class="tzgo" id="gzApGo" disabled>2차 답 확인</button>';
     } else if(k === 2){
-      body = gzSteps(2) + lab('힌트 2 · 경매 진행 상황') + '<h1 class="tzh">' + (c.fails ? c.fails + '번' + (c.fails >= 5 ? '이나' : '') + '<br>유찰됐어요' : '처음 경매에<br>나왔어요') + '</h1>'
-        + '<p class="tzbig" style="margin-top:28px">' + gzWon(c.min).replace(/ 원$/, '') + '<small> 원</small></p><p class="tzsub">지금 최저가 · 감정가의 ' + gzPct(c.min, c.appraisal) + '% · ' + c.date + ' 입찰</p>';
-      cta = '<button type="button" class="tzgo" data-gnext="3">' + (c.min / c.appraisal < 0.5 ? '왜 이렇게 쌀까? · 권리 보기' : '다음 힌트 · 권리') + '</button>';
+      var err = gzPct(Math.abs(s.ap - c.appraisal), c.appraisal), st = gzStars(err), ok = err <= GZ_OK, two = s.ap2 !== undefined;
+      body = gzSteps(1) + lab('1단계 · 감정가 결과') + '<h1 class="tzh">' + (ok ? (two ? '2차에 맞혔어요!' : '한 번에 맞혔어요!') : '정답을 공개할게요') + '</h1>'
+        + '<p class="tzbig" style="margin-top:14px">' + gzWon(c.appraisal).replace(/ 원$/, '') + '<small> 원</small></p><p class="tzstar">' + '★★★'.slice(0, st) + '☆☆☆'.slice(0, 3 - st) + '</p>'
+        + '<p class="tzsub">실제 감정가 · ' + (two ? '1차 ' + gzWon(s.ap1) + ' → 2차 ' + gzWon(s.ap2) : '내 답 ' + gzWon(s.ap)) + ' (' + (err < 1 ? '거의 정확' : err + '% 차이') + ')</p>'
+        + (c.comps ? gzComps(c) : (c.mktHint ? '<div class="tzbox"><b>주변 시세</b><span>' + c.mktHint + '</span></div>' : ''));
+      cta = '<button type="button" class="tzgo" data-gnext="3">2단계 · 모의 경매 시작</button>';
     } else if(k === 3){
-      var bad = c.tone === 'bad', rs = c.rs || c.rights.slice(0, 3).map(function(t){ return t.replace(/<[^>]+>/g, ''); });
-      body = gzSteps(3) + lab('힌트 3 · 권리 (떠안을 돈이 있나)') + '<h1 class="tzh">' + gzT(c.rt || '권리와 집 상태') + '</h1><div class="tzrows">' + rs.map(function(t){ return '<p><i class="' + (c.tone || 'ok') + '"></i>' + t + '</p>'; }).join('') + '</div>'
-        + '<details class="tzmore"><summary>명세서 자세히 <span>›</span></summary><ul>' + c.rights.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul><p class="tzsrc">' + (c.court || '') + ' ' + (c.caseNo || '') + (c.chk ? ' · 매각물건명세서 확인 ' + c.chk : '') + '</p></details>';
-      cta = '<button type="button" class="tzgo" data-gnext="4">마지막 힌트 · 종합</button>';
+      body = gzSteps(2) + lab('2단계 · 모의 경매 · 경매 진행 상황') + '<h1 class="tzh">' + (c.fails ? c.fails + '번' + (c.fails >= 5 ? '이나' : '') + '<br>유찰됐어요' : '처음 경매에<br>나왔어요') + '</h1>'
+        + '<p class="tzbig" style="margin-top:28px">' + gzWon(c.min).replace(/ 원$/, '') + '<small> 원</small></p><p class="tzsub">지금 최저가 · 감정가의 ' + gzPct(c.min, c.appraisal) + '% · ' + c.date + ' 입찰</p>';
+      cta = '<button type="button" class="tzgo" data-gnext="4">' + (c.min / c.appraisal < 0.5 ? '왜 이렇게 쌀까? · 권리 보기' : '다음 · 권리') + '</button>';
     } else if(k === 4){
-      body = gzSteps(4) + lab('힌트 4 · 종합') + '<h1 class="tzh">마지막 힌트</h1><p class="tzclue">' + c.clue + '</p>';
-      cta = '<button type="button" class="tzgo" data-gnext="5">입찰하러 가기</button>';
+      var bad = c.tone === 'bad', rs = c.rs || c.rights.slice(0, 3).map(function(t){ return t.replace(/<[^>]+>/g, ''); });
+      body = gzSteps(3) + lab('2단계 · 모의 경매 · 권리 (떠안을 돈이 있나)') + '<h1 class="tzh">' + gzT(c.rt || '권리와 집 상태') + '</h1><div class="tzrows">' + rs.map(function(t){ return '<p><i class="' + (c.tone || 'ok') + '"></i>' + t + '</p>'; }).join('') + '</div>'
+        + '<details class="tzmore"><summary>명세서 자세히 <span>›</span></summary><ul>' + c.rights.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul><p class="tzsrc">' + (c.court || '') + ' ' + (c.caseNo || '') + (c.chk ? ' · 매각물건명세서 확인 ' + c.chk : '') + '</p></details>';
+      cta = '<button type="button" class="tzgo" data-gnext="5">다음 · 종합</button>';
     } else if(k === 5){
-      body = gzSteps(5) + lab('이제 입찰') + '<h1 class="tzh">얼마에<br>입찰할까요?</h1><p class="tzsub">최저가 ' + gzWon(c.min) + ' 이상</p>' + gzIn('gzBid', '최저가 ' + Math.round(c.min / 1e4).toLocaleString('ko-KR') + ' 이상', big);
+      body = gzSteps(3) + lab('2단계 · 모의 경매 · 종합') + '<h1 class="tzh">입찰 전에 한 번 더</h1><p class="tzclue">' + c.clue + '</p>';
+      cta = '<button type="button" class="tzgo" data-gnext="6">입찰하러 가기</button>';
+    } else if(k === 6){
+      body = gzSteps(4) + lab('2단계 · 모의 경매 · 입찰') + '<h1 class="tzh">얼마에<br>입찰할까요?</h1><p class="tzsub">최저가 ' + gzWon(c.min) + ' 이상</p>' + gzIn('gzBid', '최저가 ' + Math.round(c.min / 1e4).toLocaleString('ko-KR') + ' 이상', big);
+      body += '<button type="button" class="tzpass" id="gzPass"><b>이번엔 입찰하지 않을래요</b><span>이 가격이면 매력이 없어요. 유찰돼서 최저가가 더 내려가길 기다릴게요.</span></button>';
       cta = '<button type="button" class="tzgo" id="gzBidGo" disabled>이 가격으로 입찰</button>';
     } else {
       var ans = c.answer, cr = c.crowd && c.crowd.n >= 5 ? c.crowd : null;
-      if(ans){
+      if(ans && s.pass){
+        body = '<h1 class="tzh">이번엔 누군가<br>낙찰받았어요</h1><p class="tzbig" style="margin-top:18px">' + gzWon(ans).replace(/ 원$/, '') + '<small> 원</small></p><p class="tzsub">실제 낙찰가 · 감정가의 ' + gzPct(ans, c.appraisal) + '% · 나는 유찰을 기다렸어요</p>';
+        var mk2 = gzMkt(c); if(mk2) body += '<p class="tzmkt">일반 매매 시세보다 <b>약 ' + Math.abs(Math.round((ans / mk2 - 1) * 100)) + '% ' + (ans < mk2 ? '싸게' : '비싸게') + '</b> 팔렸어요. 기다린 판단이 맞았을까요?</p>';
+        if(c.post && c.post.length) body += '<details class="tzmore"><summary>왜 이 가격이었을까? <span>›</span></summary><ul>' + c.post.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></details>';
+      } else if(ans){
         var win = s.bid >= ans;
         body = '<h1 class="tzh">' + (win ? '낙찰이에요!' : '아쉽게<br>떨어졌어요') + '</h1><p class="tzbig" style="margin-top:18px">' + gzWon(ans).replace(/ 원$/, '') + '<small> 원</small></p><p class="tzsub">실제 낙찰가 · 감정가의 ' + gzPct(ans, c.appraisal) + '%</p>';
         var mk = gzMkt(c), md = mk ? Math.round((ans / mk - 1) * 100) : 0;
@@ -2357,13 +2389,15 @@ function azTrack(name, p){
         body += '<div class="tzcmp">' + bar('나', s.bid, 'var(--accent)') + (cr ? bar('다른 사람 평균', cr.avg, '#B0B8C1') : '') + bar('실제 낙찰가', ans, 'var(--good)') + (mk ? bar('일반 매매 시세', mk, '#8B95A1') : '') + '</div>' + (mk ? '<p class="tzsrc" style="margin:8px 0 0">일반 매매 시세: 입찰 전 ' + (c.comps.st === 3 ? '근처 비슷한 평형' : '같은 단지·같은 평형') + ' 실거래 평균 (국토부, ' + c.comps.at + ' 기준)</p>' : '');
         if(c.post && c.post.length) body += '<details class="tzmore"><summary>왜 이 가격이었을까? <span>›</span></summary><ul>' + c.post.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' + (c.ctx ? '<p class="tzsrc">' + c.ctx + '</p>' : '') + '</details>';
       } else if(gzFail(c, s)){
-        var won = s.bid >= (s.mn || 0);
-        body = '<h1 class="tzh">유찰됐어요</h1><p class="tzsub" style="margin-top:10px">아무도 입찰하지 않아 다음 경매로 넘어갔어요.</p>'
-          + '<div class="tzcmp"><div class="tzl"><span>내 지난 입찰가</span><b>' + gzWon(s.bid).replace(/ 원$/, '') + '</b></div>'
+        var won = s.bid && s.bid >= (s.mn || 0);
+        body = '<h1 class="tzh">' + (s.pass ? '예측 적중!<br>' : '') + '유찰됐어요</h1><p class="tzsub" style="margin-top:10px">아무도 입찰하지 않아 다음 경매로 넘어갔어요.</p>'
+          + '<div class="tzcmp">' + (s.pass ? '<div class="tzl"><span>내 선택</span><b>유찰 기다리기</b></div>' : '<div class="tzl"><span>내 지난 입찰가</span><b>' + gzWon(s.bid).replace(/ 원$/, '') + '</b></div>')
           + '<div class="tzl"><span>지난 최저가</span><b>' + gzWon(s.mn || c.min).replace(/ 원$/, '') + '</b></div>'
           + '<div class="tzl"><span>새 최저가 · ' + (c.date || '') + '</span><b style="color:var(--accent)">' + gzWon(c.min).replace(/ 원$/, '') + '</b></div></div>'
           + (won ? '<p class="tzsub" style="margin-top:14px">실제로는 아무도 입찰하지 않았어요. <b>실전이었다면 내 가격으로 낙찰받았을 거예요.</b></p>' : '');
         cta = '<button type="button" class="tzgo" id="gzRe">새 최저가로 다시 입찰하기</button>';
+      } else if(s.pass){
+        body = '<h1 class="tzh">유찰을 기다리기로<br>했어요</h1><p class="tzsub" style="margin-top:10px">지금 최저가 ' + gzWon(c.min) + '에는 입찰하지 않았어요. ' + (c.reveal || '입찰 다음 날') + '쯤 결과가 나오면, 정말 유찰됐는지 아니면 누가 낙찰받았는지 알려 드릴게요.</p>';
       } else {
         body = '<h1 class="tzh">입찰 완료!</h1><p class="tzbig" style="margin-top:18px">' + gzWon(s.bid).replace(/ 원$/, '') + '<small> 원</small></p><p class="tzsub">내 입찰가 · 감정가의 ' + gzPct(s.bid, c.appraisal) + '%</p><span class="tzpill">정답 공개 · ' + (c.reveal || '입찰 다음 날') + '쯤</span>';
         if(cr) body += '<div class="tzcmp"><div class="tzl"><span>다른 사람 평균</span><b>' + gzWon(cr.avg).replace(/ 원$/, '') + '</b></div></div>';
@@ -2374,7 +2408,7 @@ function azTrack(name, p){
         + (pwd ? '<div class="tzact"><i>📦</i><span><b>10건 더 풀기 신청 완료</b><em>열리면 가장 먼저 알려드릴게요</em></span></div>' : '<button type="button" class="tzact pw" id="gzPw"><i>📦</i><span><b>매주 새 사건 + 결과 해설</b><em>10건 2,900원</em></span><u>›</u></button>')
         + '</div><button type="button" class="tzlink" data-greset="' + c.id + '">이 사건 다시 풀기</button>';
       note = '<p class="tzsrc">' + (c.court || '') + ' ' + (c.caseNo || '') + ' · 법원 공개 자료를 요약한 교육용 정보예요.</p>';
-      var nx = GZ.filter(function(x){ return x.id !== c.id && !(gzS[x.id] && gzS[x.id].bid); })[0];
+      var nx = GZ.filter(function(x){ return x.id !== c.id && !(gzS[x.id] && (gzS[x.id].bid || gzS[x.id].pass)); })[0];
       if(!gzFail(c, s)) cta = '<button type="button" class="tzgo g" id="gzNext"' + (nx ? ' data-to="' + nx.id + '"' : '') + '>' + (nx ? '다음 사건' : '목록으로') + '</button>';
     }
     m.innerHTML = '<div class="tz">' + top + '<div class="tzs">' + body + note + '</div><div class="tzcta">' + cta + '</div></div>';
@@ -2390,11 +2424,13 @@ function azTrack(name, p){
     return true;
   }
   function gzWire(c, s){
-    $('gzBk').onclick = function(){ if(s.step === 0 || s.step === 6){ gzCur = null; } else { s.step = s.step === 2 ? 1 : s.step - 1; gzSave(); } gzRender(); };
-    var re = $('gzRe'); if(re) re.onclick = function(){ (s.hist = s.hist || []).push({bid: s.bid, f: s.f, min: s.mn, at: s.at}); delete s.bid; s.step = 1; gzSave(); azTrack('gz_rebid', {gz_case: c.id, round: (c.fails || 0) + 1}); gzRender(); };
-    if(gzBind('gzAp', 'gzApGo', 0)) $('gzApGo').onclick = function(){ s.ap = Number($('gzAp').getAttribute('data-v')); s.step = 1; gzSave(); azTrack('gz_appraisal', {gz_case: c.id, err: gzPct(Math.abs(s.ap - c.appraisal), c.appraisal)}); gzRender(); };
-    if(gzBind('gzBid', 'gzBidGo', c.min)) $('gzBidGo').onclick = function(){ s.bid = Number($('gzBid').getAttribute('data-v')); s.step = 6; s.at = new Date().toISOString(); s.f = c.fails || 0; s.mn = c.min; gzSave();
+    $('gzBk').onclick = function(){ if(s.step <= 2 || s.step === 7){ gzCur = null; } else { s.step = s.step - 1; gzSave(); } gzRender(); };
+    var re = $('gzRe'); if(re) re.onclick = function(){ (s.hist = s.hist || []).push({bid: s.bid, pass: s.pass, f: s.f, min: s.mn, at: s.at}); delete s.bid; delete s.pass; s.step = 3; gzSave(); azTrack('gz_rebid', {gz_case: c.id, round: (c.fails || 0) + 1}); gzRender(); };
+    if(gzBind('gzAp', 'gzApGo', 0)) $('gzApGo').onclick = function(){ var v = Number($('gzAp').getAttribute('data-v')); s.ap = v; if(s.step === 0){ s.ap1 = v; s.step = gzPct(Math.abs(v - c.appraisal), c.appraisal) <= GZ_OK ? 2 : 1; } else { s.ap2 = v; s.step = 2; } gzSave(); azTrack('gz_appraisal', {gz_case: c.id, err: gzPct(Math.abs(s.ap - c.appraisal), c.appraisal)}); gzRender(); };
+    if(gzBind('gzBid', 'gzBidGo', c.min)) $('gzBidGo').onclick = function(){ s.bid = Number($('gzBid').getAttribute('data-v')); s.step = 7; s.at = new Date().toISOString(); s.f = c.fails || 0; s.mn = c.min; gzSave();
       azTrack('gz_bid', {gz_case: c.id, mode: c.answer ? 'mock' : 'live'}); fbSend('guess', c.id, JSON.stringify({ap: s.ap, bid: s.bid})); gzRender(); };
+    var ps = $('gzPass'); if(ps) ps.onclick = function(){ s.pass = 1; s.step = 7; s.at = new Date().toISOString(); s.f = c.fails || 0; s.mn = c.min; gzSave();
+      azTrack('gz_pass', {gz_case: c.id}); fbSend('guess', c.id, JSON.stringify({ap: s.ap, pass: 1})); gzRender(); };
     [].forEach.call(document.querySelectorAll('[data-gnext]'), function(b){ b.onclick = function(){ s.step = Number(b.getAttribute('data-gnext')); gzSave(); gzRender(); }; });
     [].forEach.call(document.querySelectorAll('[data-greset]'), function(b){ b.onclick = function(){ delete gzS[b.getAttribute('data-greset')]; gzSave(); gzRender(); }; });
     var mp = document.querySelector('[data-gmap]'); if(mp) mp.onclick = function(){ azTrack('gz_map', {gz_case: c.id}); };
