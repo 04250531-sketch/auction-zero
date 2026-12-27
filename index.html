@@ -2349,7 +2349,7 @@ function azTrack(name, p){
     var reg = 150, md = 300, age = typeof c.built === 'number' ? new Date().getFullYear() - c.built + 1 : 0;
     var fix = age >= 25 ? 1500 : age >= 15 ? 1000 : age >= 5 ? 500 : age ? 200 : 1000;
     var fr = sell < 5000 ? 0.006 : sell < 20000 ? 0.005 : sell < 90000 ? 0.004 : sell < 120000 ? 0.005 : sell < 150000 ? 0.006 : 0.007, fee = Math.round(sell * fr);
-    var rg = /^서울/.test(c.where) || /(수원시 (장안|팔달|영통)|성남시 (분당|수정|중원)|용인시 수지|안양시 동안|광명|과천|의왕|하남)/.test(c.where);
+    var rg = /^서울/.test(c.where) || /(수원시 (장안|팔달|영통)|성남시 (분당|수정|중원)|용인시 (수지|기흥)|안양시 동안|광명|과천|의왕|하남|화성시 동탄|구리)/.test(c.where);
     var ltv = rg ? 0.4 : 0.7, cap = b <= 150000 ? 60000 : b <= 250000 ? 40000 : 20000, loan = Math.round(Math.min(b * ltv, cap));
     var gain = sell - b - acq - reg - fee, cash = b + acq + reg + md + fix - loan;
     var sc = [['1년 안에 팔기', 11, function(g){ return g * 0.7; }], ['2년 넘게 갖고 팔기', 25, function(g){ return basicTax(g - 250); }], ['2년 살고 팔기 (1주택)', 25, function(g){ return sell <= 120000 ? 0 : basicTax(g * (sell - 120000) / sell - 250); }]];
