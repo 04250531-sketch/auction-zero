@@ -2389,6 +2389,10 @@ function azTrack(name, p){
       + '<p class="tzsrc" style="margin:8px 0 0">무주택자가 1주택으로 산다고 가정한 교육용 계산이에요. 밀린 관리비·이사 비용은 빠져 있고, 실제 집 상태와 세금은 다를 수 있어요. 세율·대출 규제 2026년 12월 기준.</p>'
       + '<button type="button" class="tzlink" data-gzl="총비용 계산하기" style="margin-top:6px">총비용 계산하는 법 1분 배우기 ›</button></div>';
   }
+  function gzBrief(c, map){ var py = Math.round(parseFloat(c.size) / 3.3058), age = typeof c.built === 'number' ? (new Date().getFullYear() - c.built + 1) + '년차' : '';
+    return '<p class="tzsub" style="margin-top:14px">' + c.where.split(' · ')[0] + (c.station ? ' · ' + c.station : '') + '</p><div class="chp">' + [c.kind.replace(/\s*\(.*\)/, ''), py ? '전용 ' + py + '평' : '', age, (c.floor || '').replace(/^단일동\s*/, '')].filter(Boolean).map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>'
+      + (map ? '<div class="tzmap">' + (c.lat ? '<div id="gzMap1" style="height:170px"></div>' : '') + '<a href="https://map.naver.com/p/search/' + encodeURIComponent(c.map) + '" target="_blank" rel="noopener" data-gmap="1">지도 크게 보기 ›</a></div>' : '')
+      + '<details class="tzmore"><summary>집 정보 자세히 <span>›</span></summary>' + gzInfo(c) + '</details>'; }
   function gzInfo(c){
     var yr = typeof c.built === 'number' ? c.built + '년 준공 · ' + (new Date().getFullYear() - c.built + 1) + '년차' : (c.built ? '미준공 건물 (사용승인 없음)' : '준공연도 확인 안 됨');
     return '<dl class="tzinfo">' + [['면적', gzSz(c) + (c.sup ? '<br>' + gzSup(c.sup) : '')], ['종류', c.kind.replace(/\s*\(.*\)/, '')], ['층', c.floor + (c.units ? ' · ' + c.units : '')], ['준공', yr.replace('년 준공 · ', '년 · ')], ['교통', c.station || '']].filter(function(r){ return r[1]; }).map(function(r){ return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
@@ -2473,13 +2477,13 @@ function azTrack(name, p){
     var lab = function(t){ return '<p class="tzk">' + t + '</p>'; };
     if(k === 0){
       var yr = typeof c.built === 'number' ? c.built + '년 준공 · ' + (new Date().getFullYear() - c.built + 1) + '년차' : (c.built ? '미준공 건물 (사용승인 없음)' : '준공연도 확인 안 됨');
-      body = lab('감정가 맞히기') + '<h1 class="tzh">' + nm + '<br>감정가는 얼마일까요?</h1><p class="tzsub">실제 감정가와 ±' + GZ_OK + '% 안이면 맞힌 거예요.</p>'
+      body = lab('감정가 맞히기') + '<h1 class="tzh">' + nm + '<br>감정가는 얼마일까요?</h1><p class="tzsub">실제 감정가와 ±' + GZ_OK + '% 안이면 맞힌 거예요.</p>' + gzBrief(c, true)
         + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
       cta = '<button type="button" class="tzgo" id="gzApGo" disabled>확인</button><button type="button" class="tzsec" data-gav="1">그냥 볼래요</button>';
     } else if(k === 1){
       var d1 = s.ap1 > c.appraisal ? '낮아요' : '높아요';
       body = lab('감정가 맞히기 · 2차') + '<h1 class="tzh">아쉬워요!<br>실제 감정가는 더 ' + d1 + '</h1><p class="tzsub">내 1차 답 ' + gzWon(s.ap1) + '</p>'
-                + '<p class="tzsub" style="margin-top:14px;color:#191F28"><b>힌트: 주변 실거래가</b>를 보고 한 번 더 맞혀 보세요.</p>'
+                + gzBrief(c, false) + '<p class="tzsub" style="margin-top:14px;color:#191F28"><b>힌트: 주변 실거래가</b>를 보고 한 번 더 맞혀 보세요.</p>'
         + (c.comps ? gzComps(c, true) : (c.mktHint ? '<div class="tzbox"><b>주변 시세</b><span>' + c.mktHint + '</span></div>' : '<div class="tzbox"><span>비교할 실거래가 없는 집이에요. 위치와 면적으로 다시 생각해 보세요.</span></div>'))
         + gzIn('gzAp', big ? '예: 300,000' : '예: 30,000', big);
       cta = '<button type="button" class="tzgo" id="gzApGo" disabled>2차 답 확인</button><button type="button" class="tzsec" data-gav="1">그냥 볼래요</button>';
