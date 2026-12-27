@@ -662,6 +662,11 @@ body.gz-open{overflow:hidden}
 .ctah{margin:0 -20px 0;padding:8px 20px;background:#fff;text-align:center;font-size:13.5px;color:#6B7684}.ctah:empty{display:none}.tzgo:disabled{background:#E5E8EB;color:#8B95A1;cursor:default}
 .apin{margin:4px 0 0;padding:18px 16px;border-radius:14px;background:#fff;border:1.5px solid #FFD9C7;animation:fxin .26s ease-out}.apq{margin:0;font-size:18px;font-weight:800;color:#191F28}.apv{animation:pop .38s cubic-bezier(.2,1.4,.4,1)}.apmy{display:block;font-size:13px;color:#6B7684}
 .shh{margin:-8px 0 20px;padding:14px 16px;border-radius:14px;background:#F7F8FA;display:flex;flex-direction:column;gap:2px;text-align:left}.shh span{font-size:12.5px;font-weight:800;color:#C2410C}.shh b{font-size:14px;color:#4E5968}.shh em{font-style:normal;font-size:22px;font-weight:900;color:#191F28}
+.shtp{max-height:90vh;overflow:auto}.shtp .dls p{font-size:13px;line-height:1.5;margin:8px 2px 0}.shtp .dls p.dlme{margin:0 0 6px;text-align:left}.shtp .dls p.dlsrc{font-size:11.5px}
+.dls{margin:14px 0 0;text-align:left}.dlme{margin:0 0 8px;font-size:13.5px;color:#4E5968}.dlme span{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:6px;background:#191F28;color:#fff;font-size:12px;font-weight:800}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin-top:6px;border-radius:12px;background:#fff;border:1px solid #EEF0F3}.dl div{display:flex;flex-direction:column;gap:3px;min-width:0}.dl b{font-size:14.5px;color:#191F28}.dl b i{font-style:normal;font-size:12px;font-weight:700;color:#12B886;margin-left:4px}.dl b i.far{color:#C2410C}.dl span{font-size:12.5px;color:#6B7684}.dl em{flex:none;font-style:normal;font-size:18px;font-weight:900;color:#191F28}
+.dlavg{margin:8px 2px 0;font-size:13px;color:#4E5968;text-align:right}.dlsrc{margin:8px 2px 0;font-size:11.5px;color:#8B95A1}
+.shh .dls{margin-top:8px}.shh .dl{background:#fff}
 .pf{margin:22px 0 0;padding:18px 16px 14px;border:1px solid #EEF0F3;border-radius:16px;background:#fff}.pfh{margin:0;font-size:17px;font-weight:900;color:#191F28}.pfn{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#6B7684}.pft{display:flex;gap:6px;margin:14px 0 6px;flex-wrap:wrap}.pft button{flex:1 1 auto;padding:9px 8px;border:1px solid #E5E8EB;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#4E5968;cursor:pointer}.pft button.on{border-color:var(--accent);background:#FFF4EE;color:var(--accent)}.pfr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #F2F4F6;font-size:14px;color:#4E5968}.pfr em{display:block;font-style:normal;font-size:11.5px;color:#B0B8C1}.pfr b{font-weight:700;color:#333D4B;white-space:nowrap}.pfs{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 2px}.pfs span{font-size:15px;font-weight:800;color:#191F28}.pfs b{font-size:22px;font-weight:900}.pfs b.g{color:var(--good)}.pfs b.r{color:#F04452}.pfc{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#F7F8FA;font-size:13px;color:#4E5968}
 .tzinfo{margin:18px 0 6px;padding:2px 16px;border:1px solid #EEF0F3;border-radius:14px}.tzinfo div{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:12px 0;border-top:1px solid #F2F4F6}.tzinfo div:first-child{border-top:0}.tzinfo dt{font-size:14px;color:#8B95A1;font-weight:600}.tzinfo dd{margin:0;font-size:15px;line-height:1.5;font-weight:700;color:#191F28}
 .tzchips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
@@ -2382,15 +2387,23 @@ function azTrack(name, p){
     + '<p><b>평</b> ㎡를 3.3058로 나눈 값이에요. 그래서 전용 84㎡는 약 25평인데, 공용 부분까지 합친 공급면적으로 흔히 \'34평형\'이라고 불러요.</p>'
     + '<p><b>오피스텔</b>은 주차장 같은 공간까지 넣은 계약면적으로 광고하는 경우가 많아서, 광고 평수보다 실제 쓰는 공간이 더 작아요.</p>'
     + '<p style="color:#6B7684">이 앱의 면적과 평은 모두 전용 기준이에요. 공급면적은 건축물대장에서 같은 동·같은 층·같은 전용면적 세대의 \'전용 + 주거 공용(계단·복도·엘리베이터)\'으로 따로 표시해요. 지하주차장·관리실 같은 공간은 빼요. 같은 층에 비슷한 집이 여러 개면 범위로 보여 줘요.</p></div>';
+  function gzDeals(c){ var it = c.comps && c.comps.it || [], sz = parseFloat(c.size) || 0, u = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; }).slice().sort(function(a, b){ var x = a[5].split('.'), y = b[5].split('.'); return (y[0] * 12 + +y[1]) - (x[0] * 12 + +x[1]); });
+    if(!u.length) return ''; var fl = (String(c.floor || '').match(/(\d+)층/) || [])[1], py = Math.round(sz / 3.3058), sh = c.share || 1;
+    return '<div class="dls"><p class="dlme"><span>이 집</span>' + (c.where.split(' · ').pop() || '') + ' · 전용 ' + py + '평' + (fl ? ' · ' + fl + '층' : '') + (typeof c.built === 'number' ? ' · ' + c.built + '년' : '') + '</p>'
+      + u.map(function(r){ var ym = r[5].split('.'), same = !r[2];
+        return '<div class="dl"><div><b>' + r[1] + (same ? ' <i>같은 ' + (/아파트/.test(c.kind) ? '단지' : '건물') + '</i>' : ' <i class="far">' + (r[2] >= 1000 ? (r[2] / 1000).toFixed(1) + 'km' : r[2] + 'm') + ' 떨어짐</i>') + '</b><span>전용 ' + Math.round(r[3] / 3.3058) + '평(' + r[3] + '㎡) · ' + r[4] + '층 · ' + ym[0] + '년 ' + ym[1] + '월 계약' + (!same && r[9] ? ' · ' + r[9] + '년 준공' : '') + '</span></div><em>' + gzShort(r[6]) + '</em></div>'; }).join('')
+      + (u.length > 1 ? '<p class="dlavg">평균 <b>' + gzShort(Math.round(u.reduce(function(a, r){ return a + r[6]; }, 0) / u.length)) + '</b></p>' : '')
+      + (sh < 1 ? '<p class="dlavg">이 사건은 지분 ' + (sh === 0.5 ? '1/2' : Math.round(sh * 100) + '%') + '이라 위 금액의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') + '로 비교해요</p>' : '')
+      + '<p class="dlsrc">국토부 실거래가 공개 자료' + (c.comps.at ? ' · ' + c.comps.at + ' 기준' : '') + ' · 입찰 전에 신고된 거래만</p></div>'; }
   function gzMktSrc(c){ var it = c.comps && c.comps.it || [], sz = parseFloat(c.size) || 0, u = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; });
     if(!u.length) return null; var near = u.some(function(r){ return r[2] > 0; }), far = Math.max.apply(null, u.map(function(r){ return r[2] || 0; })), k = gzKind(c);
     return {near: near, n: u.length, who: near ? '반경 ' + (far >= 1000 ? (far / 1000).toFixed(1) + 'km' : Math.round(far / 10) * 10 + 'm') + ' 안 비슷한 ' + k : (/아파트/.test(c.kind) ? '같은 단지' : '같은 건물') + ' 같은 평형', avg: u.length > 1 ? '최근 ' + u.length + '건 평균' : '최근 1건'}; }
   function gzKind(c){ return c.kind.replace(/\s*\(.*\)/, '').replace(/\s*지분.*$/, ''); }
   function gzMktHead(c, mk){ var q = gzMktSrc(c); if(!q) return ''; var k = gzKind(c), ch = k.charCodeAt(k.length - 1), jo = ch >= 0xAC00 && (ch - 0xAC00) % 28 ? '은' : '는';
     return '<h1 class="tzh">' + (q.near ? '근처 비슷한 ' + k + jo : (/아파트/.test(c.kind) ? '같은 단지' : '같은 건물') + ' 같은 평형은') + '<br>최근 이 가격에 팔렸어요</h1><p class="tzbig" style="margin-top:14px">' + gzShort(mk) + '</p>'
-      + '<p class="tzsub">' + q.who + ' · ' + q.avg + ' · 국토부 실거래가' + (c.comps.at ? ' (' + c.comps.at + ' 기준)' : '') + (c.share < 1 ? ' · 지분만큼 계산' : '') + '</p>'
+      + (q.n > 1 ? '<p class="tzsub">아래 거래 ' + q.n + '건 평균이에요</p>' : '')
       + (q.near ? '<p class="tzsub">같은 ' + (/아파트/.test(c.kind) ? '단지' : '건물') + ' 같은 평형 거래가 없어 근처 집으로 비교했어요. 건물마다 가격 차이가 있을 수 있어요.</p>' : '')
-      + '<details class="tzmore"><summary>어떤 거래인지 보기 <span>›</span></summary>' + gzComps(c, true) + '</details>'; }
+      + gzDeals(c); }
   function gzMkt(c){ var it = c.comps && c.comps.it || [], sz = parseFloat(c.size) || 0, same = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; });
     return same.length ? Math.round(same.reduce(function(a, r){ return a + r[6]; }, 0) / same.length * (c.share || 1)) : 0; }
   function gzProfitBox(c, base, who){ return '<button type="button" class="pfopen" data-pfopen="1">' + who.replace(/로$/, '로') + ' 샀다면, 실제로 얼마 남을까? <b>계산해 보기 ›</b></button><div class="pfbox" hidden>' + gzProfit(c, base, who) + '</div>'; }
@@ -2444,7 +2457,7 @@ function azTrack(name, p){
         + '<div class="tzcp-r"><strong>' + gzShort(r[6]) + '</strong><em>' + ym[0].slice(2) + '년 ' + ym[1] + '월 · ' + r[4] + '층</em></div></div>'; });
     var sz = parseFloat(c.size) || 0, same = it.filter(function(r){ return Math.abs(r[3] - sz) <= 3; });
     if(same.length && !hide){ var sh = c.share || 1, avg = same.reduce(function(a, r){ return a + r[6]; }, 0) / same.length * sh, d = Math.round((c.appraisal / avg - 1) * 100);
-      h += '<p class="tzcp-sum">' + (sh < 1 ? '이 사건은 집의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') + ' 지분이라 거래가에 지분만큼 곱해 비교했어요. ' : '') + '감정가는 ' + (cp.st === 3 ? '근처 비슷한 평형' : '같은 평형') + ' 거래 평균' + (sh < 1 ? '의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') : '') + '(' + gzShort(Math.round(avg)) + ')보다 <b>' + (Math.abs(d) < 2 ? '거의 같아요' : '약 ' + Math.abs(d) + '% ' + (d > 0 ? '높아요' : '낮아요')) + '</b></p>'; }
+      h += '<p class="tzcp-sum">' + (sh < 1 ? '이 사건은 집의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') + ' 지분이라 거래가에 지분만큼 곱해 비교했어요. ' : '') + '감정가는 ' + (gzMktSrc(c) && gzMktSrc(c).near ? '근처 비슷한 평형' : '같은 평형') + ' 거래 평균' + (sh < 1 ? '의 ' + (sh === 0.5 ? '절반' : Math.round(sh * 100) + '%') : '') + '(' + gzShort(Math.round(avg)) + ')보다 <b>' + (Math.abs(d) < 2 ? '거의 같아요' : '약 ' + Math.abs(d) + '% ' + (d > 0 ? '높아요' : '낮아요')) + '</b></p>'; }
     if(it.some(function(r){ return r[7]; }) && c.lat) h += '<div id="gzMapC" style="height:170px;border-radius:12px;overflow:hidden;margin-top:12px"></div>';
     return h + '<p class="tzsrc" style="margin:10px 0 0">국토부 실거래가 · 입찰 전에 공개된 거래만 보여줘요</p></div>'; }
   function gzRender(){
@@ -2652,7 +2665,7 @@ function azTrack(name, p){
       if(ok){ gzBuzz([30, 40, 30]); reveal(); gzConfetti(); gzPop({icon: '<span style="font-size:34px">🎯</span>', title: first ? '한 번에 맞혔어요!' : '2차에 맞혔어요!', sub: '실제 감정가는 <b>' + gzShort(c.appraisal) + '</b><br>내 답과 ' + (er < 1 ? '거의 똑같아요' : er + '% 차이') , btns: [{t: '좋아요', primary: 1}]}); return; }
       var inp = document.querySelector('.gzin'); if(inp && !RM){ inp.classList.remove('shk'); void inp.offsetWidth; inp.classList.add('shk'); } gzBuzz(60);
       if(first){ gzSave(); gzPop({tone: 'miss', icon: ARW(up), title: '아쉬워요!', sub: '실제 감정가는 내 답 <b>' + gzShort(v) + '</b>보다<br><b>' + how + (up ? '높아요' : '낮아요') + '</b>',
-          extra: mk && q ? '<div class="shh"><span>힌트</span><b>' + (q.near ? '근처 비슷한 집' : '같은 ' + (/아파트/.test(c.kind) ? '단지' : '건물') + ' 같은 평형') + ' 최근 실거래가</b><em>' + gzShort(mk) + '</em></div>' : '', dismiss: false,
+          extra: mk && q ? '<div class="shh"><span>힌트 · ' + (q.near ? '근처 비슷한 집' : '같은 ' + (/아파트/.test(c.kind) ? '단지' : '건물') + ' 같은 평형') + '은 최근 이렇게 팔렸어요</span>' + gzDeals(c) + '</div>' : '', dismiss: false,
           btns: [{t: '다시 맞혀 보기', primary: 1, fn: function(){ gzRender(); var ai = $('gzAp'); if(ai){ ai.scrollIntoView({block: 'center'}); ai.focus(); } }}, {t: '그냥 볼래요', fn: reveal}]}); }
       else { reveal(); gzPop({tone: 'miss', icon: ARW(up), title: '이번에도 아쉬워요', sub: '실제 감정가는 <b>' + gzShort(c.appraisal) + '</b>이에요<br>내 답과 ' + er + '% 차이', btns: [{t: '확인', primary: 1}]}); }
     }
