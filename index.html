@@ -2127,7 +2127,7 @@ function azTrack(name, p){
      목표 건수보다 완성도가 먼저다: 덜 채운 25건보다 다 채운 15건이 낫다. 시간이 모자라면 새 사건 수를 줄이고 보고에 적는다.
      [12/29 직접 확인하기] 사건 첫 화면·입찰가 쓰기·결과 화면 아래 [data-vfy] 버튼(법원 경매사건검색 안내, 사건번호 복사), 실거래가 화면 아래 [data-vfy=deal](국토부 실거래가 공개시스템 안내). court·caseNo·chk·comps 단지명이 그대로 쓰이니 정확히 넣는다.
      [12/28 정확도 규칙 — 월·수·금 공통] 새 사건은 다 채운 뒤 법원 물건상세 화면을 다시 열어 감정가·최저가·입찰일·유찰 횟수·법원·사건번호를 GZ 값과 한 칸씩 대조하고, 비교 거래 하나를 실거래가 API로 다시 조회해 금액·계약월·면적을 대조한다. rights·tone은 명세서의 최선순위 설정·임차인(대항력·배당요구)·인수 권리·비고 칸과 일치하는지 다시 본다. 작업 끝에 기존 입찰 전 사건 3건을 골라 같은 항목을 법원 화면과 대조한다(기일 변경·취하 발견). check-cases.js의 [경고]는 원문과 대조해 고치거나, 맞으면 그 사건에 ok:{항목:'확인 내용'}을 적는다. 보고에 '정확도 검증: N건 대조, 고친 것'을 쓴다.
-     [12/29 홈 문구] 홈 제목 '진짜 경매 사건으로 낙찰가를 맞혀 보세요', 카드 이름은 '끝난 경매'([data-mode2=done], 입찰하면 정답 바로)와 '곧 열리는 경매'([data-mode2=open], 결과 나오면 알림). 카드엔 아이콘·이름·한 줄만, 건수 줄은 없앰(신규 유저가 읽을 글 최소화). 이 주석과 지시문의 '지난 경매 풀어보기'·'다가오는 경매 맞혀보기'는 이 두 카드를 뜻한다.
+     [12/29 홈 문구] 홈 제목 '진짜 경매 사건으로 낙찰가를 맞혀 보세요', 카드 이름은 '끝난 경매'([data-mode2=done], 입찰하면 정답 바로)와 '진행 중인 경매'([data-mode2=open], 실제 입찰자들과 같은 날 겨뤄요, 오늘 입찰일인 사건이 있으면 '오늘 마감 N건'). 카드엔 아이콘·이름·한 줄만, 건수 줄은 없앰(신규 유저가 읽을 글 최소화). 이 주석과 지시문의 '지난 경매 풀어보기'·'다가오는 경매 맞혀보기'는 이 두 카드를 뜻한다. 결과 화면 맨 아래 버튼은 '다음으로'(id gzNext) → '한 사건 끝!' 팝업: '다음 매물 살펴보기'(홈), 이 사건에 나온 용어 1분 레슨(있을 때), '아무것도 모르겠어요 · 기초부터 볼래요'(배우기 탭).
      [12/28 작업 순서 규칙 — 월·수·금 공통, 예약 작업 지시문보다 우선. 이 주석을 먼저 읽고 따른다]
      ① 지난 기일 결과 반영(정답 공개·유찰 새 최저가) → ② 새 상세 사례(한 번에 목표 10건, 최소 8건) → ③ 정확도 검증 → (월요일만) 주간 통계·하이라이트 3개(가장 비싸게·유찰 가장 많이·감정가보다 비싸게)·WEEK_LINE·보고. 간단 사례(시트에 낙찰 사례 행을 쌓는 일)와 결과 대기 행 갱신은 하지 않는다(12/28 사용자 결정). 주간 숫자는 법원 매각결과 조회에서 바로 센다. ctx(같은 주 평균)는 그 조회 숫자로 쓴다.
      ② 후보는 시트가 아니라 항상 법원경매정보 물건상세검색에서 직접 찾는다(서울특별시·경기도 각각, 서울이 적으면 서울중앙·동부·서부·남부·북부지법을 법원별로. 대량 수집 금지, 화면에서 한 페이지씩). 명세서는 입찰일 전까지만 열리니 입찰일이 가까운 것부터.
@@ -2647,12 +2647,13 @@ function azTrack(name, p){
       var h = '<div class="tz"><div class="tzs fx">';
       if(!mode){
         var first = !myN.length, nd = openAll.map(function(x){ return gzDay(x.date); }).filter(function(d){ return d !== null && d >= 0; }).sort(function(a, b){ return a - b; })[0];
+        var nd0 = openAll.filter(function(x){ return gzDay(x.date) === 0; }).length;
         var icDone = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-        var icOpen = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
+        var icOpen = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5"/></svg>';
         h += '<div class="lnd hm2"><h1 class="lnh">' + (first ? '진짜 경매 사건으로<br>낙찰가를 맞혀 보세요' : '이번엔 어떤 경매를<br>해 볼까요?') + '</h1>'
           + (first ? '' : '<p class="lns">지금까지 ' + myN.length + '건 입찰했어요.</p>')
           + '<button type="button" class="mdc" data-mode2="done"><span class="mdi">' + icDone + '</span><span class="mdx">' + (first ? '<span class="mdt">처음이면 추천</span>' : '') + '<b>끝난 경매</b><span class="mds">입찰하면 정답이 바로 나와요</span></span><i>›</i></button>'
-          + '<button type="button" class="mdc lv" data-mode2="open"><span class="mdi">' + icOpen + '</span><span class="mdx">' + (nd === 0 ? '<span class="mdt mdt2">오늘 입찰 있음</span>' : '') + '<b>곧 열리는 경매</b><span class="mds">결과가 나오면 알려 드려요</span></span><i>›</i></button>'
+          + '<button type="button" class="mdc lv" data-mode2="open"><span class="mdi">' + icOpen + '</span><span class="mdx">' + (nd0 ? '<span class="mdt mdt2">오늘 마감 ' + nd0 + '건</span>' : '') + '<b>진행 중인 경매</b><span class="mds">실제 입찰자들과 같은 날 겨뤄요</span></span><i>›</i></button>'
           + '<div class="lnlk"><button type="button" id="gzLearn">경매가 처음이에요 · 3분 기초</button></div></div>';
         if(!gzLand){ gzLand = 1; azTrack('landing_view', {returning: first ? 0 : 1}); }
       } else {
@@ -2662,7 +2663,7 @@ function azTrack(name, p){
         var dd = function(x){ var d = gzDay(x.date); return d === null ? 99 : d; };
         rpool = rpool.slice().sort(mode === 'done' ? function(p, q){ return (q.answer ? 1 : 0) - (p.answer ? 1 : 0) || seoul(p) - seoul(q); } : function(p, q){ return dd(p) - dd(q) || seoul(p) - seoul(q); });
         h = '<div class="tz"><div class="tzbar"><button type="button" id="gzHome" aria-label="처음으로">←</button></div><div class="tzs fx">';
-        h += '<p class="tzlab">' + (mode === 'done' ? '끝난 경매 · 정답 바로 확인' : '곧 열리는 경매 · 결과는 입찰일 뒤') + '</p><h1 class="tzh">지도에서<br>사건을 골라 보세요</h1>'
+        h += '<p class="tzlab">' + (mode === 'done' ? '끝난 경매 · 정답 바로 확인' : '진행 중인 경매 · 결과는 입찰일 뒤') + '</p><h1 class="tzh">지도에서<br>사건을 골라 보세요</h1>'
           + '<p class="tzsub">' + (gzReg === 'all' || gzReg === '서울' || gzReg === '경기' ? '숫자를 누르면 그 동네 사건이 보여요' : '핀을 누르면 그 사건으로 들어가요') + '</p>'
           + '<div class="rgc">' + ['all', '서울', '경기'].map(function(r){ return '<button type="button" data-reg="' + r + '" class="' + (gzReg === r || (r !== 'all' && gzReg.indexOf(r + ' ') === 0) ? 'on' : '') + '">' + (r === 'all' ? '전체' : r) + '</button>'; }).join('') + (/ /.test(gzReg) ? '<button type="button" class="on sel" data-reg="' + (/^서울 /.test(gzReg) ? '서울' : '경기') + '">' + regName + ' ✕</button>' : '') + '</div>'
           + '<div id="gzMap" class="pkmap"></div>'
@@ -2803,7 +2804,7 @@ function azTrack(name, p){
       note = '<p class="tzsrc">' + (c.court || '') + ' ' + (c.caseNo || '') + ' · 법원 공개 자료를 요약한 교육용 정보예요. 법률·세무 자문이 아니니 실제 입찰 전에는 서류를 직접 확인하세요.</p>';
       var nx = GZ.filter(function(x){ return x.id !== c.id && !(gzS[x.id] && (gzS[x.id].bid || gzS[x.id].pass)); })[0];
       if(gzFrom === 'news' && !gzFail(c, s)) cta = '<button type="button" class="tzgo g" id="gzNews">소식으로 돌아가기</button>';
-      else if(!gzFail(c, s)) cta = '<button type="button" class="tzgo" id="gzNext">홈으로 · 다른 사건 고르기</button>';
+      else if(!gzFail(c, s)) cta = '<button type="button" class="tzgo" id="gzNext">다음으로</button>';
     }
     var vfy = '';
     if(k === 3 && (s.sub || 0) === 0 || k === 6) vfy = gzVfyBtn('case', '이 사건 법원에서 직접 확인하기');
@@ -2867,7 +2868,15 @@ function azTrack(name, p){
       mp.fitBounds(b, {top: 40, right: 40, bottom: 20, left: 40}); }).catch(function(){ mc.style.display = 'none'; });
     var m1 = $('gzMap1'); if(m1) nvLoad().then(function(){ if(!document.body.contains(m1)) return; var N = naver.maps, p = new N.LatLng(c.lat, c.lng);
       var mp1 = new N.Map(m1, {center: p, zoom: 16, zoomControl: false, scaleControl: false, mapDataControl: false, logoControlOptions: {position: N.Position.BOTTOM_LEFT}}); new N.Marker({position: p, map: mp1}); }).catch(function(){ m1.parentNode.style.display = 'none'; });
-    var nx = $('gzNext'); if(nx) nx.onclick = function(){ azTrack('go_home', {gz_case: c.id}); try{ sessionStorage.removeItem('az-list'); }catch(e){} gzCur = null; gzRender(); return; gzCur = nx.getAttribute('data-to') || null; gzRender(); };
+    var nx = $('gzNext'); if(nx) nx.onclick = function(){
+      var goHome = function(){ azTrack('go_home', {gz_case: c.id}); try{ sessionStorage.removeItem('az-list'); }catch(e){} gzCur = null; gzRender(); };
+      var t0 = (c.rs || []).concat(c.rights || []).join(' ').replace(/<[^>]+>/g, ''), lg = GZ_LEARN.filter(function(g){ return g[0].test(t0) && byTitle(g[2]) >= 0; })[0];
+      var btns = [{t: '다음 매물 살펴보기', primary: true, fn: goHome}];
+      if(lg) btns.push({t: '방금 나온 \u2018' + lg[1] + '\u2019 1분 공부하기', fn: function(){ azTrack('end_pop', {gz_case: c.id, pick: 'term'}); gzLearn(lg[2]); }});
+      btns.push({t: '아무것도 모르겠어요 · 기초부터 볼래요', fn: function(){ azTrack('end_pop', {gz_case: c.id, pick: 'basics'}); azTrack('learn_start', {from: 'case_end'}); gzCur = null; try{ sessionStorage.removeItem('az-list'); }catch(e){} gzRender(); var tb = document.querySelector('#tabs [data-tab=learn]'); if(tb){ document.body.classList.remove('gz-case'); tb.click(); } }});
+      azTrack('end_pop', {gz_case: c.id, pick: 'open'});
+      gzPop({icon: '🏁', title: '한 사건 끝!', sub: '다음엔 뭘 해 볼까요?', btns: btns});
+    };
     var pw = $('gzPw'); if(pw) pw.onclick = function(){ azTrack('paywall_click', {gz_case: c.id, price: 2900}); fbSend('paywall', c.id, '2900'); try{ localStorage.setItem('az-pw', '1'); }catch(e){}
       var had = false; try{ had = !!localStorage.getItem('az-notify'); }catch(e2){}
       gzSheet('<p class="tzsh-h">아직 준비 중이에요</p><p class="tzsh-s">관심 가져 주셔서 고마워요! 열리면 가장 먼저 알려드릴게요.</p>' + (had ? '' : ntfCard().replace('새 편이 나오면 알려드릴까요?', '열리면 메일로 알려드릴까요?').replace('실제 낙찰 사례, 대출·세금 심화 편을 만들고 있어요', '딱 한 번만 보내드려요'))); };
