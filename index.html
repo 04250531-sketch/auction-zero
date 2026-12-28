@@ -684,6 +684,7 @@ body.gz-open{overflow:hidden}
 .lnb{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;margin-right:3px;padding:0 5px;border-radius:10px;color:#fff;font-style:normal;font-size:11.5px;font-weight:800;line-height:1;vertical-align:2px;box-sizing:border-box}.lnb.w{font-size:10.5px;letter-spacing:-.03em}
 .hm2 .lnh{font-size:32px}.mdc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;margin-top:14px;padding:20px 44px 18px 20px;border:1.5px solid #E5E8EB;border-radius:20px;background:#fff;font:inherit;text-align:left;cursor:pointer}.mdc:first-of-type{margin-top:26px;border-color:#FFB899;background:#FFF8F4}
 .mdc b{font-size:20px;font-weight:900;color:#191F28}.mds{font-size:14.5px;line-height:1.55;color:#4E5968}.mds em{font-style:normal;font-weight:800;color:#191F28}.mdn{margin-top:4px;font-size:13px;font-weight:700;color:#C2410C}.mdc.lv .mdn{color:#E03131}.mdc i{position:absolute;right:18px;top:50%;margin-top:-12px;font-style:normal;font-size:22px;color:#B0B8C1}
+.mdc{flex-direction:row;align-items:center;gap:14px;padding:20px 44px 20px 18px}.mdi{flex:none;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;background:#FFE7DB;color:#FF5A1F}.mdc.lv .mdi{background:#F2F4F6;color:#4E5968}.mdx{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.mdc b{font-size:21px}.mds{font-size:15px;color:#6B7684}.mdt.mdt2{background:#E03131}
 .mdt{padding:3px 9px;border-radius:8px;background:#FF5A1F;color:#fff;font-size:12px;font-weight:800}.lvd{display:inline-block;margin-left:4px;padding:2px 6px;border-radius:6px;background:#E03131;color:#fff;font-size:11px;font-weight:900;vertical-align:3px}
 .tzlab{margin:0;font-size:14px;font-weight:700;color:#C2410C}.rgc{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}.rgc button{height:36px;padding:0 14px;border:1px solid #E5E8EB;border-radius:18px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#4E5968;cursor:pointer}.rgc button.on{border-color:#191F28;background:#191F28;color:#fff}.rgc button.sel{background:#FF5A1F;border-color:#FF5A1F}
 .pkmap{height:320px;border-radius:18px;overflow:hidden;background:#F2F4F6}
@@ -2126,6 +2127,7 @@ function azTrack(name, p){
      목표 건수보다 완성도가 먼저다: 덜 채운 25건보다 다 채운 15건이 낫다. 시간이 모자라면 새 사건 수를 줄이고 보고에 적는다.
      [12/29 직접 확인하기] 사건 첫 화면·입찰가 쓰기·결과 화면 아래 [data-vfy] 버튼(법원 경매사건검색 안내, 사건번호 복사), 실거래가 화면 아래 [data-vfy=deal](국토부 실거래가 공개시스템 안내). court·caseNo·chk·comps 단지명이 그대로 쓰이니 정확히 넣는다.
      [12/28 정확도 규칙 — 월·수·금 공통] 새 사건은 다 채운 뒤 법원 물건상세 화면을 다시 열어 감정가·최저가·입찰일·유찰 횟수·법원·사건번호를 GZ 값과 한 칸씩 대조하고, 비교 거래 하나를 실거래가 API로 다시 조회해 금액·계약월·면적을 대조한다. rights·tone은 명세서의 최선순위 설정·임차인(대항력·배당요구)·인수 권리·비고 칸과 일치하는지 다시 본다. 작업 끝에 기존 입찰 전 사건 3건을 골라 같은 항목을 법원 화면과 대조한다(기일 변경·취하 발견). check-cases.js의 [경고]는 원문과 대조해 고치거나, 맞으면 그 사건에 ok:{항목:'확인 내용'}을 적는다. 보고에 '정확도 검증: N건 대조, 고친 것'을 쓴다.
+     [12/29 홈 문구] 홈 제목 '진짜 경매 사건으로 낙찰가를 맞혀 보세요', 카드 이름은 '끝난 경매'([data-mode2=done], 입찰하면 정답 바로)와 '곧 열리는 경매'([data-mode2=open], 결과 나오면 알림). 카드엔 아이콘·이름·한 줄만, 건수 줄은 없앰(신규 유저가 읽을 글 최소화). 이 주석과 지시문의 '지난 경매 풀어보기'·'다가오는 경매 맞혀보기'는 이 두 카드를 뜻한다.
      [12/28 작업 순서 규칙 — 월·수·금 공통, 예약 작업 지시문보다 우선. 이 주석을 먼저 읽고 따른다]
      ① 지난 기일 결과 반영(정답 공개·유찰 새 최저가) → ② 새 상세 사례(한 번에 목표 10건, 최소 8건) → ③ 정확도 검증 → (월요일만) 주간 통계·하이라이트 3개(가장 비싸게·유찰 가장 많이·감정가보다 비싸게)·WEEK_LINE·보고. 간단 사례(시트에 낙찰 사례 행을 쌓는 일)와 결과 대기 행 갱신은 하지 않는다(12/28 사용자 결정). 주간 숫자는 법원 매각결과 조회에서 바로 센다. ctx(같은 주 평균)는 그 조회 숫자로 쓴다.
      ② 후보는 시트가 아니라 항상 법원경매정보 물건상세검색에서 직접 찾는다(서울특별시·경기도 각각, 서울이 적으면 서울중앙·동부·서부·남부·북부지법을 법원별로. 대량 수집 금지, 화면에서 한 페이지씩). 명세서는 입찰일 전까지만 열리니 입찰일이 가까운 것부터.
@@ -2645,10 +2647,12 @@ function azTrack(name, p){
       var h = '<div class="tz"><div class="tzs fx">';
       if(!mode){
         var first = !myN.length, nd = openAll.map(function(x){ return gzDay(x.date); }).filter(function(d){ return d !== null && d >= 0; }).sort(function(a, b){ return a - b; })[0];
-        h += '<div class="lnd hm2"><h1 class="lnh">' + (first ? '돈 걸기 전에,<br>경매 먼저<br>해 보세요' : '이번엔 어떤 경매를<br>해 볼까요?') + '</h1>'
-          + '<p class="lns">' + (first ? '진짜 법원 경매 사건으로 해 봐요.<br>두 가지 중 하나를 골라 주세요.' : '지금까지 ' + myN.length + '건 입찰했어요.') + '</p>'
-          + '<button type="button" class="mdc" data-mode2="done">' + (first ? '<span class="mdt">처음이라면 여기부터</span>' : '') + '<b>지난 경매 풀어보기</b><span class="mds">이미 끝난 진짜 경매예요.<br>입찰하면 <em>실제 낙찰가를 바로</em> 보여 드려요.</span><span class="mdn">' + doneAll.length + '건 · 결과 바로 확인</span><i>›</i></button>'
-          + '<button type="button" class="mdc lv" data-mode2="open"><b>다가오는 경매 맞혀보기</b><span class="mds">곧 열리는 진짜 경매예요.<br>입찰해 두면 <em>법원 결과가 나온 뒤</em> 알려 드려요.</span><span class="mdn">' + openAll.length + '건' + (nd !== undefined ? ' · ' + (nd === 0 ? '오늘 입찰하는 경매 있음' : '가장 빠른 경매 ' + nd + '일 뒤') : '') + '</span><i>›</i></button>'
+        var icDone = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        var icOpen = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
+        h += '<div class="lnd hm2"><h1 class="lnh">' + (first ? '진짜 경매 사건으로<br>낙찰가를 맞혀 보세요' : '이번엔 어떤 경매를<br>해 볼까요?') + '</h1>'
+          + (first ? '' : '<p class="lns">지금까지 ' + myN.length + '건 입찰했어요.</p>')
+          + '<button type="button" class="mdc" data-mode2="done"><span class="mdi">' + icDone + '</span><span class="mdx">' + (first ? '<span class="mdt">처음이면 추천</span>' : '') + '<b>끝난 경매</b><span class="mds">입찰하면 정답이 바로 나와요</span></span><i>›</i></button>'
+          + '<button type="button" class="mdc lv" data-mode2="open"><span class="mdi">' + icOpen + '</span><span class="mdx">' + (nd === 0 ? '<span class="mdt mdt2">오늘 입찰 있음</span>' : '') + '<b>곧 열리는 경매</b><span class="mds">결과가 나오면 알려 드려요</span></span><i>›</i></button>'
           + '<div class="lnlk"><button type="button" id="gzLearn">경매가 처음이에요 · 3분 기초</button></div></div>';
         if(!gzLand){ gzLand = 1; azTrack('landing_view', {returning: first ? 0 : 1}); }
       } else {
@@ -2658,7 +2662,7 @@ function azTrack(name, p){
         var dd = function(x){ var d = gzDay(x.date); return d === null ? 99 : d; };
         rpool = rpool.slice().sort(mode === 'done' ? function(p, q){ return (q.answer ? 1 : 0) - (p.answer ? 1 : 0) || seoul(p) - seoul(q); } : function(p, q){ return dd(p) - dd(q) || seoul(p) - seoul(q); });
         h = '<div class="tz"><div class="tzbar"><button type="button" id="gzHome" aria-label="처음으로">←</button></div><div class="tzs fx">';
-        h += '<p class="tzlab">' + (mode === 'done' ? '지난 경매 풀어보기 · 결과 바로 확인' : '다가오는 경매 맞혀보기 · 결과는 입찰일 뒤') + '</p><h1 class="tzh">지도에서<br>사건을 골라 보세요</h1>'
+        h += '<p class="tzlab">' + (mode === 'done' ? '끝난 경매 · 정답 바로 확인' : '곧 열리는 경매 · 결과는 입찰일 뒤') + '</p><h1 class="tzh">지도에서<br>사건을 골라 보세요</h1>'
           + '<p class="tzsub">' + (gzReg === 'all' || gzReg === '서울' || gzReg === '경기' ? '숫자를 누르면 그 동네 사건이 보여요' : '핀을 누르면 그 사건으로 들어가요') + '</p>'
           + '<div class="rgc">' + ['all', '서울', '경기'].map(function(r){ return '<button type="button" data-reg="' + r + '" class="' + (gzReg === r || (r !== 'all' && gzReg.indexOf(r + ' ') === 0) ? 'on' : '') + '">' + (r === 'all' ? '전체' : r) + '</button>'; }).join('') + (/ /.test(gzReg) ? '<button type="button" class="on sel" data-reg="' + (/^서울 /.test(gzReg) ? '서울' : '경기') + '">' + regName + ' ✕</button>' : '') + '</div>'
           + '<div id="gzMap" class="pkmap"></div>'
