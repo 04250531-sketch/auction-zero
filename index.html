@@ -222,6 +222,10 @@ h2 .term{font-family:inherit}
 
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(10,12,20,.45);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
+#s-lw{margin:-4px 0 16px;padding:14px 16px;border-radius:14px;background:#F7F8FA;display:flex;align-items:center;justify-content:space-between;gap:10px}#s-lw[hidden]{display:none}.sheet p.s-lq{margin:0;font-size:14.5px;color:#4E5968}.s-lb{border:0;background:none;padding:4px 0;font:inherit;font-size:15px;font-weight:800;color:var(--accent);cursor:pointer;white-space:nowrap}
+body.gz-learn #gz{visibility:hidden;pointer-events:none}body.gz-learn #bar,body.gz-learn #stage,body.gz-learn .txt{animation:lpup .28s ease-out}@keyframes lpup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){body.gz-learn #bar,body.gz-learn #stage,body.gz-learn .txt{animation:none}}
+.owe{margin:6px 0 4px;padding:20px 20px 18px;border-radius:20px;background:#EDF8F1;display:flex;flex-direction:column;gap:4px}.owe span{font-size:14.5px;font-weight:700;color:#4E5968}.owe b{font-size:30px;font-weight:900;letter-spacing:-.02em;color:#0E7A4B}.owe em{font-style:normal;font-size:13.5px;color:#6B7684;line-height:1.5}.owe.maybe,.owe.depends{background:#FFF4E5}.owe.maybe b,.owe.depends b{color:#C2410C}.owe.yes{background:#FDECEC}.owe.yes b{color:#D92D20}.owe .owc{margin-top:6px;font-size:14px;font-weight:800;color:#C2410C}
+.owet{margin:26px 0 0;font-size:15px;font-weight:800;color:#6B7684}.owet+.tzrows{margin-top:6px}
 .sheet .in{background:var(--surface);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:24px 22px 28px;text-align:left}
 .sheet h3{font-family:var(--font-display);font-weight:400;font-size:26px;margin:0 0 8px}
 .sheet p{font-size:16px;line-height:1.6;color:var(--muted);margin:0 0 18px}
@@ -1871,6 +1875,7 @@ body.tabs-on.gz-case #gz{bottom:0}
   <div class="in">
     <h3 id="s-t"></h3>
     <p id="s-p"></p>
+    <div id="s-lw" hidden><p class="s-lq">아직 잘 모르겠나요?</p><button class="s-lb" id="s-learn" type="button">쉽게 배워 보기 ›</button></div>
     <button class="go" id="s-close" type="button" style="width:100%">알겠어요</button>
   </div>
 </div>
@@ -2127,6 +2132,7 @@ function azTrack(name, p){
      목표 건수보다 완성도가 먼저다: 덜 채운 25건보다 다 채운 15건이 낫다. 시간이 모자라면 새 사건 수를 줄이고 보고에 적는다.
      [12/29 직접 확인하기] 사건 첫 화면·입찰가 쓰기·결과 화면 아래 [data-vfy] 버튼(법원 경매사건검색 안내, 사건번호 복사), 실거래가 화면 아래 [data-vfy=deal](국토부 실거래가 공개시스템 안내). court·caseNo·chk·comps 단지명이 그대로 쓰이니 정확히 넣는다.
      [12/28 정확도 규칙 — 월·수·금 공통] 새 사건은 다 채운 뒤 법원 물건상세 화면을 다시 열어 감정가·최저가·입찰일·유찰 횟수·법원·사건번호를 GZ 값과 한 칸씩 대조하고, 비교 거래 하나를 실거래가 API로 다시 조회해 금액·계약월·면적을 대조한다. rights·tone은 명세서의 최선순위 설정·임차인(대항력·배당요구)·인수 권리·비고 칸과 일치하는지 다시 본다. 작업 끝에 기존 입찰 전 사건 3건을 골라 같은 항목을 법원 화면과 대조한다(기일 변경·취하 발견). check-cases.js의 [경고]는 원문과 대조해 고치거나, 맞으면 그 사건에 ok:{항목:'확인 내용'}을 적는다. 보고에 '정확도 검증: N건 대조, 고친 것'을 쓴다.
+     [12/29 떠안을 돈·용어] '숨은 돈 찾기' 화면 맨 위에 '낙찰가 말고 더 낼 돈: 없어요/있을 수 있어요/있어요/입찰가에 따라 달라요' 카드. 값은 owe 필드('none'|'maybe'|'yes'|'depends')가 있으면 그것, 없으면 tone·rs로 자동 판정(gzOwe: rs에 'N억 넘게 … 부담 없음' → depends, tone bad → yes, rs에 '떠안을 돈 없음/부담 없음' 또는 tone ok → none, 그 밖 → maybe). 자동 판정이 명세서와 다르면(예: 지분·건물 문제라 warn이지만 인수할 돈은 없음) owe를 직접 적는다. rs·rights·clue의 용어는 자동으로 눌리는 버튼이 되고, 누르면 한 줄 뜻 + '쉽게 배워 보기'(관련 레슨) 팝업. 레슨은 사건 화면을 덮는 팝업으로 열리고, 닫으면 보던 화면 그대로 돌아온다(learnPop).
      [12/29 지도 화면] 지도 아래 사건 목록(#gzList)은 전체·서울·경기에서는 숨긴다(지도 숫자 → 구·시 → 핀으로만 고른다). 구·시를 고르면 그 동네 사건만 목록으로 보이고, 지도를 못 불러오면 목록 전체를 보여 준다(테스트에서 지도를 막으면 목록이 나온다).
      [12/29 홈 문구] 홈 제목 '진짜 경매 사건으로 낙찰가를 맞혀 보세요', 카드 이름은 '끝난 경매'([data-mode2=done], 입찰하면 정답 바로)와 '진행 중인 경매'([data-mode2=open], 실제 입찰자들과 같은 날 겨뤄요, 오늘 입찰일인 사건이 있으면 '오늘 마감 N건'). 카드엔 아이콘·이름·한 줄만, 건수 줄은 없앰(신규 유저가 읽을 글 최소화). 이 주석과 지시문의 '지난 경매 풀어보기'·'다가오는 경매 맞혀보기'는 이 두 카드를 뜻한다. 결과 화면 맨 아래 버튼은 '다음으로'(id gzNext) → '한 사건 끝!' 팝업: '다음 매물 살펴보기'(홈), 이 사건에 나온 용어 1분 레슨(있을 때), '아무것도 모르겠어요 · 기초부터 볼래요'(배우기 탭).
      [12/28 작업 순서 규칙 — 월·수·금 공통, 예약 작업 지시문보다 우선. 이 주석을 먼저 읽고 따른다]
@@ -2266,7 +2272,7 @@ function azTrack(name, p){
      appraisal:296100000, mktHint:'같은 건물 실거래는 확인되지 않았어요. 감정가 2억 9,610만 원, 보증금 2억 4,000만 원.', fails:1, min:236880000, date:'2월 2일', reveal:'2월 3일',
      rights:['세입자 보증금 <b>2억 4,000만 원</b>, 대출·압류보다 먼저 들어와 <b>대항력이 있어요</b>','이 세입자가 경매를 신청했고 배당도 신청했어요. 다 못 받으면 모자란 돈은 <b>낙찰자 몫</b>','건축물대장에 <b>위반건축물</b>(무단증축)로 올라 있어요','감정에 넣은 제시외 건물(등기 안 된 부분)도 있어요'],
      clue:'한 번 유찰돼 80%인 2억 3,688만 원. 이제 최저가가 보증금 2억 4천보다 낮아요. 위반건축물이라 대출도 어려울 수 있어요.', answer:null},
-    {id:'2025-3877',share:0.5,vol:[0,0],comps:{at:'12월 21일',st:3,it:[['근처 빌라','예송빌',224,67.5,1,'2026.12',418000000,37.472398,126.964673,2004],['근처 빌라','로제하우스(3차)',163,65.81,3,'2026.9',399000000,37.47363,126.963733,2003],['근처 빌라','로제하우스(3차)',163,65.81,2,'2026.5',375000000,37.47363,126.963733,2003]]},sup:75.1,units:'5층 건물',lat:37.472822,lng:126.962191,station:'낙성대역 도보 약 9분',built:2002, rt:"집의 절반만\n팔아요", rs:["지분 2분의 1만 매각", "나머지 주인이 먼저 살 수 있음", "세입자 없음"], tone:'warn', court:'서울중앙지방법원', caseNo:'2025타경3877', chk:'2026.12.21', name:'봉천동 빌라 반쪽', where:'서울 관악구 봉천동', map:'서울특별시 관악구 봉천동 196-179', kind:'빌라 (다세대) 지분 1/2', size:'68.8㎡ 중 절반', floor:'단일동 5층', extra:'봉천동 주택가',
+    {id:'2025-3877',owe:'none',share:0.5,vol:[0,0],comps:{at:'12월 21일',st:3,it:[['근처 빌라','예송빌',224,67.5,1,'2026.12',418000000,37.472398,126.964673,2004],['근처 빌라','로제하우스(3차)',163,65.81,3,'2026.9',399000000,37.47363,126.963733,2003],['근처 빌라','로제하우스(3차)',163,65.81,2,'2026.5',375000000,37.47363,126.963733,2003]]},sup:75.1,units:'5층 건물',lat:37.472822,lng:126.962191,station:'낙성대역 도보 약 9분',built:2002, rt:"집의 절반만\n팔아요", rs:["지분 2분의 1만 매각", "나머지 주인이 먼저 살 수 있음", "세입자 없음"], tone:'warn', court:'서울중앙지방법원', caseNo:'2025타경3877', chk:'2026.12.21', name:'봉천동 빌라 반쪽', where:'서울 관악구 봉천동', map:'서울특별시 관악구 봉천동 196-179', kind:'빌라 (다세대) 지분 1/2', size:'68.8㎡ 중 절반', floor:'단일동 5층', extra:'봉천동 주택가',
      appraisal:180300000, mktHint:'같은 건물 실거래는 확인되지 않았어요. 감정가는 절반 몫 기준 1억 8,030만 원이에요.', fails:3, min:92314000, date:'1월 26일', reveal:'1월 27일',
      rights:['집 전체가 아니라 <b>절반(지분 1/2)</b>만 팔아요','나머지 절반 주인(공유자)이 최고가와 같은 값에 <b>먼저 사겠다고 할 수 있어요</b>','조사된 세입자는 없어요','절반만 가지면 혼자 팔거나 살기 어려워요'],
      clue:'세 번 유찰돼 감정가의 51%인 9,231만 원. 지분 물건은 일반 물건보다 훨씬 낮게 팔리는 경우가 많아요.', answer:null},
@@ -2416,14 +2422,29 @@ function azTrack(name, p){
   function gzBackNews(){ gzFrom = null; gzCur = null; var tb = document.querySelector('#tabs [data-tab=news]'); if(tb){ document.body.classList.remove('gz-case'); tb.click(); } else gzClose(); }
   var lessonReturn = null;
   var GZ_LEARN = [[/토지거래허가/, '토지거래허가구역', '토지거래허가구역과 경매'], [/대항력/, '대항력', '세입자의 힘, 대항력'], [/말소기준/, '말소기준권리', '말소기준권리, 운명의 기준선'], [/지분/, '지분 매각', '지분경매 · 반쪽짜리 집'], [/전세권/, '전세권', '숨은 인수 · 전세권과 가짜 세입자'], [/위반건축물/, '위반건축물', '건축물대장과 전입세대확인서'], [/배당/, '배당', '판 돈은 누가 먼저 받을까?']];
+  function gzOwe(c){ if(c.owe) return c.owe; var t = (c.rs || []).join(' ');
+    if(/넘게.*(부담|떠안을 돈)\s*없/.test(t)) return 'depends'; if(c.tone === 'bad') return 'yes';
+    if(/(떠안을 돈|부담)(은|이)?\s*없/.test(t) || c.tone === 'ok') return 'none'; return 'maybe'; }
+  function gzTerms(h){ var done = {}, skip = 0;
+    return h.split(/(<[^>]+>)/).map(function(part){
+      if(part.charAt(0) === '<'){ if(/^<(button|h1|a|summary|label)\b/.test(part)) skip++; else if(/^<\/(button|h1|a|summary|label)>/.test(part)) skip = Math.max(0, skip - 1); return part; }
+      if(skip) return part;
+      return part.replace(AUTO_RE, function(w, off, all){ var id = AUTO[w]; if(!TERMS[id] || done[id]) return w; var nx = all.charAt(off + w.length);
+        if(w.length <= 2 && /[가-힣]/.test(nx) && '은는이가을를의에도로과와만'.indexOf(nx) < 0) return w; done[id] = 1; return '<button class="term" type="button" data-term="' + id + '">' + w + '</button>'; });
+    }).join(''); }
   function gzLearnChips(c){
     var t = (c.rs || []).concat(c.rights || []).join(' ').replace(/<[^>]+>/g, ''), out = [];
     GZ_LEARN.forEach(function(g){ if(out.length < 3 && g[0].test(t) && byTitle(g[2]) >= 0) out.push('<button type="button" class="tzlc" data-gzl="' + g[2] + '">' + g[1] + '<span>›</span></button>'); });
     return out.length ? '<div class="tzlcs"><p>모르는 말이 있나요? 눌러서 그것만 1분 공부해요</p>' + out.join('') + '</div>' : '';
   }
-  function gzLearn(title){ var k = byTitle(title); if(k < 0) return; lessonReturn = {gz: gzCur, from: gzFrom}; azTrack('gz_learn', {gz_case: gzCur, lesson: title}); gzClose(); start(k); }
-  function lessonExit(){ var r = lessonReturn; lessonReturn = null; home(); if(!r || !r.gz) return; gzOpen(); gzFrom = r.from; gzCur = r.gz; gzRender(); }
-  function gzClose(){ var m = $('gz'); if(m) m.remove(); document.body.classList.remove('gz-open', 'gz-case'); }
+  function gzLearn(title){ var k = byTitle(title); if(k < 0) return; azTrack('gz_learn', {gz_case: gzCur, lesson: title}); learnPop(k); }
+  function learnPop(k){ if(k < 0) return; var g = $('gz'); lessonReturn = {keep: 1, cls: document.body.className, st: g ? g.scrollTop : 0, sy: window.scrollY};
+    document.body.classList.remove('gz-open'); document.body.classList.add('gz-learn'); window.scrollTo(0, 0); start(k); }
+  function lessonExit(){ var r = lessonReturn; lessonReturn = null;
+    if(r && r.keep){ var g = $('gz'); if(g) g.parentNode.removeChild(g); gzKeep = 1; home(); gzKeep = 0; if(g){ var g2 = $('gz'); if(g2 && g2 !== g) g2.remove(); document.body.appendChild(g); } document.body.className = r.cls; if(g) g.scrollTop = r.st; window.scrollTo(0, r.sy || 0); return; }
+    home(); if(!r || !r.gz) return; gzOpen(); gzFrom = r.from; gzCur = r.gz; gzRender(); }
+  var gzKeep = 0;
+  function gzClose(){ if(gzKeep) return; var m = $('gz'); if(m) m.remove(); document.body.classList.remove('gz-open', 'gz-case'); }
   function gzIn(id, ph, big){
     var nu = big ? [-10000, -1000, 1000, 10000] : [-1000, -100, 100, 1000];
     return '<div class="gzin"><input id="' + id + '" inputmode="numeric" autocomplete="off" placeholder="' + ph + '" aria-label="금액(만 원)"><span>만 원</span></div><p class="gzsay" id="' + id + 'S"></p><div class="gznu">'
@@ -2749,15 +2770,19 @@ function azTrack(name, p){
         cta = '<button type="button" class="tzgo" data-gnext="4">다음 · 떠안을 돈 확인</button>';
       }
     } else if(k === 4){
-      var bad = c.tone === 'bad', rs = c.rs || c.rights.slice(0, 3).map(function(t){ return t.replace(/<[^>]+>/g, ''); });
-      body = gzSteps(2) + lab('떠안을 돈 확인') + '<p class="tzsub" style="margin:0 0 8px">낙찰가 말고도 내야 할 돈이 있을까요? 법원 서류(매각물건명세서)에서 확인했어요.</p><h1 class="tzh">' + gzT(c.rt || '권리와 집 상태') + '</h1><div class="tzrows">' + rs.map(function(t){ return '<p><i class="' + (c.tone || 'ok') + '"></i>' + t + '</p>'; }).join('') + '</div>'
-        + '<details class="tzmore"><summary>명세서 자세히 <span>›</span></summary><ul>' + c.rights.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul><p class="tzsrc">' + (c.court || '') + ' ' + (c.caseNo || '') + (c.chk ? ' · 매각물건명세서 확인 ' + c.chk : '') + '</p></details>' + gzLearnChips(c);
+      var rs = c.rs || c.rights.slice(0, 3).map(function(t){ return t.replace(/<[^>]+>/g, ''); }), ow = gzOwe(c);
+      var owA = {none: '없어요', maybe: '있을 수 있어요', yes: '있어요', depends: '입찰가에 따라 달라요'}[ow];
+      var owS = ow === 'none' ? '법원 서류(매각물건명세서)에 적힌 대로라면요' : '법원 서류(매각물건명세서) 기준이에요. 이유를 꼭 보세요';
+      body = gzSteps(2) + lab('떠안을 돈 확인') + '<div class="owe ' + ow + '"><span>낙찰가 말고 더 낼 돈</span><b>' + owA + '</b><em>' + owS + '</em>' + (ow === 'none' && c.tone === 'warn' ? '<p class="owc">대신 다른 주의할 점이 있어요</p>' : '') + '</div>';
+      var rtl = (c.rt || '').replace(/\n/g, ' '); if(!rtl || /떠안을 돈/.test(rtl)) rtl = '왜 그런가요?';
+      body += gzTerms('<p class="owet">' + rtl + '</p><div class="tzrows">' + rs.map(function(t){ return '<p><i class="' + (c.tone || 'ok') + '"></i><span>' + t + '</span></p>'; }).join('') + '</div>'
+        + '<details class="tzmore"><summary>명세서 자세히 <span>›</span></summary><ul>' + c.rights.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul><p class="tzsrc">' + (c.court || '') + ' ' + (c.caseNo || '') + (c.chk ? ' · 매각물건명세서 확인 ' + c.chk : '') + '</p></details>') + gzLearnChips(c);
       cta = '<button type="button" class="tzgo" data-gnext="6">다음 · 입찰가 쓰기</button>';
     } else if(k === 5){
       body = gzSteps(3) + lab('2단계 · 모의 경매 · 종합') + '<h1 class="tzh">입찰 전에 한 번 더</h1><p class="tzclue">' + c.clue + '</p>';
       cta = '<button type="button" class="tzgo" data-gnext="6">입찰하러 가기</button>';
     } else if(k === 6 && !s.sub){
-      body = gzSteps(3) + lab('입찰 전에') + '<h1 class="tzh">입찰 전에<br>한 번 더 생각해 봐요</h1><div class="tzbox" style="margin-top:18px"><span>' + c.clue + '</span></div>';
+      body = gzSteps(3) + lab('입찰 전에') + '<h1 class="tzh">입찰 전에<br>한 번 더 생각해 봐요</h1><div class="tzbox" style="margin-top:18px"><span>' + gzTerms(c.clue) + '</span></div>';
       cta = '<button type="button" class="tzgo" data-gsub="1">입찰가 쓰러 가기</button>';
     } else if(k === 6){
       var mk6 = gzMkt(c), dep = /최저가의 20%/.test(c.rights.join(' ')) ? 0.2 : 0.1;
@@ -3597,9 +3622,15 @@ function azTrack(name, p){
     if(!t) return;
     var d = TERMS[t.dataset.term]; if(!d) return;
     $('s-t').textContent = d[0]; $('s-p').textContent = d[1];
+    var lk = termLesson(t.dataset.term), lw = $('s-lw'); lw.hidden = lk < 0; $('s-learn').onclick = function(){ closeSheet(); azTrack('term_learn', {term: t.dataset.term, lesson: lk >= 0 ? LESSONS[lk].title : ''}); learnPop(lk); };
+    azTrack('term_open', {term: t.dataset.term});
     sheet.classList.add('on'); $('s-close').focus();
   });
   function closeSheet(){ sheet.classList.remove('on'); }
+  function termLesson(id){ var d = TERMS[id]; if(!d) return -1; var w = d[0].replace(/\s*\(.*\)$/, ''), j;
+    for(j = 0; j < LESSONS.length; j++) if(!LESSONS[j].league && LESSONS[j].title.indexOf(w) >= 0) return j;
+    var tag = '[[' + id + '|'; for(j = 0; j < LESSONS.length; j++) if(!LESSONS[j].league && JSON.stringify(LESSONS[j].screens).indexOf(tag) >= 0) return j;
+    return -1; }
   $('s-close').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function(e){ if(e.target===sheet) closeSheet(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
