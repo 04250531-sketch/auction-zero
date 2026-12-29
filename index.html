@@ -2143,7 +2143,7 @@ function azTrack(name, p){
      목표 건수보다 완성도가 먼저다: 덜 채운 25건보다 다 채운 15건이 낫다. 시간이 모자라면 새 사건 수를 줄이고 보고에 적는다.
      [12/29 직접 확인하기] 사건 첫 화면·입찰가 쓰기·결과 화면 아래 [data-vfy] 버튼(법원 경매사건검색 안내, 사건번호 복사), 실거래가 화면 아래 [data-vfy=deal](국토부 실거래가 공개시스템 안내). court·caseNo·chk·comps 단지명이 그대로 쓰이니 정확히 넣는다.
      [12/28 정확도 규칙 — 월·수·금 공통] 새 사건은 다 채운 뒤 법원 물건상세 화면을 다시 열어 감정가·최저가·입찰일·유찰 횟수·법원·사건번호를 GZ 값과 한 칸씩 대조하고, 비교 거래 하나를 실거래가 API로 다시 조회해 금액·계약월·면적을 대조한다. rights·tone은 명세서의 최선순위 설정·임차인(대항력·배당요구)·인수 권리·비고 칸과 일치하는지 다시 본다. 작업 끝에 기존 입찰 전 사건 3건을 골라 같은 항목을 법원 화면과 대조한다(기일 변경·취하 발견). check-cases.js의 [경고]는 원문과 대조해 고치거나, 맞으면 그 사건에 ok:{항목:'확인 내용'}을 적는다. 보고에 '정확도 검증: N건 대조, 고친 것'을 쓴다.
-     [12/30 분석 이벤트] 모의 입찰 깔때기: landing_view → mode_pick{mode} → case_pick{from} → case_start{nth} → gz_step{step:'단계.하위', name:화면 라벨, nth}(사건 화면마다 한 번) → bid_submit{pass} → result_view{nth} → end_pop{pick: open/next/term/basics} → case_react{v: fun/hard/meh}. nth = 이 기기에서 시작한 사건 수(localStorage az-cn). 의견: feedback_open{where: home/case_단계/case_end/learn}, 피드백 시트 kind 'free'(picks=where)·'react'. 화면을 바꿀 땐 이 이벤트 이름을 유지한다(분석 대시보드가 이 이름으로 센다).
+     [12/30 분석 이벤트] 모의 입찰 깔때기: landing_view → mode_pick{mode} → case_pick{from} → case_start{nth} → gz_step{step:'단계.하위', name:화면 라벨, nth}(사건 화면마다 한 번) → bid_submit{pass} → result_view{nth} → end_pop{pick: open/next/term/basics}. nth = 이 기기에서 시작한 사건 수(localStorage az-cn). 의견: feedback_open{where: home/case_단계/learn}, 피드백 시트 kind 'free'(picks=where). 사건 끝 팝업에는 피드백을 넣지 않는다(12/30 사용자 결정: 피로감). 화면을 바꿀 땐 이 이벤트 이름을 유지한다(분석 대시보드가 이 이름으로 센다).
      [12/29 새 레슨] 63번 '단계마다 빠져나가는 돈'(1부, 출발 정거장의 '경매 사건 하나의 일생' 다음): 예시(감정가 4억·최저가 3억 2천·낙찰 3억 5천·시세 4억)로 보증금·잔금·취득세·등기법무비·대출이자·이사비·공용관리비·수리비·중개보수·양도세를 한 화면에 하나씩 결과 화면 계산기 모양(type 'cost', costBox)으로 쌓고, 지난 단계는 소계로 접는다. 취득세·양도세는 acqTax·basicTax로 계산. 취득세·양도세 숫자는 월 1회 제도 점검 대상.
      [12/29 떠안을 돈·용어] '숨은 돈 찾기' 화면 맨 위에 '낙찰가 말고 더 낼 돈: 없어요/있을 수 있어요/있어요/입찰가에 따라 달라요' 카드. 값은 owe 필드('none'|'maybe'|'yes'|'depends')가 있으면 그것, 없으면 tone·rs로 자동 판정(gzOwe: rs에 'N억 넘게 … 부담 없음' → depends, tone bad → yes, rs에 '떠안을 돈 없음/부담 없음' 또는 tone ok → none, 그 밖 → maybe). 자동 판정이 명세서와 다르면(예: 지분·건물 문제라 warn이지만 인수할 돈은 없음) owe를 직접 적는다. rs·rights·clue의 용어는 자동으로 눌리는 버튼이 되고, 누르면 한 줄 뜻 + '쉽게 배워 보기'(관련 레슨) 팝업. 레슨은 사건 화면을 덮는 팝업으로 열리고, 닫으면 보던 화면 그대로 돌아온다(learnPop).
      [12/29 지도 화면] 지도 아래 사건 목록(#gzList)은 전체·서울·경기에서는 숨긴다(지도 숫자 → 구·시 → 핀으로만 고른다). 구·시를 고르면 그 동네 사건만 목록으로 보이고, 지도를 못 불러오면 목록 전체를 보여 준다(테스트에서 지도를 막으면 목록이 나온다).
@@ -2918,10 +2918,7 @@ function azTrack(name, p){
       if(lg) btns.push({t: '방금 나온 \u2018' + lg[1] + '\u2019 1분 공부하기', fn: function(){ azTrack('end_pop', {gz_case: c.id, pick: 'term'}); gzLearn(lg[2]); }});
       btns.push({t: '아무것도 모르겠어요 · 기초부터 볼래요', fn: function(){ azTrack('end_pop', {gz_case: c.id, pick: 'basics'}); azTrack('learn_start', {from: 'case_end'}); gzCur = null; try{ sessionStorage.removeItem('az-list'); }catch(e){} gzRender(); var tb = document.querySelector('#tabs [data-tab=learn]'); if(tb){ document.body.classList.remove('gz-case'); tb.click(); } }});
       azTrack('end_pop', {gz_case: c.id, pick: 'open'});
-      var pw = gzPop({icon: '🏁', title: '한 사건 끝!', sub: '다음엔 뭘 해 볼까요?', btns: btns,
-        extra: '<div class="rct"><p>이 사건 어땠어요?</p><div>' + [['fun', '😀 재밌어요'], ['hard', '🤔 어려워요'], ['meh', '😕 별로예요']].map(function(x){ return '<button type="button" data-rct="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>'});
-      [].forEach.call(pw.querySelectorAll('[data-rct]'), function(b){ b.onclick = function(){ var v = b.getAttribute('data-rct'); azTrack('case_react', {gz_case: c.id, v: v}); fbSend('react', c.id, v);
-        var box = pw.querySelector('.rct'); box.innerHTML = '<p>고마워요! <button type="button" class="rctm" data-fbw="case_end">한마디 더 남기기 ›</button></p>'; }; });
+      gzPop({icon: '🏁', title: '한 사건 끝!', sub: '다음엔 뭘 해 볼까요?', btns: btns});
     };
     var pw = $('gzPw'); if(pw) pw.onclick = function(){ azTrack('paywall_click', {gz_case: c.id, price: 2900}); fbSend('paywall', c.id, '2900'); try{ localStorage.setItem('az-pw', '1'); }catch(e){}
       var had = false; try{ had = !!localStorage.getItem('az-notify'); }catch(e2){}
