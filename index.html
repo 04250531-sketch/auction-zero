@@ -2514,7 +2514,7 @@ function azTrack(name, p){
   function learnPop(k){ if(k < 0) return; var g = $('gz'); lessonReturn = {keep: 1, cls: document.body.className, st: g ? g.scrollTop : 0, sy: window.scrollY};
     document.body.classList.remove('gz-open'); document.body.classList.add('gz-learn'); window.scrollTo(0, 0); start(k); }
   function lessonExit(){ var r = lessonReturn; lessonReturn = null;
-    if(r && r.keep){ var g = $('gz'); if(g) g.parentNode.removeChild(g); gzKeep = 1; home(); gzKeep = 0; if(g){ var g2 = $('gz'); if(g2 && g2 !== g) g2.remove(); document.body.appendChild(g); } document.body.className = r.cls; if(g) g.scrollTop = r.st; window.scrollTo(0, r.sy || 0); return; }
+    if(r && r.keep){ var g = $('gz'), kc = gzCur, kf = gzFrom; if(g) g.parentNode.removeChild(g); gzKeep = 1; home(); gzKeep = 0; gzCur = kc; gzFrom = kf; if(g){ var g2 = $('gz'); if(g2 && g2 !== g) g2.remove(); document.body.appendChild(g); } document.body.className = r.cls; if(g) g.scrollTop = r.st; window.scrollTo(0, r.sy || 0); return; }
     home(); if(!r || !r.gz) return; gzOpen(); gzFrom = r.from; gzCur = r.gz; gzRender(); }
   var gzKeep = 0;
   function gzClose(){ if(gzKeep) return; var m = $('gz'); if(m) m.remove(); document.body.classList.remove('gz-open', 'gz-case'); }
