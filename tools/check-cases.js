@@ -8,7 +8,9 @@ const i = src.indexOf('var GZ = [');
 let d = 0, j = src.indexOf('[', i), e;
 for (let k = j; k < src.length; k++) { if (src[k] === '[') d++; else if (src[k] === ']') { d--; if (!d) { e = k; break; } } }
 const GZ = eval(src.slice(j, e + 1));
-const isApt = c => /아파트/.test(c.kind || '');
+// 배열 빈 칸(줄 끝 쉼표 중복 ",,")은 find 등에서 앱 오류를 낸다 → 바로 실패
+{ let h = 0; for (let k = 0; k < GZ.length; k++) if (!(k in GZ) || !GZ[k]) h++; if (h) { console.log(`[오류] GZ 배열에 빈 칸 ${h}개 (",," 확인)`); process.exit(1); } }
+const isApt = c =>/아파트/.test(c.kind || '');
 const need = c => {
   const r = ['lat', 'lng', 'station', 'built', 'units', 'sup', 'rights', 'clue', 'appraisal', 'min', 'date', 'chk'];
   if (!c.comps && !c.mktHint) r.push('comps'); // comps.it:[] 는 '비교할 거래 없음'을 확인한 것이라 통과
