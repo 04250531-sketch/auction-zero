@@ -2236,6 +2236,7 @@ function azTrack(name, p){
      [12/30 분석 이벤트] 모의 입찰 깔때기: landing_view → mode_pick{mode} → case_pick{from} → case_start{nth} → gz_step{step:'단계.하위', name:화면 라벨, nth}(사건 화면마다 한 번) → bid_submit{pass} → result_view{nth} → end_pop{pick: open/next/term/basics}. nth = 이 기기에서 시작한 사건 수(localStorage az-cn). 의견: feedback_open{where: home/case_단계/learn}, 피드백 시트 kind 'free'(picks=where). 사건 끝 팝업에는 피드백을 넣지 않는다(12/30 사용자 결정: 피로감). 화면을 바꿀 땐 이 이벤트 이름을 유지한다(분석 대시보드가 이 이름으로 센다).
      [12/29 새 레슨] 63번 '싸게 사면 무조건 남을까?'(12/30 이름 변경, 1부 출발 정거장의 첫 레슨, 홈의 '싸게 낙찰받으면 무조건 남을까?' 링크로 바로 열림): 도입부는 실제 사건(의정부 호원동 2026타경219, 레슨 안 real에 스냅숏 저장, 결과 화면 계산기 gzProfit으로 2년 보유 손익을 보여 줌)으로 '싸게 사도 손해일 수 있다'를 보여 준 뒤, 예시(감정가 4억·최저가 3억 2천·낙찰 3억 5천·시세 4억)로 보증금·잔금·취득세·등기법무비·대출이자·이사비·공용관리비·수리비·중개보수·양도세를 한 화면에 하나씩 결과 화면 계산기 모양(type 'cost', costBox)으로 쌓고, 지난 단계는 소계로 접는다. 취득세·양도세는 acqTax·basicTax로 계산. 취득세·양도세 숫자는 월 1회 제도 점검 대상.
      [12/29 떠안을 돈·용어] '숨은 돈 찾기' 화면 맨 위에 '낙찰가 말고 더 낼 돈: 없어요/있을 수 있어요/있어요/입찰가에 따라 달라요' 카드. 값은 owe 필드('none'|'maybe'|'yes'|'depends')가 있으면 그것, 없으면 tone·rs로 자동 판정(gzOwe: rs에 'N억 넘게 … 부담 없음' → depends, tone bad → yes, rs에 '떠안을 돈 없음/부담 없음' 또는 tone ok → none, 그 밖 → maybe). 자동 판정이 명세서와 다르면(예: 지분·건물 문제라 warn이지만 인수할 돈은 없음) owe를 직접 적는다. rs·rights·clue의 용어는 자동으로 눌리는 버튼이 되고, 누르면 한 줄 뜻 + '쉽게 배워 보기'(관련 레슨) 팝업. 레슨은 사건 화면을 덮는 팝업으로 열리고, 닫으면 보던 화면 그대로 돌아온다(learnPop).
+     [1/1 같은 건물 묶기] 같은 건물(map 주소가 같은) 사건이 여럿이면 지도 핀·목록 모두 하나로 묶는다(핀은 'N건', 목록 카드는 '동 단지명 · 같은 건물 N건 · 날짜'). 누르면 아래 시트에 입찰일순(같으면 층순)으로 사건이 주르륵 나오고, 하나를 누르면 그 사건으로 들어간다. 한 건뿐이면 지금처럼 바로 들어간다. map은 같은 건물이면 반드시 같은 표기로 적는다(동·호수 제외 지번주소).
      [12/29 지도 화면] 지도 아래 사건 목록(#gzList)은 전체·서울·경기에서는 숨긴다(지도 숫자 → 구·시 → 핀으로만 고른다). 구·시를 고르면 그 동네 사건만 목록으로 보이고, 지도를 못 불러오면 목록 전체를 보여 준다(테스트에서 지도를 막으면 목록이 나온다).
      [12/29 홈 문구] 홈 제목 '진짜 경매 사건으로 낙찰가를 맞혀 보세요', 카드 이름은 '끝난 경매'([data-mode2=done], 입찰하면 정답 바로)와 '진행 중인 경매'([data-mode2=open], 실제 입찰자들과 같은 날 겨뤄요, 오늘 입찰일인 사건이 있으면 '오늘 마감 N건'). 카드엔 아이콘·이름·한 줄만, 건수 줄은 없앰(신규 유저가 읽을 글 최소화). 이 주석과 지시문의 '지난 경매 풀어보기'·'다가오는 경매 맞혀보기'는 이 두 카드를 뜻한다. 결과 화면 맨 아래 버튼은 '다음으로'(id gzNext) → '한 사건 끝!' 팝업: '다음 매물 살펴보기'(홈), 이 사건에 나온 용어 1분 레슨(있을 때), '아무것도 모르겠어요 · 기초부터 볼래요'(배우기 탭).
      [12/28 작업 순서 규칙 — 월·수·금 공통, 예약 작업 지시문보다 우선. 이 주석을 먼저 읽고 따른다]
@@ -2818,7 +2819,7 @@ function azTrack(name, p){
     nvP = new Promise(function(ok, no){ var sc = document.createElement('script'); sc.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + NV_KEY;
       sc.onload = function(){ ok(); }; sc.onerror = function(){ no(); }; document.head.appendChild(sc); setTimeout(no, 9000); }); return nvP; }
   function gzListOn(){ var l = $('gzList'); if(l) l.hidden = false; }
-  function gzMap(pool, akey, setReg, openCase){ var el = $('gzMap'); if(!el) return;
+  function gzMap(pool, akey, setReg, openCase, grp, openGrp){ var el = $('gzMap'); if(!el) return;
     var pts = pool.filter(function(x){ return x.lat && x.lng; }); if(!pts.length){ el.style.display = 'none'; gzListOn(); return; }
     nvLoad().then(function(){ if(!document.body.contains(el)) return; var N = naver.maps;
       var map = new N.Map(el, {zoomControl: false, scaleControl: false, mapDataControl: false, logoControlOptions: {position: N.Position.BOTTOM_LEFT}});
@@ -2828,7 +2829,9 @@ function azTrack(name, p){
         Object.keys(g).forEach(function(k){ var L = g[k], la = 0, lo = 0; L.forEach(function(x){ la += x.lat; lo += x.lng; });
           var nm = (k.split(' ')[1] || k).replace(/(.{2,})(구|시|군)$/, '$1');
           mk(la / L.length, lo / L.length, '<div class="nvb">' + nm + '<b>' + L.length + '</b></div>', function(){ setReg(k); }); }); }
-      else pts.forEach(function(x){ mk(x.lat, x.lng, '<div class="nvp' + (x.answer ? ' ok' : '') + '">' + gzBand(x.appraisal) + '</div>', function(){ openCase(x.id); }); });
+      else (grp ? grp(pts) : pts.map(function(x){ return [x]; })).forEach(function(L){ var x = L[0];
+        if(L.length > 1 && openGrp) mk(x.lat, x.lng, '<div class="nvp' + (L.every(function(y){ return y.answer; }) ? ' ok' : '') + '">' + L.length + '건</div>', function(){ openGrp(L); });
+        else mk(x.lat, x.lng, '<div class="nvp' + (x.answer ? ' ok' : '') + '">' + gzBand(x.appraisal) + '</div>', function(){ openCase(x.id); }); });
       if(pts.length === 1){ map.setCenter(new N.LatLng(pts[0].lat, pts[0].lng)); map.setZoom(15); }
       else map.fitBounds(bnd, {top: 36, right: 36, bottom: 36, left: 36});
     }).catch(function(){ el.style.display = 'none'; gzListOn(); }); }
@@ -2954,6 +2957,24 @@ function azTrack(name, p){
       var card = function(x){ var bd = gzBadge(x), ic = /오피스텔|도시형/.test(x.kind) ? '🏢' : (/빌라|다세대|연립/.test(x.kind) ? '🏘️' : '🏠');
         var st0 = gzS[x.id] || {}, meta = x.kind.replace(/\s*\(.*\)/, '') + ' · 최저가 ' + gzShort(x.min) + (x.fails ? ' · 유찰 ' + x.fails + '번' : ' · 처음 나온 사건');
         return '<button type="button" class="tzit" data-gid="' + x.id + '"><span class="tzic">' + ic + '</span><span class="tzt"><b>' + x.name.replace(/\s*\(.*\)$/, '') + '</b><em>' + meta + '</em></span>' + (bd ? '<span class="tzb ' + bd[1] + '">' + bd[0] + '</span>' : '') + '</button>'; };
+      /* [1/1 같은 건물 묶기] 같은 건물(map 주소가 같은) 사건이 여럿이면 목록·지도에 하나로 묶어 보여 주고, 누르면 날짜순 목록 시트를 띄운다 */
+      var bkey = function(x){ return (x.map || x.id).replace(/\s+/g, ' ').trim(); };
+      var bgroup = function(list){ var o = [], ix = {}; list.forEach(function(x){ var k = bkey(x); if(ix[k] === undefined){ ix[k] = o.length; o.push([x]); } else o[ix[k]].push(x); }); return o; };
+      var bname = function(x){ var w = (x.where || '').split(' · '), dg = (w[0] || '').trim().split(/\s+/).pop() || '', nm = (w[1] || '').trim(); return nm ? (nm.indexOf(dg) === 0 ? nm : dg + ' ' + nm) : x.name.replace(/\s*\(.*\)$/, ''); };
+      var grpCard = function(L){ if(L.length === 1) return card(L[0]); var x = L[0], ic = /오피스텔|도시형/.test(x.kind) ? '🏢' : (/빌라|다세대|연립/.test(x.kind) ? '🏘️' : '🏠');
+        var ds = L.map(function(y){ return y.date; }).filter(function(d, i, a){ return d && a.indexOf(d) === i; });
+        return '<button type="button" class="tzit" data-bld="' + encodeURIComponent(bkey(x)) + '"><span class="tzic">' + ic + '</span><span class="tzt"><b>' + bname(x) + '</b><em>같은 건물 ' + L.length + '건 · ' + (ds.length === 1 ? ds[0] + ' 입찰' : ds[0] + ' 외 ' + (ds.length - 1) + '개 날짜') + '</em></span><span class="tzb">' + L.length + '건</span></button>'; };
+      var bldSheet = function(L, openCase){ var dd0 = function(y){ var d = gzDay(y.date); return d === null ? 999 : d; };
+        L = L.slice().sort(function(p, q){ return dd0(p) - dd0(q) || (parseInt((String(p.floor).match(/(\d+)층/) || [])[1]) || 0) - (parseInt((String(q.floor).match(/(\d+)층/) || [])[1]) || 0); });
+        var rows = L.map(function(y){ var bd = gzBadge(y), d = gzDay(y.date), fl = (String(y.floor || '').match(/(?:(\S+동)\s*)?(\d+층)/) || []), sz = Math.round((parseFloat(y.size) || 0) / 3.3058);
+          var sub = [y.kind.replace(/\s*\(.*\)/, ''), fl[2] ? (fl[1] && fl[1] !== '단일동' ? fl[1] + ' ' : '') + fl[2] : '', sz ? '전용 ' + sz + '평' : '', '최저가 ' + gzShort(y.min)].filter(Boolean).join(' · ');
+          return '<button type="button" class="tzit" data-gid="' + y.id + '"><span class="tzt"><b>' + (y.date || '입찰일 미정') + '</b><em>' + sub + '</em></span>' + (bd ? '<span class="tzb ' + bd[1] + '">' + bd[0] + '</span>' : '') + '</button>'; }).join('');
+        var d = document.createElement('div'); d.className = 'tzsh'; d.innerHTML = '<div class="tzsh-b"></div><div class="tzsh-p"><button type="button" class="tzsh-x" aria-label="닫기">×</button><p class="tzsh-h">' + bname(L[0]) + '</p><p class="tzsh-s">같은 건물에서 ' + L.length + '건이 경매에 나왔어요</p>' + rows + '</div>';
+        document.body.appendChild(d); requestAnimationFrame(function(){ d.classList.add('on'); });
+        var shut = function(){ d.classList.remove('on'); setTimeout(function(){ d.remove(); }, 250); };
+        d.onclick = function(e){ if(e.target.classList.contains('tzsh-b') || e.target.classList.contains('tzsh-x')) shut(); };
+        [].forEach.call(d.querySelectorAll('[data-gid]'), function(b){ b.onclick = function(){ var id = b.getAttribute('data-gid'); d.remove(); azTrack('case_pick', {gz_case: id, from: 'building'}); openCase(id); }; });
+        azTrack('building_open', {n: L.length}); };
       var myN = GZ.filter(function(x){ var q = gzS[x.id] || {}; return q.bid || q.pass || (q.hist && q.hist.length); });
       if(gzMe){ var mres = myN.filter(function(x){ return x.answer || gzFail(x, gzS[x.id]); }), mwait = myN.filter(function(x){ return mres.indexOf(x) < 0; });
         var apd = GZ.filter(function(x){ return (gzS[x.id] || {}).ap1 !== undefined && (gzS[x.id] || {}).step >= 2; }), apok = apd.filter(function(x){ var q = gzS[x.id]; return gzPct(Math.abs(q.ap - x.appraisal), x.appraisal) <= GZ_OK; });
@@ -2994,7 +3015,7 @@ function azTrack(name, p){
           + '<p class="tzsub">' + (gzReg === 'all' || gzReg === '서울' || gzReg === '경기' ? '숫자를 누르면 그 동네 사건이 보여요' : '핀을 누르면 그 사건으로 들어가요') + '</p>'
           + '<div class="rgc">' + ['all', '서울', '경기'].map(function(r){ return '<button type="button" data-reg="' + r + '" class="' + (gzReg === r || (r !== 'all' && gzReg.indexOf(r + ' ') === 0) ? 'on' : '') + '">' + (r === 'all' ? '전체' : r) + '</button>'; }).join('') + (/ /.test(gzReg) ? '<button type="button" class="on sel" data-reg="' + (/^서울 /.test(gzReg) ? '서울' : '경기') + '">' + regName + ' ✕</button>' : '') + '</div>'
           + '<div id="gzMap" class="pkmap"></div>'
-          + '<div id="gzList"' + (/ /.test(gzReg) ? '' : ' hidden') + '><p class="tzgh2">' + regName + ' 사건 <em>' + rpool.length + '건</em></p>' + rpool.map(card).join('') + '</div>';
+          + '<div id="gzList"' + (/ /.test(gzReg) ? '' : ' hidden') + '><p class="tzgh2">' + regName + ' 사건 <em>' + rpool.length + '건</em></p>' + bgroup(rpool).map(grpCard).join('') + '</div>';
         h += '<p class="tzsrc" style="margin:22px 0 4px">' + WEEK_LINE + '</p>';
       }
       h += '<p class="tzsrc" style="margin:' + (mode ? '8px' : '28px') + ' 0 8px">교육용 정보이며 법률·세무 자문이 아니에요. 실제 입찰 전에는 법원 서류를 직접 확인하고 전문가와 상담하세요.</p>';
@@ -3006,7 +3027,10 @@ function azTrack(name, p){
       var setReg = function(r){ gzReg = r; try{ sessionStorage.setItem('az-reg', gzReg); }catch(e){} azTrack('region_pick', {reg: r}); gzRender(); };
       [].forEach.call(m.querySelectorAll('[data-reg]'), function(b){ b.onclick = function(){ setReg(b.getAttribute('data-reg')); }; });
       [].forEach.call(m.querySelectorAll('[data-gid]'), function(b){ b.onclick = function(){ azTrack('case_pick', {gz_case: b.getAttribute('data-gid'), from: 'list'}); openCase(b.getAttribute('data-gid')); }; });
-      if(mode) gzMap(rpool, akey, setReg, function(id){ azTrack('case_pick', {gz_case: id, from: 'map'}); openCase(id); });
+      var bmap = {}; if(mode) bgroup(rpool).forEach(function(L){ bmap[bkey(L[0])] = L; });
+      var openBld = function(k){ var L = bmap[k]; if(!L) return; if(L.length === 1){ openCase(L[0].id); return; } bldSheet(L, openCase); };
+      [].forEach.call(m.querySelectorAll('[data-bld]'), function(b){ b.onclick = function(){ openBld(decodeURIComponent(b.getAttribute('data-bld'))); }; });
+      if(mode) gzMap(rpool, akey, setReg, function(id){ azTrack('case_pick', {gz_case: id, from: 'map'}); openCase(id); }, function(L){ return bgroup(L); }, function(L){ bldSheet(L, openCase); });
       return;
     }
     var c = GZ.filter(function(x){ return x.id === gzCur; })[0], s = gzOf(c.id);
